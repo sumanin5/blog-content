@@ -1,6 +1,6 @@
 ---
 name: mdx-components
-description: 在博客文章（.mdx / enable_jsx: true）中使用全部已注册 MDX 组件（5 个数据驱动交互引擎、自定义图表/按钮/代码块，以及全部 shadcn/ui 通用原子组件与 Tailwind CSS 语义类白名单）的完整语法、Props 说明、渲染边界与可复制示例。编写包含 JSX 组件、交互实验室、卡片、选项卡、表格、弹窗或折叠说明的文章时使用。
+description: 在博客文章（.mdx / enable_jsx: true）中使用全部已注册 MDX 组件（8 个数据驱动交互引擎、自定义图表/按钮/代码块，以及全部 shadcn/ui 通用原子组件与 Tailwind CSS 语义类白名单）的完整语法、Props 说明、渲染边界与可复制示例。编写包含 JSX 组件、双图对比、交互实验室、卡片、选项卡、表格、弹窗或折叠说明的文章时使用。
 ---
 
 # MDX Components (MDX 组件与原子化组合完全指南)
@@ -31,9 +31,9 @@ description: 在博客文章（.mdx / enable_jsx: true）中使用全部已注�
 
 ---
 
-## 一、专题交互引擎与阅读原语（5 个核心组件，纯 Props 数据驱动）
+## 一、专题交互引擎与阅读原语（8 个核心组件，纯 Props / 容器数据驱动）
 
-这 5 个组件适合跨专栏（`比特漫笔`、`GEB`、`RL奥德赛`、`FastAPI`、`Next.js` 等）复用，交互逻辑已完全封装。
+这 8 个组件适合跨专栏（`比特漫笔`、`GEB`、`RL奥德赛`、`FastAPI`、`Next.js` 等）复用，交互逻辑已完全封装。
 
 ### 1. `<LayerStepper />` — 多层级抽象剥离 / 表里对照步进器
 
@@ -205,6 +205,137 @@ description: 在博客文章（.mdx / enable_jsx: true）中使用全部已注�
 **Round-to-Nearest-Even** 规定五入时向最近偶数靠拢，让随机数据下的累计期望偏差趋近于 $0$。
 
 </DeepDive>
+```
+
+---
+
+### 6. `<BeforeAfterSlider>...</BeforeAfterSlider>` — 双图视觉卷帘对比器（GitOps 媒体兼容）
+
+在同一视口内叠加对比两张图片，提供可拖拽、点击或键盘方向键控制的垂直对比卷帘（底层基于 `@beui/before-after-slider`）与快捷切换按钮。
+
+- **GitOps 图片规范（重要）**：**不要**传自定义图片 URL 属性；直接把两张标准 Markdown 图片 `![alt](assets/...)` 写在标签内部（两图之间留空行），既能被后端 GitOps 自动上传并重写路径，也能在 `.md` 文本导出时保留图片列表。
+- **Props**：
+  - `title?: string`（可选标题）
+  - `subtitle?: string`（可选副标题说明）
+  - `beforeLabel?: string`（左侧上层图标签，默认 `"对照前"`）
+  - `afterLabel?: string`（右侧底层图标签，默认 `"对照后"`）
+  - `defaultPosition?: number`（初始分隔线百分比 `0–100`，默认 `50`）
+  - `aspectRatio?: "16/9" | "4/3" | "5/4" | "1/1" | "3/2"`（默认 `"5/4"`）
+  - `children`: 放入两张标准 Markdown 图片
+
+```mdx
+<BeforeAfterSlider
+  title="同一座杭州：向右拖动卷帘，看地铁图主动“遗忘”了什么"
+  beforeLabel="地铁拓扑图（抽象模型）"
+  afterLabel="真实卫星影像（物理现实）"
+  defaultPosition={50}
+  aspectRatio="5/4"
+>
+
+![杭州地铁线路示意图](assets/bit-abstraction-hz-metro.jpg)
+
+![杭州真实城市卫星图](assets/bit-abstraction-hz-satellite.jpg)
+
+</BeforeAfterSlider>
+```
+
+---
+
+### 7. `<FilterLens />` — 认知滤镜 / “看见与看不见”对比器
+
+对比抽象模型高亮保留的漂亮指标与它主动过滤掉的现实纹理（默认先展示“报表视角”，读者可开关切换“摘下滤镜”让真实代价与细节浮现）。
+
+- **Props**：
+  - `title?: string`（默认 `"认知滤镜：看见什么，与忽略什么"`）
+  - `subtitle?: string`
+  - `defaultFiltered?: boolean`（默认 `true`）
+  - `filterOnLabel?: string`（默认 `"开启抽象滤镜（报表视角）"`）
+  - `filterOffLabel?: string`（默认 `"摘下滤镜（看见被忽略的现实）"`）
+  - `metrics?: Array<{ label: string; value: string; badge?: string }>`（滤镜保留下来的干净指标，建议 2–4 个）
+  - `omittedItems?: Array<{ tag: string; title: string; detail: string; cost?: string }>`（被滤镜省略的现实细节，建议 3–5 条）
+  - `insightWhenFiltered?: string`（开启滤镜时底部短注）
+  - `insightWhenRevealed?: string`（摘下滤镜时底部反思金句）
+  - `scenarios?: Array<{ id, label, metrics, omittedItems, insightWhenFiltered?, insightWhenRevealed? }>`（可选：配置后顶部出现多场景切换 Tabs）
+
+```mdx
+<FilterLens
+  title="季度交付报表之外，发生了什么？"
+  defaultFiltered={true}
+  metrics={[
+    { label: "需求交付速度", value: "+18%", badge: "KPI 达标" },
+    { label: "人力成本变化", value: "-12%", badge: "看似降本" },
+  ]}
+  omittedItems={[
+    {
+      tag: "隐性消耗",
+      title: "两位核心工程师连续熬夜救火",
+      detail: "周度工时表只记为正常工日，疲惫度和长期流失风险未进任何折线图。",
+      cost: "离职风险与专注力折损",
+    },
+    {
+      tag: "技术债务",
+      title: "为卡点上线临时关闭 14 项边界测试",
+      detail: "单次交付数字好看了，但未来三个月回归维护成本成倍滚雪球。",
+      cost: "后续排障翻倍",
+    },
+  ]}
+  insightWhenFiltered="报表里只看得见交付速度与成本曲线；其余摩擦力被统一当作“噪音”折叠。"
+  insightWhenRevealed="抽象的威力在于帮你省掉无关细节，但从现实中被删掉的代价，从来没有真正消失。"
+/>
+```
+
+---
+
+### 8. `<ComplexityShift />` — 复杂性转移天平
+
+演示“抽象没有消灭复杂性，而是重新安排了谁来承担复杂性”。支持点击时代标签、拖动阶段滑块与前后步进，动态展示三组计量指标（使用者认知负担、底座隐藏复杂度、单人可透视全貌比例）及幕后承担层徽章。
+
+- **Props**：
+  - `title?: string`（默认 `"复杂性守恒：负担去了哪里？"`）
+  - `subtitle?: string`
+  - `defaultIndex?: number`（0-based，默认 `0`）
+  - `stages: Array<ComplexityStage>`
+    - `id: string`
+    - `era: string`（如 `"1960s"` / `"2020s"`）
+    - `label: string`（阶段名称）
+    - `userCode: string`（该时代使用者只需编写的指令片段）
+    - `codeLang?: string`（可选语法高亮语言）
+    - `userBurden: number`（`0–100`）
+    - `hiddenComplexity: number`（`0–100`）
+    - `comprehensionRatio?: number`（`0–100`，省略时按 `hiddenComplexity` 自动推算）
+    - `hiddenLayers: string[]`（幕后承担重量的基础设施标签）
+    - `takeaway: string`（当前时代的得与失结语）
+
+```mdx
+<ComplexityShift
+  title="从汇编到 AI：复杂性从未消失，只是换了位置"
+  stages={[
+    {
+      id: "asm",
+      era: "1960s",
+      label: "手工汇编",
+      userCode: "MOV R1, #0x40\nSYSCALL WRITE",
+      codeLang: "plaintext",
+      userBurden: 92,
+      hiddenComplexity: 12,
+      comprehensionRatio: 90,
+      hiddenLayers: ["硬件微指令", "总线时序"],
+      takeaway: "每一步都要程序员亲力亲为，但几乎没有你看不懂的黑盒。",
+    },
+    {
+      id: "cloud-orm",
+      era: "2020s",
+      label: "现代云栈 ORM",
+      userCode: 'await db.posts.findMany({ where: { status: "published" } });',
+      codeLang: "ts",
+      userBurden: 18,
+      hiddenComplexity: 94,
+      comprehensionRatio: 15,
+      hiddenLayers: ["ORM AST 编译器", "连接池", "TLS 加密", "容器网络", "分布式存储"],
+      takeaway: "眼前代码减到一行，代偿是出故障时极少有人能单枪匹马穿过整个依赖栈。",
+    },
+  ]}
+/>
 ```
 
 ---
@@ -536,6 +667,6 @@ description: 在博客文章（.mdx / enable_jsx: true）中使用全部已注�
 
 | 需求场景 | 推荐做法 |
 | :--- | :--- |
-| 分步对比、抽象漏洞演示、编码/浮点字节拆解、单核时间片/信号模拟、极客折叠附录 | 直接传入 JSON Props 调用 `<LayerStepper />` / `<BoundaryCard />` / `<BitInspector />` / `<TimeScaleDemo />` / `<DeepDive>` |
+| 分步对比、双图卷帘、认知滤镜、复杂性守恒天平、抽象漏洞演示、编码/浮点字节拆解、单核时间片/信号模拟、极客折叠附录 | 直接传入 JSON Props 或嵌套内容调用 `<LayerStepper />` / `<BeforeAfterSlider>` / `<FilterLens />` / `<ComplexityShift />` / `<BoundaryCard />` / `<BitInspector />` / `<TimeScaleDemo />` / `<DeepDive>` |
 | 静态对比表、多标签对比面板、重点警告、带标签卡片、弹窗附录、术语悬浮提示 | 直接在 `.mdx` 中组合 `Card` + `Tabs` + `Table` + `Alert` + `Dialog` + `Sheet` + `Tooltip` + `Button` + `Badge` |
 | 需要自定义滑块联动、Canvas/SVG 物理仿真、多个控件跨区域联动、或白名单外的新 Tailwind 样式 | 不可在 `.mdx` 硬写函数或脚本；须在主仓库 `frontend/src/components/public/mdx/components/` 新增纯 Props 驱动的 `"use client"` 组件并注册到 `mdx-components.tsx`，待前端重新构建部署后再在文章中使用 |

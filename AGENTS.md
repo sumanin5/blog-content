@@ -2,7 +2,7 @@
 
 本仓库只存放 Blog FR 的文章内容。推送到配置的内容分支会通过 Webhook 请求导入；只有导入成功且状态为 `published` 的文章才会公开。完整操作示例见 README.md。
 
-字段的完整说明见 `.agent/skills/blog-post-frontmatter/SKILL.md` 与 `.agent/skills/category-metadata/SKILL.md`；本文件是上传时必须遵守的规则，冲突时以本文件为准。
+字段的完整说明见 `.agent/skills/blog-post-frontmatter/SKILL.md`、`.agent/skills/category-metadata/SKILL.md`、`.agent/skills/mdx-components/SKILL.md`，流程图与架构图规范见 `.agent/skills/diagram-design/SKILL.md`；本文件是上传时必须遵守的规则，冲突时以本文件为准。
 
 ## 1. 目录规则
 
@@ -103,8 +103,20 @@ cover: assets/background-tasks-cover.png
 - 写 `summary`，自动截取的摘要常常不完整。
 - 标签优先复用已有标签，大小写保持一致（`FastAPI`、`Next.js`）。
 - 正文只写一个一级标题 `#`。
-- 只有用到 JSX 组件时才设 `enable_jsx: true`；数学公式、Mermaid 不需要。
+- 只有用到 JSX 组件时才设 `enable_jsx: true`（建议使用 `.mdx` 扩展名）；普通 Markdown、数学公式、Mermaid 不需要。
 - 想让文章下线：改成 `status: draft`，不要删除文件。
+
+## 3.5 MDX 组件与原子化组合规范
+
+只有文章用到 JSX 组件时才在 Frontmatter 设置 `enable_jsx: true`（建议使用 `.mdx` 扩展名）。**全部已注册 MDX 组件（5 个交互引擎、自定义图表/按钮与所有 `shadcn/ui` 原子组件）的完整 Props、使用边界、Tailwind 类名白名单与可复制示例，统一维护在技能 `.agent/skills/mdx-components/SKILL.md`**，编写 `.mdx` 文章前请先按需读取该技能。
+
+核心硬规则：
+
+- **禁止写 `import ...`**：所有白名单组件已由前端注册中心全局注入，直接在正文中写标签即可。
+- **禁止事件回调与 JS 状态代码**：默认使用 `next-mdx-remote/rsc` 服务端渲染，禁止传递 `onClick={() => ...}`、写 `useState` 等（交互必须封装在前端 `"use client"` 组件内部）。
+- **禁止给自定义组件传 HTML `style="..."` 字符串**：统一样式请用 Tailwind CSS 语义化类名（见技能白名单）。
+- **留空行且勿过度缩进**：块级 JSX 标签前后（以及闭合容器首尾内部）保留空行，且内部正文勿缩进超过 3 个空格，以免被 MDX 解析为缩进代码块。
+- **导出降级**：`/posts/<type>/<slug>.md` 与 `llms-full.txt` 会把自闭合交互组件 `<Xxx />` 替换为 `*[交互内容：Xxx，请在原文页面查看]*`，成对容器剥离外层标签保留内部正文。
 
 ## 4. 身份字段与单向同步
 
@@ -117,7 +129,9 @@ cover: assets/background-tasks-cover.png
 - 跨专栏移动时移除旧 `category` / `category_id`，让新路径决定分类。同一分类合并目录无需改变分类身份。
 - 后台编辑只修改数据库，后续 Git 导入可能覆盖；需要持久修改请编辑此仓库。
 
-## 5. 图片
+## 5. 图片与图表
+
+### 图片存放与封面规范
 
 - 文章 `cover` 与分类 `index.md` 的 `cover` 独立。文章封面用于列表、详情和分享预览；正文图片不会自动成为封面，也不自动继承分类封面。
 - 同一张图片不要在封面和正文开头重复出现。封面用于卡片/详情头图，正文图片用于叙事；若正文需要该图作为首图，请另选一张封面，或明确只保留正文图并接受列表无封面。
@@ -125,7 +139,14 @@ cover: assets/background-tasks-cover.png
 - 图片放在专栏的 `assets/` 子目录，用**相对于当前 `.md` 文件的路径**引用：`cover: assets/xxx.png`、`![说明](assets/xxx.png)`。
 - **不要只写裸文件名**（`cover: cover.png`）而文件实际在子目录里：本地路径必须存在；后端按内容哈希或明确媒体引用解析，不会模糊选择同名图片。
 - 文件名带上专栏或文章前缀，避免 `cover.png`、`icon.svg` 这种全库重名的名字。
-- 优先使用 `.png`、`.jpg`、`.webp`；单张图片控制在 1 MB 以内。封面建议横图，宽度不小于 1600px。
+- 优先使用 `.png`、`.jpg`、`.webp`（矢量图解可用 `.svg`）；单张图片控制在 1 MB 以内。封面建议横图，宽度不小于 1600px。
+
+### 流程图与架构图规范（优先使用 `diagram-design`，不默认用 Mermaid）
+
+- **新文章绘制流程图、架构图、时序图、状态机、分层图、数据流等静态技术图解时，统一优先调用 `.agent/skills/diagram-design/SKILL.md`（`diagram-design` skill），不要再默认使用 `mermaid` 代码块**（历史文章中已有的 Mermaid 保留即可，除非用户要求重绘）。
+- **导出与引用**：按 `diagram-design` 规范完成设计并运行内置校验（`scripts/verify_geometry.py` / `scripts/self_check.py`）后，使用 `scripts/export_svg.py`（优先，后端对 SVG 原图直出、缩放无损）或 `scripts/export_png.py` 导出为独立静态文件，放入当前专栏的 `assets/` 目录（带文章或专栏前缀，如 `assets/<文章前缀>-<图名>.svg`），在正文里用标准相对路径 `![说明](assets/xxx.svg)` 引用。
+- **不要将 `.html` 预览文件留在文章目录或 `assets/` 中**：预览用的 HTML 放在临时目录或导出后清理，避免混入内容仓库。
+- **与第 3.5 节 MDX 组件的分工**：静态流程图、结构图、原理剖面图走 `diagram-design` 导出 `.svg` / `.png`；需要读者拖拽、切换状态或实时修改输入的交互内容，优先使用第 3.5 节已注册的 MDX 原子组件（`<LayerStepper />`、`<BoundaryCard />`、`<BitInspector />`、`<TimeScaleDemo />` 等）。
 
 ## 6. 提交规则
 

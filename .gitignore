@@ -1,3 +1,7 @@
 
 # 本地 Claude Code 配置（含本机路径与数据库凭据，不提交）
 .claude/
+
+# 第三方图表绘制技能包（体量较大且含大量上游 HTML 示例，按需从 https://github.com/cathrynlavery/diagram-design 检出到本地）
+.agent/skills/diagram-design/
+

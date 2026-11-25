@@ -23,9 +23,10 @@ description: 在博客文章（.mdx / enable_jsx: true）中使用全部已注�
 
 1. **禁止写 `import ...`**：白名单内全部组件已全局注入，直接在正文中写 `<Component />` 标签即可；写 `import` 语句会导致 MDX 编译报错或异常输出。
 2. **禁止传递函数 / 事件回调 Props**：不要写 `onClick={() => ...}`、`onValueChange={...}` 或编写 `useState` 等客户端 Hook——函数无法跨越 React Server Components (RSC) 序列化边界。交互组件全部已在前端封装了 `"use client"` 内部状态，只需传入纯数据（字符串、数字、布尔值、纯 JSON 数组/对象）与 `children`。
-3. **块级 JSX 与 Markdown 混排时必须留空行**：
+3. **块级 JSX 与 Markdown 混排时必须留空行且容器标签顶格（0 缩进）**：
    - 标签与上下文 Markdown 段落/列表之间各留一行空行。
-   - **闭合容器内部**如果写 Markdown（如 `**粗体**`、列表、`$` 公式、代码块），标签开启后与闭合前也需留空行；同时**不要把内部 Markdown 缩进 4 个及以上空格**，否则 Markdown 解析器会将其识别为缩进代码块！
+   - **闭合容器内部**如果写 Markdown（如 `**粗体**`、`- ` / `1. ` 列表、`$` 公式、代码块），标签开启后与闭合前也需留空行；同时**不要把内部 Markdown 缩进 4 个及以上空格**，否则 Markdown 解析器会将其识别为缩进代码块！
+   - **包裹 Markdown 列表/分段的容器开闭标签禁止带前置空格缩进**：例如 `<TabsContent>`、`<AccordionContent>`、`<div>` 内部包含顶格的 `- ` 或 `1. ` 列表时，其开启与闭合标签（`</TabsContent>`、`</div>`）必须**顶格书写（0 缩进）**；若闭合标签保留了 `2` 格或 `6` 格缩进，MDX v3 会把闭合标签当成列表项的缩进延续内容而报错：`Expected the closing tag ... either after the end of 'listItem'`。
 4. **不要对自定义组件写 HTML 字符串 `style="..."`**：虽然原生 HTML 映射标签（`div`、`span`、`p`、`section`、`article`）支持字符串转 React `style` 对象，但所有自定义组件、卡片、按钮统一通过 Tailwind CSS 语义化 `className` 控制样式。
 5. **可移植导出降级规则**：在 `/posts/<type>/<slug>.md` 与 `llms-full.txt` 导出时，自闭合交互组件 `<Xxx />` 会替换为 `*[交互内容：Xxx，请在原文页面查看]*`；成对容器组件 `<Tag>...</Tag>` 会剥离标签保留内部正文。
 
@@ -436,11 +437,11 @@ description: 在博客文章（.mdx / enable_jsx: true）中使用全部已注�
         <Badge variant="secondary">I/O 架构</Badge>
       </CardAction>
     </CardHeader>
-    <CardContent className="relative space-y-3 text-sm text-muted-foreground">
+<CardContent className="relative space-y-3 text-sm text-muted-foreground">
 
-      传统 `read + write` 会经历 4 次上下文切换与 4 次数据拷贝，而 `sendfile` 将数据直接在内核页缓存与网卡缓冲区之间流转。
+传统 `read + write` 会经历 4 次上下文切换与 4 次数据拷贝，而 `sendfile` 将数据直接在内核页缓存与网卡缓冲区之间流转。
 
-    </CardContent>
+</CardContent>
     <CardFooter className="relative flex items-center gap-3 border-t border-border/60 pt-4">
       <Avatar>
         <AvatarImage src="/favicon.ico" alt="Author" />
@@ -486,39 +487,40 @@ description: 在博客文章（.mdx / enable_jsx: true）中使用全部已注�
 
 ```mdx
 <Tabs defaultValue="sync" className="my-6">
-  <TabsList>
-    <TabsTrigger value="sync">同步实现</TabsTrigger>
-    <TabsTrigger value="async">异步事件循环</TabsTrigger>
-  </TabsList>
-  <TabsContent value="sync">
+<TabsList>
+  <TabsTrigger value="sync">同步实现</TabsTrigger>
+  <TabsTrigger value="async">异步事件循环</TabsTrigger>
+</TabsList>
+<TabsContent value="sync">
 
 每个请求独占一条操作系统线程等待网络返回，I/O 阻塞期间 CPU 大量时间在等锁与切换上下文。
 
-  </TabsContent>
-  <TabsContent value="async">
+</TabsContent>
+<TabsContent value="async">
 
-单线程借助 `epoll / kqueue` 多路复用挂起等待中的协程，把 CPU 切换交给用户态事件循环调度。
+- 单线程借助 `epoll / kqueue` 多路复用挂起等待中的协程；
+- 把切换上下文交给用户态事件循环调度（内部含列表时外层标签必须顶格）。
 
-  </TabsContent>
+</TabsContent>
 </Tabs>
 
 <Accordion type="single" collapsible className="my-6">
-  <AccordionItem value="q1">
-    <AccordionTrigger>Q1：为什么不在博客正文直接执行外部脚本？</AccordionTrigger>
-    <AccordionContent>
+<AccordionItem value="q1">
+  <AccordionTrigger>Q1：为什么不在博客正文直接执行外部脚本？</AccordionTrigger>
+<AccordionContent>
 
 出于 XSS 安全与 SSR 首屏稳定性考虑，渲染器只放行预先审核并打包进前端的白名单组件。
 
-    </AccordionContent>
-  </AccordionItem>
-  <AccordionItem value="q2">
-    <AccordionTrigger>Q2：Tabs / Accordion 里可以写公式和代码块吗？</AccordionTrigger>
-    <AccordionContent>
+</AccordionContent>
+</AccordionItem>
+<AccordionItem value="q2">
+  <AccordionTrigger>Q2：Tabs / Accordion 里可以写公式和代码块吗？</AccordionTrigger>
+<AccordionContent>
 
-完全可以，只需记住标签内外都保留空行即可。
+完全可以，只需记住标签内外都保留空行且包裹容器标签保持 0 缩进即可。
 
-    </AccordionContent>
-  </AccordionItem>
+</AccordionContent>
+</AccordionItem>
 </Accordion>
 ```
 
@@ -590,11 +592,11 @@ description: 在博客文章（.mdx / enable_jsx: true）中使用全部已注�
           不跳出当前阅读位置即可查看完整推导过程。
         </DialogDescription>
       </DialogHeader>
-      <div className="text-sm leading-relaxed text-muted-foreground">
+<div className="text-sm leading-relaxed text-muted-foreground">
 
 由焦点准线定义 $|PF| / d = e$ 可在极坐标下直接推出 $r(\theta) = \frac{ep}{1 + e\cos\theta}$。
 
-      </div>
+</div>
       <DialogFooter>
         <DialogClose asChild>
           <Button size="sm">关闭附录</Button>

@@ -1,6 +1,6 @@
 ---
 name: mdx-components
-description: 在博客文章（.mdx / enable_jsx: true）中使用全部已注册 MDX 组件（8 个数据驱动交互引擎、自定义图表/按钮/代码块，以及全部 shadcn/ui 通用原子组件与 Tailwind CSS 语义类白名单）的完整语法、Props 说明、渲染边界与可复制示例。编写包含 JSX 组件、双图对比、交互实验室、卡片、选项卡、表格、弹窗或折叠说明的文章时使用。
+description: 在博客文章（.mdx / enable_jsx: true）中使用全部已注册 MDX 组件（12 个数据驱动交互引擎、自定义图表/按钮/代码块，以及全部 shadcn/ui 通用原子组件与 Tailwind CSS 语义类白名单）的完整语法、Props 说明、渲染边界与可复制示例。编写包含 JSX 组件、双图对比、交互实验室、卡片、选项卡、表格、弹窗或折叠说明的文章时使用。
 ---
 
 # MDX Components (MDX 组件与原子化组合完全指南)
@@ -32,9 +32,9 @@ description: 在博客文章（.mdx / enable_jsx: true）中使用全部已注�
 
 ---
 
-## 一、专题交互引擎与阅读原语（8 个核心组件，纯 Props / 容器数据驱动）
+## 一、专题交互引擎与阅读原语（12 个核心组件，纯 Props / 容器数据驱动）
 
-这 8 个组件适合跨专栏（`比特漫笔`、`GEB`、`RL奥德赛`、`FastAPI`、`Next.js` 等）复用，交互逻辑已完全封装。
+这 12 个组件适合跨专栏（`比特漫笔`、`GEB`、`RL奥德赛`、`FastAPI`、`Next.js`、`Engineering` 等）复用，交互逻辑已完全封装。
 
 ### 1. `<LayerStepper />` — 多层级抽象剥离 / 表里对照步进器
 
@@ -334,6 +334,291 @@ description: 在博客文章（.mdx / enable_jsx: true）中使用全部已注�
       comprehensionRatio: 15,
       hiddenLayers: ["ORM AST 编译器", "连接池", "TLS 加密", "容器网络", "分布式存储"],
       takeaway: "眼前代码减到一行，代偿是出故障时极少有人能单枪匹马穿过整个依赖栈。",
+    },
+  ]}
+/>
+```
+
+---
+
+### 9. `<AbstractionExtractor />` — 结构提取与“真抽象 vs 单纯信息丢失”演示器
+
+顶部切换实验场景（如「从具体事物到数字 3」「从数组/链表到 Stack 接口」），中间通过「原始现实 / 结构抽象 / 单纯信息丢失」三态分段切换器，演示真正的抽象如何按目标问题剥离噪声并沉淀可组合契约，同时与盲目删减信息导致结构坍塌的反例形成鲜明对比。
+
+- **Props**：
+  - `title?: string`（默认 `"结构提取实验：真抽象 vs 单纯信息丢失"`）
+  - `subtitle?: string`
+  - `defaultMode?: "raw" | "abstracted" | "loss"`（默认 `"raw"`）
+  - `scenarios: Array<AbstractionScenario>`（必填）
+    - `id: string`
+    - `label: string`（场景切换 Tab 文案）
+    - `targetGoal: string`（本次抽象服务的目标问题）
+    - `instances: Array<{ label: string; keptTrait: string; droppedTraits: string[]; sample?: string }>`
+    - `extractedModel: { name: string; contract: string; example?: string }`
+    - `mereLossModel: { name: string; consequence: string }`
+
+```mdx
+<AbstractionExtractor
+  title="抽象为什么不是单纯的丢信息"
+  defaultMode="raw"
+  scenarios={[
+    {
+      id: "stack",
+      label: "数组与链表 -> Stack 接口",
+      targetGoal: "只需保证后进先出（LIFO）顺序操作，无需关心底层存储形态",
+      instances: [
+        {
+          label: "连续数组实现",
+          keptTrait: "支持 push(x) 压入末端、pop() 弹出最后压入元素",
+          droppedTraits: ["连续物理内存块", "动态扩容倍增因子"],
+          sample: "const buf = []; buf.push(1); buf.pop();",
+        },
+        {
+          label: "单向链表实现",
+          keptTrait: "支持在链表头执行 O(1) push(x) 与 pop()",
+          droppedTraits: ["堆上离散节点", "next 指针域开销"],
+          sample: "head = { val: 1, next: head }; head = head.next;",
+        },
+      ],
+      extractedModel: {
+        name: "Stack<T> 契约",
+        contract: "只要满足 LIFO 公理 pop(push(s, x)) == x，上层调用者即可替换任意底层存储而不改动业务逻辑。",
+        example: "interface Stack<T> {\n  push(item: T): void;\n  pop(): T | undefined;\n}",
+      },
+      mereLossModel: {
+        name: "无序集合（丢掉 LIFO 时序）",
+        consequence: "虽然同样隐去了数组与链表细节，但连“最后一个入栈元素”也丢掉了，调用方再也无法实现括号匹配或函数调用栈。",
+      },
+    },
+  ]}
+/>
+```
+
+---
+
+### 10. `<InfraFadeDemo />` — 技术隐形化与“故障显形”模拟器
+
+演示一项技术如何从早期发明逐步隐入背景成为“日用而不知”的基础设施（使用者意识负担下降，而幕后系统规模持续扩张）；点击醒目的「模拟底层故障」开关，原本隐身的依赖（如根域名服务器、变电站、块设备驱动）立刻弹入意识焦点，直观呈现海德格尔上手态（Ready-to-hand）坍塌与“功成事遂，百姓皆谓我自然”的认知反转。
+
+- **Props**：
+  - `title?: string`（默认 `"技术隐形化与“故障显形”模拟器"`）
+  - `subtitle?: string`
+  - `defaultStageIndex?: number`（默认 `2`，即成熟隐形态）
+  - `scenarios: Array<InfraScenario>`（必填）
+    - `id: string`
+    - `label: string`
+    - `stages: Array<{ phase: string; userFocus: string; consciousnessLoad: number; hiddenScale: number; backgroundLayers: string[] }>`（数值均为 `0–100` 概念示意）
+    - `breakdown: { triggerLabel: string; symptom: string; exposedLayers: string[]; takeaway: string }`
+
+```mdx
+<InfraFadeDemo
+  title="从显性操作到隐形背景，再到故障瞬间显形"
+  defaultStageIndex={2}
+  scenarios={[
+    {
+      id: "http",
+      label: "一次 HTTP 请求",
+      stages: [
+        {
+          phase: "早期手摇配置",
+          userFocus: "自己查 IP 地址、选定路由端口、手动管理 socket 超时重传。",
+          consciousnessLoad: 85,
+          hiddenScale: 20,
+          backgroundLayers: ["物理双绞线"],
+        },
+        {
+          phase: "专业浏览器与协议栈",
+          userFocus: "关注 URL 域名与页面加载结果，底层握手交由系统库完成。",
+          consciousnessLoad: 42,
+          hiddenScale: 68,
+          backgroundLayers: ["OS TCP/IP 栈", "本地 DNS 缓存", "路由器转发"],
+        },
+        {
+          phase: "日常隐形基础设施",
+          userFocus: "点击按钮或刷新网页，几乎感知不到网络传输层的存在。",
+          consciousnessLoad: 8,
+          hiddenScale: 96,
+          backgroundLayers: ["递归/根域名 DNS", "BGP 路由", "TLS 握手与证书链", "CDN 边缘节点"],
+        },
+      ],
+      breakdown: {
+        triggerLabel: "模拟上游 DNS 污染与 TLS 证书过期",
+        symptom: "页面瞬间卡死报错 ERR_NAME_NOT_RESOLVED / CERT_DATE_INVALID，使用者被迫去查命令行 nslookup 与证书有效期。",
+        exposedLayers: ["递归/根域名 DNS", "TLS 握手与证书链"],
+        takeaway: "平时的“理所当然”建立在数十层底座同时履约之上；只要一层失约，全部被折叠的复杂性就会一次性倒灌回意识表层。",
+      },
+    },
+  ]}
+/>
+```
+
+---
+
+### 11. `<AttributionLab />` — 同果异因思想实验台：成果、能力与责任拆解
+
+声明三名开发者交出了 100% 一致的共同交付物后，提供 4 个工程压力场景切换按钮（移动端自动排成 2×2 网格），并列三张卡片对比独立实现者、AI 深度掌控者与 AI 黑盒交付者在表观产出、理解深度、可验证接管力与真实场景结果上的巨大分化，同时揭示传统 KPI 指标盲区（全篇注明思想实验示意）。
+
+- **Props**：
+  - `title?: string`（默认 `"同果异因思想实验台：产出、理解与责任归属"`）
+  - `subtitle?: string`
+  - `sharedDeliverable: string`（三方共同交付物描述）
+  - `scenarios: Array<{ id: string; label: string; context: string; kpiInsight: string }>`
+  - `profiles: Array<AttributionProfile>`
+    - `id: string`
+    - `name: string`
+    - `roleTag: string`
+    - `methodSummary: string`
+    - `outputScore: number`（0–100 思想实验示意）
+    - `understandingScore: number`（0–100 思想实验示意）
+    - `verificationScore: number`（0–100 思想实验示意）
+    - `outcomesByScenario: Record<string, { status: "stable" | "warn" | "risk"; headline: string; detail: string }>`
+
+```mdx
+<AttributionLab
+  sharedDeliverable="支持并发限流与重试的订单导出接口（通过基础单测，PR 合入主干）"
+  scenarios={[
+    {
+      id: "release",
+      label: "正常上线验收",
+      context: "测试环境 QPS 较低，请求响应时间稳定在 120ms。",
+      kpiInsight: "仅看 PR 合并数与功能验收时，三名成员拿到完全相同的满分绩效，工具代理带来的隐性债务完全不可见。",
+    },
+    {
+      id: "incident",
+      label: "深夜生产事故",
+      context: "促销流量洪峰触发连接池耗尽，上游超时级联雪崩。",
+      kpiInsight: "事故瞬间暴露“谁能接管系统”：无法解释代码的交付者只能等待原作者或反复 Prompt 碰运气。",
+    },
+    {
+      id: "refactor",
+      label: "跨模块架构重构",
+      context: "需要将同步扣减改造成基于消息队列的最终一致性事务。",
+      kpiInsight: "如果交付物里混入未理解的隐式锁或状态假设，重构成本会呈指数级放大。",
+    },
+    {
+      id: "postmortem",
+      label: "事故追责与复盘",
+      context: "团队需要界定责任边界，并制定可落地的工程回归机制。",
+      kpiInsight: "“是 AI 写的”无法承担生产签字责任，签发 Merge 的人类工程师始终是最终责任主体。",
+    },
+  ]}
+  profiles={[
+    {
+      id: "manual",
+      name: "程序员 A",
+      roleTag: "独立实现",
+      methodSummary: "手写状态机与并发控制，逐行构造边界单测。",
+      outputScore: 100,
+      understandingScore: 95,
+      verificationScore: 92,
+      outcomesByScenario: {
+        release: { status: "stable", headline: "顺利上线", detail: "耗时长但每条异常路径均有把握。" },
+        incident: { status: "stable", headline: "5 分钟定位", detail: "直指限流令牌桶与超时配置冲突。" },
+        refactor: { status: "stable", headline: "平稳拆解", detail: "清晰把握模块边界与幂等键设计。" },
+        postmortem: { status: "stable", headline: "准确归因", detail: "能复现根因并补充确定性防御用例。" },
+      },
+    },
+    {
+      id: "copilot-owner",
+      name: "程序员 B",
+      roleTag: "AI 深度掌控",
+      methodSummary: "先定接口契约与不变量，再用 AI 生成实现并亲自审查验证。",
+      outputScore: 100,
+      understandingScore: 90,
+      verificationScore: 95,
+      outcomesByScenario: {
+        release: { status: "stable", headline: "高效交付", detail: "兼顾研发速度与完整契约测试。" },
+        incident: { status: "stable", headline: "快速止血", detail: "熟悉链路关键埋点与降级开关。" },
+        refactor: { status: "stable", headline: "可控演进", detail: "能用类型约束和 Evals 护航迁移。" },
+        postmortem: { status: "stable", headline: "承担并改进", detail: "以可复现测试固化本次故障教训。" },
+      },
+    },
+    {
+      id: "blackbox",
+      name: "程序员 C",
+      roleTag: "黑盒直出",
+      methodSummary: "整段复制 Prompt 生成代码，见到绿色对勾即提交审查。",
+      outputScore: 100,
+      understandingScore: 22,
+      verificationScore: 18,
+      outcomesByScenario: {
+        release: { status: "stable", headline: "表观无异", detail: "功能看似完好，甚至最快提交 PR。" },
+        incident: { status: "risk", headline: "排障失语", detail: "看不懂生成的重试退避逻辑，不敢动手改线上配置。" },
+        refactor: { status: "risk", headline: "不敢触碰", detail: "担心破坏隐含副作用，只能继续叠床架屋。" },
+        postmortem: { status: "risk", headline: "责任真空", detail: "归咎于模型幻觉，缺乏独立验真与防复发手段。" },
+      },
+    },
+  ]}
+/>
+```
+
+---
+
+### 12. `<AgentHarnessDemo />` — AI Agent 确定性工程护栏闭环实验
+
+左侧（移动端上方）提供自由切换的确定性工程护栏开关（Schema 约束 / Sandbox 沙箱 / Evals 自动化测试 / Tracing 可观察性 / 高危人工审批）以及「全关（裸奔）」「全开（生产护栏）」快捷按钮；右侧（移动端下方）实时映射到「意图解析 → 生成方案 → 工具执行 → 现实落盘」四个执行阶段，直观暴露失控缺口与被拦截风险。
+
+- **Props**：
+  - `title?: string`（默认 `"AI Agent 确定性工程护栏闭环实验"`）
+  - `subtitle?: string`
+  - `taskPrompt: string`（顶部展示的具体 Agent 执行指令）
+  - `guardrails: Array<AgentGuardrail>`（必填）
+    - `id: string`
+    - `label: string`
+    - `category: string`（如 `"Schema"` / `"Sandbox"` / `"Evals"` / `"Tracing"` / `"HITL"`）
+    - `defaultEnabled?: boolean`（默认 `true`）
+    - `preventsRisk: string`
+    - `exposedRisk: string`
+    - `stage: "parse" | "generate" | "execute" | "commit"`
+
+```mdx
+<AgentHarnessDemo
+  taskPrompt="读取生产工单并自动修复配置异常后提交变更到主配置库。"
+  guardrails={[
+    {
+      id: "schema",
+      label: "严格 Schema 输出校验",
+      category: "Schema",
+      defaultEnabled: true,
+      stage: "parse",
+      preventsRisk: "阻断字段类型漂移或缺失必填键的畸形指令。",
+      exposedRisk: "模型自由发挥输出非预期参数结构，导致下游解析静默出错。",
+    },
+    {
+      id: "evals",
+      label: "自动化回归评测门禁",
+      category: "Evals",
+      defaultEnabled: true,
+      stage: "generate",
+      preventsRisk: "上线前拦截准确率退化或已知边界错判方案。",
+      exposedRisk: "Prompt 微调后的能力退化直接流向生产链路。",
+    },
+    {
+      id: "sandbox",
+      label: "隔离容器沙箱权限收敛",
+      category: "Sandbox",
+      defaultEnabled: false,
+      stage: "execute",
+      preventsRisk: "限制文件系统写入范围与只读凭据，防止误删宿主资源。",
+      exposedRisk: "Agent 携带宿主写权限执行 Shell，幻觉命令可直接破坏真实环境。",
+    },
+    {
+      id: "tracing",
+      label: "全链路 Trace 与 Tool Call 审计",
+      category: "Tracing",
+      defaultEnabled: true,
+      stage: "execute",
+      preventsRisk: "精确回放每一次模型推理输入与工具返回值。",
+      exposedRisk: "故障发生时变成彻底的黑盒现场，无法归因是模型还是外部 API 异常。",
+    },
+    {
+      id: "hitl",
+      label: "高危落盘操作人工审批确认",
+      category: "HITL",
+      defaultEnabled: false,
+      stage: "commit",
+      preventsRisk: "写入生产库前必须展示 Diff 并由负责人二次确认。",
+      exposedRisk: "不可逆写操作在无人工干预下自动落盘生效。",
     },
   ]}
 />
@@ -669,6 +954,6 @@ description: 在博客文章（.mdx / enable_jsx: true）中使用全部已注�
 
 | 需求场景 | 推荐做法 |
 | :--- | :--- |
-| 分步对比、双图卷帘、认知滤镜、复杂性守恒天平、抽象漏洞演示、编码/浮点字节拆解、单核时间片/信号模拟、极客折叠附录 | 直接传入 JSON Props 或嵌套内容调用 `<LayerStepper />` / `<BeforeAfterSlider>` / `<FilterLens />` / `<ComplexityShift />` / `<BoundaryCard />` / `<BitInspector />` / `<TimeScaleDemo />` / `<DeepDive>` |
+| 分步对比、双图卷帘、认知滤镜、复杂性守恒天平、抽象漏洞演示、编码/浮点字节拆解、单核时间片/信号模拟、结构提取对照、技术隐形化模拟、同果异因实验、Agent 护栏闭环、极客折叠附录 | 直接传入 JSON Props 或嵌套内容调用 `<LayerStepper />` / `<BeforeAfterSlider>` / `<FilterLens />` / `<ComplexityShift />` / `<BoundaryCard />` / `<BitInspector />` / `<TimeScaleDemo />` / `<AbstractionExtractor />` / `<InfraFadeDemo />` / `<AttributionLab />` / `<AgentHarnessDemo />` / `<DeepDive>` |
 | 静态对比表、多标签对比面板、重点警告、带标签卡片、弹窗附录、术语悬浮提示 | 直接在 `.mdx` 中组合 `Card` + `Tabs` + `Table` + `Alert` + `Dialog` + `Sheet` + `Tooltip` + `Button` + `Badge` |
 | 需要自定义滑块联动、Canvas/SVG 物理仿真、多个控件跨区域联动、或白名单外的新 Tailwind 样式 | 不可在 `.mdx` 硬写函数或脚本；须在主仓库 `frontend/src/components/public/mdx/components/` 新增纯 Props 驱动的 `"use client"` 组件并注册到 `mdx-components.tsx`，待前端重新构建部署后再在文章中使用 |

@@ -1,6 +1,6 @@
 ---
 name: mdx-components
-description: 在博客文章（.mdx / enable_jsx: true）中使用全部已注册 MDX 组件（12 个数据驱动交互引擎、自定义图表/按钮/代码块，以及全部 shadcn/ui 通用原子组件与 Tailwind CSS 语义类白名单）的完整语法、Props 说明、渲染边界与可复制示例。编写包含 JSX 组件、双图对比、交互实验室、卡片、选项卡、表格、弹窗或折叠说明的文章时使用。
+description: 在博客文章（.mdx / enable_jsx: true）中使用全部已注册 MDX 组件（13 个数据驱动交互引擎、自定义图表/按钮/代码块，以及全部 shadcn/ui 通用原子组件与 Tailwind CSS 语义类白名单）的完整语法、Props 说明、渲染边界与可复制示例。编写包含 JSX 组件、双图对比、交互实验室、卡片、选项卡、表格、弹窗或折叠说明的文章时使用。
 ---
 
 # MDX Components (MDX 组件与原子化组合完全指南)
@@ -32,9 +32,9 @@ description: 在博客文章（.mdx / enable_jsx: true）中使用全部已注�
 
 ---
 
-## 一、专题交互引擎与阅读原语（12 个核心组件，纯 Props / 容器数据驱动）
+## 一、专题交互引擎与阅读原语（13 个核心组件，纯 Props / 容器数据驱动）
 
-这 12 个组件适合跨专栏（`比特漫笔`、`GEB`、`RL奥德赛`、`FastAPI`、`Next.js`、`Engineering` 等）复用，交互逻辑已完全封装。
+这 13 个组件适合跨专栏（`比特漫笔`、`GEB`、`RL奥德赛`、`FastAPI`、`Next.js`、`Engineering` 等）复用，交互逻辑已完全封装。
 
 ### 1. `<LayerStepper />` — 多层级抽象剥离 / 表里对照步进器
 
@@ -454,98 +454,99 @@ description: 在博客文章（.mdx / enable_jsx: true）中使用全部已注�
 
 ---
 
-### 11. `<AttributionLab />` — 同果异因思想实验台：成果、能力与责任拆解
+### 11. `<AttributionLab />` — 同果异因思想实验台：可靠性依据与责任边界
 
-声明三名开发者交出了 100% 一致的共同交付物后，提供 4 个工程压力场景切换按钮（移动端自动排成 2×2 网格），并列三张卡片对比独立实现者、AI 深度掌控者与 AI 黑盒交付者在表观产出、理解深度、可验证接管力与真实场景结果上的巨大分化，同时揭示传统 KPI 指标盲区（全篇注明思想实验示意）。
+声明不同工作方式交出了一致的共同交付物后，提供 4 个压力场景切换按钮（移动端自动排成 2×2 网格），并列三张中性对比卡（移动端单栏堆叠）以纯定性键值行对比各自的工作方式、可靠性依据、接管边界、适用风险等级与当前场景状态（`stable` / `warn` / `risk`）；底部以中性提示条（`这一场景揭示了什么`）总结当前场景所暴露的评估盲区，不做人物打分或排名，底部保留“思想实验示意”字样。
 
 - **Props**：
-  - `title?: string`（默认 `"同果异因思想实验台：产出、理解与责任归属"`）
+  - `title?: string`（默认 `"同果异因思想实验台：可靠性依据与责任边界"`）
   - `subtitle?: string`
   - `sharedDeliverable: string`（三方共同交付物描述）
-  - `scenarios: Array<{ id: string; label: string; context: string; kpiInsight: string }>`
+  - `scenarios: Array<{ id: string; label: string; context: string; kpiInsight: string }>`（其中 `kpiInsight` 展示在底部中性提示条“这一场景揭示了什么”中）
   - `profiles: Array<AttributionProfile>`
     - `id: string`
     - `name: string`
     - `roleTag: string`
-    - `methodSummary: string`
-    - `outputScore: number`（0–100 思想实验示意）
-    - `understandingScore: number`（0–100 思想实验示意）
-    - `verificationScore: number`（0–100 思想实验示意）
+    - `methodSummary: string`（卡片展示标签：`工作方式`）
+    - `reliabilityBasis: string`（卡片展示标签：`可靠性依据`）
+    - `handoverBoundary: string`（卡片展示标签：`接管边界`）
+    - `fitScenario: string`（卡片展示标签：`适用风险等级`）
     - `outcomesByScenario: Record<string, { status: "stable" | "warn" | "risk"; headline: string; detail: string }>`
+    - 注：原 `outputScore?` / `understandingScore?` / `verificationScore?` 已废弃（仅保留可选类型兼容，组件不会渲染任何数字分数或进度条）
 
 ```mdx
 <AttributionLab
-  sharedDeliverable="支持并发限流与重试的订单导出接口（通过基础单测，PR 合入主干）"
+  sharedDeliverable="周五按期上线的订单导出功能（功能与基础验收测试均通过）"
   scenarios={[
     {
-      id: "release",
-      label: "正常上线验收",
-      context: "测试环境 QPS 较低，请求响应时间稳定在 120ms。",
-      kpiInsight: "仅看 PR 合并数与功能验收时，三名成员拿到完全相同的满分绩效，工具代理带来的隐性债务完全不可见。",
+      id: "launch",
+      label: "正常上线",
+      context: "测试环境数据量较小，常规导出响应稳定。",
+      kpiInsight: "仅从验收清单和按期交付来看，三种方式的结果几乎看不出差别。",
     },
     {
-      id: "incident",
-      label: "深夜生产事故",
-      context: "促销流量洪峰触发连接池耗尽，上游超时级联雪崩。",
-      kpiInsight: "事故瞬间暴露“谁能接管系统”：无法解释代码的交付者只能等待原作者或反复 Prompt 碰运气。",
+      id: "peak",
+      label: "流量高峰卡死",
+      context: "促销高峰并发导出历史订单，数据库连接池被打满。",
+      kpiInsight: "事故暴露的是验证深度与接管能力：谁能在压力下读懂链路并迅速止血。",
     },
     {
       id: "refactor",
-      label: "跨模块架构重构",
-      context: "需要将同步扣减改造成基于消息队列的最终一致性事务。",
-      kpiInsight: "如果交付物里混入未理解的隐式锁或状态假设，重构成本会呈指数级放大。",
+      label: "跨模块改版",
+      context: "账务系统调整退款口径，需要同步改造关联报表与发票模块。",
+      kpiInsight: "改版考验对上下游边界的整体掌握，而不只是单块代码生成得有多快。",
     },
     {
-      id: "postmortem",
-      label: "事故追责与复盘",
-      context: "团队需要界定责任边界，并制定可落地的工程回归机制。",
-      kpiInsight: "“是 AI 写的”无法承担生产签字责任，签发 Merge 的人类工程师始终是最终责任主体。",
+      id: "review",
+      label: "事故复盘担责",
+      context: "脱敏规则失效引发数据外泄风险，团队追查决策前提与流程漏洞。",
+      kpiInsight: "追责不能只停在点击提交的个人身上，工具选型、评审与风控权限同样决定后果。",
     },
   ]}
   profiles={[
     {
-      id: "manual",
-      name: "程序员 A",
-      roleTag: "独立实现",
-      methodSummary: "手写状态机与并发控制，逐行构造边界单测。",
-      outputScore: 100,
-      understandingScore: 95,
-      verificationScore: 92,
+      id: "a",
+      name: "方式 A",
+      roleTag: "从头手写实现",
+      methodSummary: "亲手理清每条查询与分页边界，不借助外部生成。",
+      reliabilityBasis: "依赖个人逐行推演与自测用例",
+      handoverBoundary: "对自写逻辑熟悉，但跨模块对齐偏慢",
+      fitScenario: "范围明确、逻辑紧密的核心小模块",
       outcomesByScenario: {
-        release: { status: "stable", headline: "顺利上线", detail: "耗时长但每条异常路径均有把握。" },
-        incident: { status: "stable", headline: "5 分钟定位", detail: "直指限流令牌桶与超时配置冲突。" },
-        refactor: { status: "stable", headline: "平稳拆解", detail: "清晰把握模块边界与幂等键设计。" },
-        postmortem: { status: "stable", headline: "准确归因", detail: "能复现根因并补充确定性防御用例。" },
+        launch: { status: "stable", headline: "稳妥上线", detail: "耗时偏长但边界清楚。" },
+        peak: { status: "stable", headline: "迅速定位", detail: "很快看出慢查询并补加限流。" },
+        refactor: { status: "warn", headline: "衔接耗时", detail: "对邻近遗留模块不够熟，梳理较慢。" },
+        review: { status: "stable", headline: "假设清晰", detail: "能复现设计前提并补充回归防护。" },
       },
     },
     {
-      id: "copilot-owner",
-      name: "程序员 B",
-      roleTag: "AI 深度掌控",
-      methodSummary: "先定接口契约与不变量，再用 AI 生成实现并亲自审查验证。",
-      outputScore: 100,
-      understandingScore: 90,
-      verificationScore: 95,
+      id: "b",
+      name: "方式 B",
+      roleTag: "先定边界再协同",
+      methodSummary: "先锁定数据口径与并发限制，再用 AI 生成实现并做边界测试。",
+      reliabilityBasis: "依靠接口契约、回归测试与关键路径审阅",
+      handoverBoundary: "整体可控，但模型补写的隐蔽分支仍需额外排查",
+      fitScenario: "需要兼顾迭代速度与可维护性的主力业务",
       outcomesByScenario: {
-        release: { status: "stable", headline: "高效交付", detail: "兼顾研发速度与完整契约测试。" },
-        incident: { status: "stable", headline: "快速止血", detail: "熟悉链路关键埋点与降级开关。" },
-        refactor: { status: "stable", headline: "可控演进", detail: "能用类型约束和 Evals 护航迁移。" },
-        postmortem: { status: "stable", headline: "承担并改进", detail: "以可复现测试固化本次故障教训。" },
+        launch: { status: "stable", headline: "高效交付", detail: "省出时间补齐异常测试用例。" },
+        peak: { status: "warn", headline: "追踪拐点耗时", detail: "模型顺手补的缓存失效分支花了不少时间排查。" },
+        refactor: { status: "stable", headline: "联动平稳", detail: "善用工具快速理清上下游接口并完成迁移。" },
+        review: { status: "stable", headline: "依据可查", detail: "审查记录与测试覆盖让责任与改进点都落到实处。" },
       },
     },
     {
-      id: "blackbox",
-      name: "程序员 C",
-      roleTag: "黑盒直出",
-      methodSummary: "整段复制 Prompt 生成代码，见到绿色对勾即提交审查。",
-      outputScore: 100,
-      understandingScore: 22,
-      verificationScore: 18,
+      id: "c",
+      name: "方式 C",
+      roleTag: "自然语言直出",
+      methodSummary: "把文档交给智能体直接生成，看演示通过即提交。",
+      reliabilityBasis: "仅依赖表层功能演示能跑通",
+      handoverBoundary: "遇到异常时缺乏独立排障依据，依赖重新生成碰运气",
+      fitScenario: "一次性临时脚本或低风险快速原型",
       outcomesByScenario: {
-        release: { status: "stable", headline: "表观无异", detail: "功能看似完好，甚至最快提交 PR。" },
-        incident: { status: "risk", headline: "排障失语", detail: "看不懂生成的重试退避逻辑，不敢动手改线上配置。" },
-        refactor: { status: "risk", headline: "不敢触碰", detail: "担心破坏隐含副作用，只能继续叠床架屋。" },
-        postmortem: { status: "risk", headline: "责任真空", detail: "归咎于模型幻觉，缺乏独立验真与防复发手段。" },
+        launch: { status: "stable", headline: "原型极快", detail: "若只是内部临时小工具，省时省力。" },
+        peak: { status: "risk", headline: "排障失语", detail: "未验证全量拉取内存风险，出错后难以定位。" },
+        refactor: { status: "risk", headline: "改版易碎", detail: "重复复制的状态判断一改就互相打架。" },
+        review: { status: "risk", headline: "依据缺失", detail: "说不清当时做过哪些假设，也暴露出流程缺少兜底审查。" },
       },
     },
   ]}
@@ -621,6 +622,39 @@ description: 在博客文章（.mdx / enable_jsx: true）中使用全部已注�
       exposedRisk: "不可逆写操作在无人工干预下自动落盘生效。",
     },
   ]}
+/>
+```
+
+---
+
+### 13. `<ResilienceDemo />` — 网络节点失效与韧性绕行实验
+
+上下对照「单一路径系统」与「保留备用路径的系统」，读者可点击底部按钮触发主节点失效，也可直接点击拓扑中的任一中继节点亲手破坏或恢复它，直观观察通信中断、备用路径动态绕行以及冗余路径本身的资源取舍。
+
+- **Props**：
+  - `title?: string`（默认 `"当一个节点突然失效"`）
+  - `subtitle?: string`
+  - `sourceLabel?: string`（默认 `"发送端"`）
+  - `targetLabel?: string`（默认 `"接收端"`）
+  - `singlePathTitle?: string`（默认 `"高度依赖单一路径的系统"`）
+  - `singlePathTradeoff?: string`
+  - `multiPathTitle?: string`（默认 `"保留备用路径的系统"`）
+  - `multiPathTradeoff?: string`
+  - `defaultFailed?: boolean`（默认 `false`）
+  - `footnote?: string`
+
+```mdx
+<ResilienceDemo
+  title="当一个节点突然失效"
+  subtitle="点击中间任意中继节点或下方按钮，对比两种路径设计在意外发生时的去向"
+  sourceLabel="发送端"
+  targetLabel="接收端"
+  singlePathTitle="高度依赖单一路径的系统"
+  singlePathTradeoff="结构简单、平时资源开销较低；只要主节点中断，整条链路随即失效"
+  multiPathTitle="保留备用路径的系统"
+  multiPathTradeoff="平时要承担冗余节点与绕行调度开销；但单点故障时能切向备用链路恢复"
+  defaultFailed={false}
+  footnote="概念性交互示意 · 冗余路径不是免费赠送的安全保障，而是用常态成本换取意外时的退路"
 />
 ```
 

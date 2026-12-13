@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1000 432" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bit-lifecycle-sub-vs-task-title bit-lifecycle-sub-vs-task-desc" id="bit-lifecycle-sub-vs-task-root">
+        <title id="bit-lifecycle-sub-vs-task-title">切走聊天页面时，掐断的是订阅，不是任务</title>
+        <desc id="bit-lifecycle-sub-vs-task-desc">对比 AutumnFlow 中短命的聊天页面订阅与长命的后台查代码任务，展示切走页面撤掉订阅期间后台仍继续运行，再次打开页面即可重新接上进度。</desc>
+        <defs>
+      <style>#bit-lifecycle-sub-vs-task-root { --color-paper:   #16181f;
+      --color-ink:     #f5f5f5;
+      --color-muted:   #bfc0c0;
+      --color-soft:    #949eb2;
+      --color-accent:  #f08a59;
+      --color-link:    #739fdf;
+      --font-sans:     'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace; }
+      #bit-lifecycle-sub-vs-task-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #bit-lifecycle-sub-vs-task-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#bit-lifecycle-sub-vs-task-root .diagram-container { overflow-x: visible; }
+}</style>
+          <pattern id="bit-lifecycle-sub-vs-task-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="0.9" fill="#f5f5f5" fill-opacity="0.06"/>
+          </pattern>
+          <marker id="bit-lifecycle-sub-vs-task-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+            <polygon points="0 0, 9 4, 0 8" fill="#949eb2"/>
+          </marker>
+        </defs>
+
+        <!-- Dark obsidian card background and subtle dot grid -->
+        <rect width="1000" height="432" rx="12" fill="#16181f"/>
+        <rect width="1000" height="432" rx="12" fill="url(#bit-lifecycle-sub-vs-task-dots)"/>
+        <rect x="1" y="1" width="998" height="430" rx="11" fill="none" stroke="#f5f5f5" stroke-opacity="0.10" stroke-width="1"/>
+
+        <!-- Header -->
+        <text x="48" y="44" fill="#949eb2" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">生命周期对照 · AutumnFlow 的页面与后台差事</text>
+        <text x="48" y="76" fill="#f5f5f5" font-size="20" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">切走聊天页面时，掐断的是订阅，不是任务</text>
+
+        <!-- Focal zone: while page is away, backend keeps running -->
+        <rect x="448" y="120" width="272" height="208" rx="8" fill="#f08a59" fill-opacity="0.06" stroke="#f08a59" stroke-opacity="0.30" stroke-width="1" stroke-dasharray="4 4"/>
+        <text x="584" y="144" text-anchor="middle" fill="#f08a59" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">页面离开期间 · 后台照常干活</text>
+
+        <!-- Vertical event markers -->
+        <line x1="448" y1="116" x2="448" y2="332" stroke="#f08a59" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <rect x="384" y="92" width="128" height="24" rx="4" fill="#16181f"/>
+        <rect x="384" y="92" width="128" height="24" rx="4" fill="#f08a59" fill-opacity="0.14" stroke="#f08a59" stroke-opacity="0.55" stroke-width="1"/>
+        <text x="448" y="108" text-anchor="middle" fill="#f08a59" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">切走去问字体</text>
+
+        <line x1="720" y1="116" x2="720" y2="332" stroke="#739fdf" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <rect x="656" y="92" width="128" height="24" rx="4" fill="#16181f"/>
+        <rect x="656" y="92" width="128" height="24" rx="4" fill="#739fdf" fill-opacity="0.14" stroke="#739fdf" stroke-opacity="0.55" stroke-width="1"/>
+        <text x="720" y="108" text-anchor="middle" fill="#739fdf" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">再次切回会话</text>
+
+        <!-- Track 1: Short-lived chat page / subscription -->
+        <text x="48" y="192" fill="#f5f5f5" font-size="15" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">聊天页面（订阅视图）</text>
+        <text x="48" y="212" fill="#949eb2" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">只是进来看看的一扇窗户</text>
+
+        <!-- Visit 1 -->
+        <line x1="240" y1="196" x2="442" y2="196" stroke="#e6e8ee" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="240" cy="196" r="5" fill="#e6e8ee"/>
+        <text x="276" y="176" text-anchor="middle" fill="#bfc0c0" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">头一回打开交代事情</text>
+
+        <circle cx="448" cy="196" r="10" fill="none" stroke="#f08a59" stroke-opacity="0.35" stroke-width="1.5"/>
+        <circle cx="448" cy="196" r="6" fill="#f08a59"/>
+        <text x="372" y="224" text-anchor="middle" fill="#f08a59" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">撤掉订阅（取消视图）</text>
+
+        <!-- Away gap -->
+        <text x="584" y="200" text-anchor="middle" fill="#949eb2" fill-opacity="0.78" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">页面已切走，不再接收推送</text>
+
+        <!-- Visit 2 -->
+        <line x1="726" y1="196" x2="916" y2="196" stroke="#e6e8ee" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="720" cy="196" r="10" fill="none" stroke="#739fdf" stroke-opacity="0.35" stroke-width="1.5"/>
+        <circle cx="720" cy="196" r="6" fill="#739fdf"/>
+        <circle cx="916" cy="196" r="5" fill="#e6e8ee"/>
+        <text x="828" y="176" text-anchor="middle" fill="#739fdf" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">重新订阅，直接看最新进展</text>
+
+        <!-- Track 2: Long-lived background agent task -->
+        <text x="48" y="276" fill="#f5f5f5" font-size="15" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">后台查代码任务</text>
+        <text x="48" y="296" fill="#949eb2" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">由后台托管，不受切页打断</text>
+
+        <line x1="240" y1="280" x2="910" y2="280" stroke="#739fdf" stroke-width="3.5" stroke-linecap="round"/>
+
+        <circle cx="240" cy="280" r="5" fill="#739fdf"/>
+        <text x="268" y="308" text-anchor="middle" fill="#bfc0c0" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">后台接过差事</text>
+
+        <circle cx="516" cy="280" r="4.5" fill="#739fdf"/>
+        <text x="516" y="262" text-anchor="middle" fill="#f5f5f5" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">翻找代码</text>
+
+        <circle cx="636" cy="280" r="4.5" fill="#739fdf"/>
+        <text x="636" y="308" text-anchor="middle" fill="#f5f5f5" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">跑测试并记入会话</text>
+
+        <circle cx="720" cy="280" r="5" fill="#739fdf"/>
+
+        <circle cx="916" cy="280" r="10" fill="none" stroke="#739fdf" stroke-opacity="0.35" stroke-width="1.5"/>
+        <circle cx="916" cy="280" r="6" fill="#739fdf"/>
+        <text x="892" y="308" text-anchor="middle" fill="#739fdf" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">查完收工</text>
+
+        <!-- Time axis -->
+        <line x1="240" y1="360" x2="928" y2="360" stroke="#949eb2" stroke-opacity="0.45" stroke-width="1.2" marker-end="url(#bit-lifecycle-sub-vs-task-arrow)"/>
+        <line x1="240" y1="356" x2="240" y2="364" stroke="#949eb2" stroke-opacity="0.55" stroke-width="1.2"/>
+        <line x1="448" y1="356" x2="448" y2="364" stroke="#f08a59" stroke-opacity="0.70" stroke-width="1.2"/>
+        <line x1="720" y1="356" x2="720" y2="364" stroke="#739fdf" stroke-opacity="0.70" stroke-width="1.2"/>
+        <line x1="916" y1="356" x2="916" y2="364" stroke="#739fdf" stroke-opacity="0.70" stroke-width="1.2"/>
+        <text x="944" y="364" fill="#949eb2" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">时间</text>
+
+        <!-- Footer strip -->
+        <line x1="48" y1="384" x2="952" y2="384" stroke="#f5f5f5" stroke-opacity="0.08" stroke-width="1"/>
+        <text x="48" y="408" fill="#f08a59" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">取消边界</text>
+        <text x="116" y="408" fill="#bfc0c0" font-size="13" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">切走页面只结束“眼下把进度报给我”这份订阅；真正要叫停任务，得由人明确点下“停止”。</text>
+      </svg>

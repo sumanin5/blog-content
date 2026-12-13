@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1000 448" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bit-lifecycle-nested-retry-title bit-lifecycle-nested-retry-desc" id="bit-lifecycle-nested-retry-root">
+        <title id="bit-lifecycle-nested-retry-title">一条长生命周期里，往往套着多条短命的尝试</title>
+        <desc id="bit-lifecycle-nested-retry-desc">展示外层单次提问的长生命周期内嵌套多次断流重试短线，说明为什么未区分两层生命周期会把残稿拼接成十个开头。</desc>
+        <defs>
+      <style>#bit-lifecycle-nested-retry-root { --color-paper:   #16181f;
+      --color-ink:     #f5f5f5;
+      --color-muted:   #bfc0c0;
+      --color-soft:    #949eb2;
+      --color-accent:  #f08a59;
+      --color-link:    #739fdf;
+      --font-sans:     'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace; }
+      #bit-lifecycle-nested-retry-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #bit-lifecycle-nested-retry-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#bit-lifecycle-nested-retry-root .diagram-container { overflow-x: visible; }
+}</style>
+          <pattern id="bit-lifecycle-nested-retry-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="0.9" fill="#f5f5f5" fill-opacity="0.06"/>
+          </pattern>
+        </defs>
+
+        <!-- Dark obsidian card background and subtle dot grid -->
+        <rect width="1000" height="448" rx="12" fill="#16181f"/>
+        <rect width="1000" height="448" rx="12" fill="url(#bit-lifecycle-nested-retry-dots)"/>
+        <rect x="1" y="1" width="998" height="446" rx="11" fill="none" stroke="#f5f5f5" stroke-opacity="0.10" stroke-width="1"/>
+
+        <!-- Header -->
+        <text x="48" y="44" fill="#949eb2" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">生命周期嵌套 · 为什么流式重试会拼出十个开头</text>
+        <text x="48" y="76" fill="#f5f5f5" font-size="20" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">一条长生命周期里，往往套着多条短命的尝试</text>
+
+        <!-- Track 1: Outer long-lived user turn -->
+        <text x="48" y="140" fill="#f5f5f5" font-size="15" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">一次提问（外层长线）</text>
+        <text x="48" y="160" fill="#949eb2" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">用户只交代了这一件事</text>
+
+        <line x1="240" y1="144" x2="910" y2="144" stroke="#739fdf" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="240" cy="144" r="5" fill="#739fdf"/>
+        <text x="260" y="124" text-anchor="middle" fill="#bfc0c0" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">发出问题</text>
+
+        <text x="576" y="124" text-anchor="middle" fill="#739fdf" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">同一轮任务（查过的代码、跑过的测试属于这里）</text>
+
+        <circle cx="916" cy="144" r="10" fill="none" stroke="#739fdf" stroke-opacity="0.35" stroke-width="1.5"/>
+        <circle cx="916" cy="144" r="6" fill="#739fdf"/>
+        <text x="896" y="124" text-anchor="middle" fill="#739fdf" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">交付回答</text>
+
+        <!-- Left column label for nested retries -->
+        <text x="48" y="248" fill="#f5f5f5" font-size="15" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">单次流式尝试</text>
+        <text x="48" y="268" fill="#949eb2" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">内层短线 · 可重试</text>
+        <text x="48" y="286" fill="#f08a59" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">断掉即应作废</text>
+
+        <!-- Nested container zone -->
+        <rect x="240" y="176" width="676" height="176" rx="8" fill="#f5f5f5" fill-opacity="0.025" stroke="#f5f5f5" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="4 4"/>
+        <text x="260" y="200" fill="#949eb2" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">底层响应流多次断开、重新起稿（各是一条短命的线）</text>
+
+        <!-- Attempt 1 (focal abort) -->
+        <line x1="260" y1="236" x2="452" y2="236" stroke="#f08a59" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <circle cx="260" cy="236" r="4" fill="#f08a59"/>
+        <circle cx="456" cy="236" r="5" fill="#f08a59"/>
+        <text x="356" y="224" text-anchor="middle" fill="#f08a59" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">第 1 稿：“……应该存在”</text>
+        <text x="472" y="240" fill="#f08a59" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">连接断开 → 半句话随本稿作废</text>
+
+        <!-- Attempt 2..9 -->
+        <line x1="468" y1="280" x2="640" y2="280" stroke="#f08a59" stroke-opacity="0.65" stroke-width="2.5" stroke-dasharray="6 4"/>
+        <circle cx="468" cy="280" r="4" fill="#f08a59" fill-opacity="0.75"/>
+        <circle cx="644" cy="280" r="5" fill="#f08a59" fill-opacity="0.75"/>
+        <text x="556" y="268" text-anchor="middle" fill="#bfc0c0" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">第 2 ～ 9 稿：反复重起开头</text>
+        <text x="660" y="284" fill="#949eb2" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">每次断流均应丢弃残稿</text>
+
+        <!-- Attempt 10 (success) -->
+        <line x1="660" y1="324" x2="894" y2="324" stroke="#739fdf" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="660" cy="324" r="4" fill="#739fdf"/>
+        <circle cx="900" cy="324" r="9" fill="none" stroke="#739fdf" stroke-opacity="0.35" stroke-width="1.5"/>
+        <circle cx="900" cy="324" r="5.5" fill="#739fdf"/>
+        <text x="780" y="312" text-anchor="middle" fill="#f5f5f5" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">第 10 稿：完整写完并留存</text>
+
+        <!-- Footer strip -->
+        <line x1="48" y1="376" x2="952" y2="376" stroke="#f5f5f5" stroke-opacity="0.08" stroke-width="1"/>
+        <text x="48" y="404" fill="#f08a59" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">拼错原因</text>
+        <text x="116" y="404" fill="#bfc0c0" font-size="13" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">没分清内外两层寿命，把第 1～9 稿断掉的半句话全追加进了外层正文，拼成“十个开头”。</text>
+        <text x="48" y="428" fill="#739fdf" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">留弃边界</text>
+        <text x="116" y="428" fill="#bfc0c0" font-size="13" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif">已完成的查代码、跑测试结果归外层长线（留）；写到一半断掉的残稿归内层短线（弃）。</text>
+      </svg>

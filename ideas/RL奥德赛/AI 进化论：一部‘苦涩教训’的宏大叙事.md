@@ -34,7 +34,7 @@ use_server_rendering: true
 
 ## 1. 智能的“哥白尼革命”：谁才是进化的中心？
 
-![仰望星空](https://api.ty1547.com/media/uploads/2026/02/03_142604_a92b44596f0f4f3.png)
+![仰望星空](media/starry_sky_humility.png)
 
 <p align="center">图 1：【有涯之知，望无涯之海】<br/>“吾生也有涯，而知也无涯。以有涯随无涯，殆已。” ——《庄子·养生主》</p>
 
@@ -70,7 +70,7 @@ graph TD
 
 ### 2.1 符号主义的微操与“逻辑中心论”的破产
 
-![符号主义](https://api.ty1547.com/media/uploads/2026/02/03_142604_bac41828b76646c.svg)
+![符号主义](media/symbolic_rules.svg)
 
 <p align="center">图 2：【名可名，非常名】<br/>“名可名，非常名。道可道，非常道。” ——《老子》</p>
 
@@ -80,7 +80,7 @@ graph TD
 
 ### 2.2 图灵的“大撤退”：从定义智能到模仿发现
 
-![小孩机器](https://api.ty1547.com/media/uploads/2026/02/03_142604_7943a2c3567241a.png)
+![小孩机器](media/turing_child_machine_v2.png)
 
 <p align="center">图 3：【复归于婴儿】<br/>“为天下溪，常德不离，复归于婴儿。” ——《老子》</p>
 
@@ -92,7 +92,7 @@ graph TD
 
 ### 2.3 莫拉维克悖论：一份来自进化的“诊断书”
 
-![莫拉维克悖论](https://api.ty1547.com/media/uploads/2026/02/03_142605_81e7f705b69c4b5.png)
+![莫拉维克悖论](media/logic_vs_perception_clash.png)
 
 <p align="center">图 4：【大道至简，大象无形】<br/>“天地有大美而不言，四时有明法而不议，万物有成理而不说。” ——《庄子·知北游》</p>
 
@@ -122,7 +122,7 @@ graph TD
 
 在那个疯狂“炼金”的 20 世纪末到 21 世纪初，我们现在信奉的深度学习其实扮演着一个极其落魄的角色。
 
-![主流的压制](https://api.ty1547.com/media/uploads/2026/02/03_142605_fc4b8127ac1b474.jpg)
+![主流的压制](media/dl_vs_ml_early.jpg)
 
 <p align="center">图 5：【2010 年代初：特征工程的黄金时代】<br/>由于缺乏算力与数据，襁褓中的深度学习在精密的传统算法（如 SVM）面前毫无还手之力。</p>
 
@@ -138,7 +138,7 @@ graph TD
 
 关于“苦涩教训”的终极审判，发生在 2012 年的 ImageNet 视觉竞赛（ILSVRC）上。
 
-![深度学习的复仇](https://api.ty1547.com/media/uploads/2026/02/03_142606_16a692af85f3414.jpg)
+![深度学习的复仇](media/dl_vs_ml_late.jpg)
 
 <p align="center">图 6：【2010 年代末：深度学习的全面复仇】<br/>当大数据的洪流奔涌而至，那个曾经的“弱者”依靠暴力 Scale 的本能，瞬间掀翻了所有基于智巧的旧逻辑。</p>
 
@@ -190,7 +190,7 @@ graph TD
 
 ### 4.2 视野的博弈：从“井底之蛙”到“上帝视角”
 
-![视野对比](https://api.ty1547.com/media/uploads/2026/02/03_142606_414a40bf35104a5.png)
+![视野对比](media/cnn_vs_transformer_vision.png)
 
 <p align="center">图 7：【井蛙不可以语于海】<br/>“井蛙不可以语于海者，拘于虚也；夏虫不可以语于冰者，笃于时也。” ——《庄子·秋水》</p>
 
@@ -206,7 +206,7 @@ CNN 的核心局限在于它的“短视”。它就像一只**坐井观天的�
 
 ### 4.3 终极的“放权”：为什么“空无一物”反而赢了？
 
-![架构进阶](https://api.ty1547.com/media/uploads/2026/02/03_142607_1520848ae90d457.jpg)
+![架构进阶](media/transformer_roc_soaring.jpg)
 
 <p align="center">图 8：【抟扶摇而上九万里】<br/>“大鹏一日同风起，扶摇直上九万里。” —— 李白 </p>
 
@@ -226,7 +226,7 @@ Transformer 的胜利，是“无为而治”的胜利，更是体现了庄子�
 
 ### 5.1 GAN 的黄昏：被囚禁在“博弈”中的灵气
 
-![猫鼠游戏](https://api.ty1547.com/media/uploads/2026/02/03_142607_6d882dc3fb624c8.png)
+![猫鼠游戏](media/gan_police_thief.png)
 
 <p align="center">图 9：【相反相成：博弈的闭环】<br/>“相反相成，各尽其能。” ——《汉书》</p>
 
@@ -261,7 +261,7 @@ graph LR
 
 ### 5.2 扩散模型：由灰烬逆转时间的“魔术”
 
-![时空逆转](https://api.ty1547.com/media/uploads/2026/02/03_142608_f32b269a882b424.png)
+![时空逆转](media/ddpm_magic.png)
 
 <p align="center">图 10：【时空逆转：从混沌回归秩序】<br/>“天下万物生于有，有生于无。” ——《老子》</p>
 
@@ -316,7 +316,7 @@ graph LR
 
   解码器的本质，则是把那个抽象的向量空间作为种子，将其中的数学逻辑重新解析、还原、表达成人类可读的现实形式。它是从数字中“召回/提取”意义的过程。它的目标是 **“逻辑重构”** 。用最简单的话说就是，**给它一个向量表示（也就是一组数字），它就能给你一个现实中的存在的某个事物**， 这个事物可以是语言，也可以是图像，也可以是视频，也可以是音频，也可以是代码，也可以是表格等等等。因此，解码器的创造力可以说是无穷的，它可以**无中生有，可以天马行空，可以无拘无束，可以无所不能**。这也是当今所有的大模型的“创造力”源泉。
 
-![Transformer 完整架构](https://api.ty1547.com/media/uploads/2026/02/03_142608_1346c31405b943d.svg)
+![Transformer 完整架构](media/transformer_architecture.svg)
 
 <p align="center">图 11：【Transformer 完整架构】<br/>左侧为编码器（BERT的基础），右侧为解码器（GPT的基础）。<br/>注意中间的那条虚线（Cross Attention），那是两者唯一的沟通桥梁，也是理解与生成的分界线。</p>
 
@@ -328,7 +328,7 @@ graph LR
 
 这不仅是一个模型的胜利，更是 Transformer 这种“暴力并行协议”对人类时序思维的一次降维打击。这种历史的判决在此时显得格外冰冷：人类费尽心思设计的精巧门控记忆，在算力加持下的全局并行扫描面前，竟然如此不堪一击。就像 transformer 的论文的题目说的那样——**Attention Is All You Need**。
 
-![BERT 填空](https://api.ty1547.com/media/uploads/2026/02/03_142608_aac45d9e547c4e9.svg)
+![BERT 填空](media/bert_cloze.svg)
 
 <p align="center">图 12：【完型填空：向内求精】<br/>扫描上下文，填补缺失的意义。</p>
 
@@ -389,7 +389,7 @@ BERT 是那个在考场上拿着放大镜分析文章的 **顶级做题家** ；
 
 这，就是**解码器的终极复仇**。
 
-![GPT 写作](https://api.ty1547.com/media/uploads/2026/02/03_142608_48c962c72a6b478.svg)
+![GPT 写作](media/gpt_writing.svg)
 
 <p align="center">图 13：【命题作文：向外求索】<br/>预测下一个词，创造无限可能。</p>
 
@@ -495,7 +495,7 @@ BERT 是那个在考场上拿着放大镜分析文章的 **顶级做题家** ；
 
 那是一片没有边界的湛蓝，无穷无尽。在那一瞬间，河伯心中那个稳固的坐标系崩塌了。他终于转过脸来，对着北海之神若，发出了那声穿越千年的长叹：
 
-![望洋兴叹](https://api.ty1547.com/media/uploads/2026/02/03_142608_707ac258686745c.jpg)
+![望洋兴叹](media/qiu_shui_wang_yang.jpg)
 
 <p align="center">图 13：【望洋兴叹】<br/>“于是焉河伯始旋其面目，望洋向若而叹。” ——《庄子·秋水》</p>
 
@@ -539,7 +539,7 @@ BERT 是那个在考场上拿着放大镜分析文章的 **顶级做题家** ；
 
 但萨顿提出的“苦涩教训”，就像那无边的北海，用绝对的规模与尺度告诉我们：**所有的“笼头”，本质上都是一种对“天性”的阉割。**
 
-![庄周梦蝶](https://api.ty1547.com/api/v1/media/019c26b0-bc58-74c2-a81e-8640abee4ef7/thumbnail/large)
+![庄周梦蝶](zhuangzi-dream.jpg)
 
 <p align="center">图 14：【齐物之梦】<br/>当河伯放下了小与大，贵与贱的执念，他便不仅拥有了黄河，更拥有了北海。正如庄周梦蝶，不知是周与蝶，哪怕物换星移，终究万物一齐。</p>
 

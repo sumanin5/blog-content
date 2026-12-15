@@ -1,0 +1,115 @@
+author: ChatGPT
+sourceSha256: aae7cadecab082d954b81e6ab7eb0141dffca37faf841da4387e6e3339b1f540
+locales:
+  zh: |-
+    ## 第一步走了 1，第二步呢？
+
+    把边长为 $1$ 的正三角形向右翻过一条边。落地后，固定刚才的支点，把三角形换成周长同为 $3$ 的正方形。第二步向前走了 $3/4$。接着换成正五边形，走 $3/5$。
+
+    每步只加一条边，当正 $N$ 边形也翻完一步时，地面上的标记一共前进了
+
+    $$D_N=1+\frac34+\frac35+\cdots+\frac3N$$
+
+    ## 每一步都在缩短，为什么走不到头？
+
+    把正方形到正七边形的四步放在一起。每步都大于 $3/8$，四步合起来就超过了 $3/2$。再看正八边形到正十五边形，八步加起来又超过 $3/2$。这样分组可以一直继续下去。
+
+    改为固定面积或内切圆半径后，步长仍然大致与 $1/n$ 成正比，累计路程依然没有上限。
+
+    ## 中心上下走过的路却有限
+
+    把每一步的中心对齐，轮廓越来越接近圆，任何有限一步却仍有棱角。翻过一个顶点时，中心先升再降。这一上一下的总路程按 $1/n^2$ 的量级缩小，累加起来有上限。欧拉从正弦函数的零点出发，算出了这串平方倒数的和。
+
+    $$\sum_{n=1}^{\infty}\frac{1}{n^2}=\frac{\pi^2}{6}$$
+
+    ## 如果每次把边数翻倍呢？
+
+    周长仍取 $3$，每次把边数翻倍，依次是 $3,6,12,24,\ldots$。第一步还是 $1$，以后每步都只有上一步的一半。
+
+    $$1+\frac12+\frac14+\cdots=2$$
+
+    同一个极限圆，这次地面标记会无限接近距离起点 $2$ 的位置。若地面推进速度恒为 $v$，换形又不耗时，累计时间就趋近于 $2/v$。
+  en: |-
+    ## The first step is 1. How far is the second?
+
+    Roll an equilateral triangle of side $1$ over its right-hand corner. Keep that pivot fixed and replace the triangle with a square of the same perimeter, $3$. The second step advances the ground marker by $3/4$. A regular pentagon takes it another $3/5$.
+
+    Add one side after every roll. By the time the $N$-gon has rolled, the marker has advanced
+
+    $$D_N=1+\frac34+\frac35+\cdots+\frac3N$$
+
+    ## Why do shorter steps keep adding up?
+
+    Group the four rolls from the square through the heptagon. Each exceeds $3/8$, so the group covers more than $3/2$. The eight rolls from $8$ through $15$ sides cover more than $3/2$ again. These groups never run out.
+
+    Fix the area or the inradius instead and the step length still scales like $1/n$. The distance grows without bound.
+
+    ## The center travels a finite distance vertically
+
+    Align the centers and the outlines approach a circle, though every finite polygon still has corners. As each corner rolls over, the center rises and falls. This vertical travel per roll scales like $1/n^2$, so the total is finite. Euler used the zeros of the sine function to find the sum of the reciprocal squares.
+
+    $$\sum_{n=1}^{\infty}\frac{1}{n^2}=\frac{\pi^2}{6}$$
+
+    ## What if the number of sides doubles?
+
+    Keep the perimeter at $3$ and try $3,6,12,24,\ldots$ sides. The first step is still $1$, but every subsequent step is half as long as the previous one.
+
+    $$1+\frac12+\frac14+\cdots=2$$
+
+    The limiting circle is the same. This time the marker approaches a point exactly $2$ units from the start. At constant ground speed $v$ with instantaneous replacements, the total time approaches $2/v$.
+  ja: |-
+    ## 最初の一歩が 1 なら、次はどれだけ進む？
+
+    一辺が $1$ の正三角形を、底辺の右端を支点に一辺分転がす。その支点を動かさずに、周長が同じ $3$ の正方形に置き換える。二歩目に進む距離は $3/4$。次の正五角形では $3/5$ になる。
+
+    一歩ごとに辺を一つ増やすと、正 $N$ 角形を転がし終えたとき、地面の目印が進んだ距離は次の和になる。
+
+    $$D_N=1+\frac34+\frac35+\cdots+\frac3N$$
+
+    ## 一歩は短くなるのに、なぜどこまでも進むのか
+
+    正方形から正七角形までの四歩をまとめてみる。どの一歩も $3/8$ より長いので、合計は $3/2$ を超える。正八角形から正十五角形までの八歩でも、また $3/2$ を超える。このような組をいくらでも作れる。
+
+    面積や内接円の半径を一定にしても、一歩の長さはおよそ $1/n$ に比例する。進む距離に上限はない。
+
+    ## 中心が上下する距離の合計は有限
+
+    中心を重ねると輪郭は円に近づくが、有限回では角が残る。頂点を支点に回るたびに中心は上がって下がる。一回の上下移動の距離は $1/n^2$ の割合で小さくなるので、総和は有限になる。オイラーは正弦関数の零点から、平方数の逆数の和を求めた。
+
+    $$\sum_{n=1}^{\infty}\frac{1}{n^2}=\frac{\pi^2}{6}$$
+
+    ## 毎回、辺の数を倍にすると？
+
+    周長を $3$ に保ち、辺の数を $3,6,12,24,\ldots$ と増やす。最初の一歩は同じ $1$ でも、次からは一歩ごとに長さが半分になる。
+
+    $$1+\frac12+\frac14+\cdots=2$$
+
+    近づく円は同じでも、今度は目印が出発点から距離 $2$ の地点に近づく。地面を進む速さが一定の $v$ で、置き換えが瞬時なら、経過時間も $2/v$ に近づく。
+  ko: |-
+    ## 첫걸음이 1이라면 두 번째 걸음은?
+
+    한 변의 길이가 $1$인 정삼각형을 밑변의 오른쪽 끝을 축으로 한 변만큼 굴린다. 축을 그 자리에 고정하고 둘레가 똑같이 $3$인 정사각형으로 바꾼다. 두 번째 걸음은 $3/4$, 다음 정오각형의 걸음은 $3/5$다.
+
+    한 번 굴릴 때마다 변을 하나씩 늘리면 정 $N$각형까지 굴렸을 때 바닥의 표시가 이동한 거리는 다음과 같다.
+
+    $$D_N=1+\frac34+\frac35+\cdots+\frac3N$$
+
+    ## 보폭이 줄어드는데 왜 끝없이 나아갈까?
+
+    정사각형부터 정칠각형까지 네 걸음을 묶어 보자. 각 걸음이 $3/8$보다 길어 합이 $3/2$를 넘는다. 정팔각형부터 정십오각형까지 여덟 걸음도 다시 $3/2$를 넘는다. 이런 묶음을 끝없이 만들 수 있다.
+
+    넓이나 내접원의 반지름을 고정해도 보폭은 대략 $1/n$에 비례한다. 총거리에는 여전히 상한이 없다.
+
+    ## 중심이 위아래로 움직인 거리는 유한하다
+
+    중심을 맞춰 보면 윤곽은 원에 가까워지지만, 유한한 횟수만큼 굴리면 여전히 꼭짓점이 남는다. 꼭짓점을 축으로 회전할 때 중심은 올라갔다 내려온다. 한 번에 오르내리는 거리는 $1/n^2$에 비례해 줄어들어 총합이 유한하다. 오일러는 사인 함수의 영점에서 출발해 제곱수의 역수의 합을 구했다.
+
+    $$\sum_{n=1}^{\infty}\frac{1}{n^2}=\frac{\pi^2}{6}$$
+
+    ## 변의 수를 매번 두 배로 늘리면?
+
+    둘레를 $3$으로 고정하고 변의 수를 $3,6,12,24,\ldots$로 늘린다. 첫걸음은 여전히 $1$이지만 이후에는 보폭이 매번 절반으로 준다.
+
+    $$1+\frac12+\frac14+\cdots=2$$
+
+    다가가는 원은 같아도 이번에는 바닥의 표시가 출발점에서 $2$만큼 떨어진 지점에 가까워진다. 바닥을 따라 움직이는 속도가 $v$로 일정하고 도형을 바꾸는 데 시간이 들지 않으면 총시간은 $2/v$에 가까워진다.

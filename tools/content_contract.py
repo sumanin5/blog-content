@@ -5,6 +5,7 @@ The pre-commit mode reads the complete Git index, never unstaged working files.
 """
 
 import argparse
+import hashlib
 import io
 import re
 import subprocess
@@ -25,6 +26,15 @@ def is_content_path(value):
     return (path.suffix.lower() in {".md", ".mdx"}
             and path.stem.upper() not in DOCUMENTS
             and not any(part.startswith(".") for part in path.parts))
+
+
+def is_contract_input(name):
+    path = PurePosixPath(name)
+    return is_content_path(name) or (
+        len(path.parts) == 3 and path.parts[0] in {"articles", "ideas"}
+        and not any(part.startswith(".") for part in path.parts)
+        and (name.endswith(".summary.yaml") or path.suffix.lower() == ".html")
+    )
 
 
 class UniqueLoader(yaml.SafeLoader):
@@ -59,9 +69,36 @@ def metadata(text):
     return value
 
 
+def validate_summaries(files):
+    errors = []
+    for name, text in files.items():
+        if not name.endswith(".summary.yaml"):
+            continue
+        stem = name.removesuffix(".summary.yaml")
+        sources = [stem + ext for ext in (".md", ".mdx", ".html") if stem + ext in files]
+        if len(sources) != 1 or PurePosixPath(stem).name == "index":
+            errors.append(f"{name}: expected one adjacent article with the same filename stem")
+            continue
+        try:
+            note = yaml.load(text, Loader=UniqueLoader)
+            if not isinstance(note, dict) or not isinstance(note.get("author"), str) or not note["author"].strip():
+                raise ValueError("missing summary author")
+            locales = note.get("locales")
+            for lang in ("zh", "en", "ja", "ko"):
+                if not isinstance(locales, dict) or not isinstance(locales.get(lang), str) or len(locales[lang].strip()) < 20:
+                    raise ValueError(f"missing or incomplete {lang} summary")
+            source = files[sources[0]].replace("\r\n", "\n")
+            digest = hashlib.sha256(source.encode("utf-8")).hexdigest()
+            if note.get("sourceSha256") != digest:
+                print(f"{name}: review summary against {sources[0]} (sourceSha256: {digest})", file=sys.stderr)
+        except (ValueError, TypeError, yaml.YAMLError) as exc:
+            errors.append(f"{name}: invalid summary: {exc}")
+    return errors
+
+
 def validate(files):
     """Return all violations of the strict v1 schema, with conflicting paths."""
-    errors, parsed, categories, articles = [], {}, {}, {}
+    errors, parsed, categories, articles = validate_summaries(files), {}, {}, {}
     urls = {f"/posts/{kind}/categories": "reserved category listing"
             for kind in ("articles", "ideas")}
     for name, text in sorted(files.items()):
@@ -111,7 +148,7 @@ def working_files(root):
     result = {}
     for path in sorted(root.rglob("*")):
         relative = path.relative_to(root).as_posix()
-        if path.is_file() and is_content_path(relative):
+        if path.is_file() and is_contract_input(relative):
             if not path.resolve().is_relative_to(root):
                 raise ValueError(f"{relative}: source escapes repository")
             result[relative] = path.read_text(encoding="utf-8")
@@ -128,7 +165,7 @@ def staged_files(root):
         info, raw_path = entry.split(b"\t", 1)
         mode, oid, stage = info.split()
         name = raw_path.decode("utf-8")
-        if not is_content_path(name):
+        if not is_contract_input(name):
             continue
         if stage != b"0":
             raise ValueError(f"{name}: unresolved merge conflict")

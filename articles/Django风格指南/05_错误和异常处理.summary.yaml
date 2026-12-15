@@ -1,0 +1,19 @@
+author: ChatGPT
+sourceSha256: e3a793deb501f5b6690e5022d246d266eca1d7a6eba9b89ee44176213c7fe5ee
+locales:
+  zh: |-
+    表单字段填错、业务规则拒绝操作、服务器意外中断，客户端需要采取的动作各不相同。若错误有时是字符串、有时又是嵌套列表，每个页面都要重新猜一次。
+
+    把 Django 和 DRF 的异常集中转换为约定好的响应，保留字段位置、错误代码和可读消息。业务代码只说明失败原因，接口层决定 HTTP 状态和返回格式，未知故障则留给日志和排查。
+  en: |-
+    A bad field, a rejected operation and a server failure call for different responses from the client. Inconsistent strings, lists and nested objects force every screen to guess what happened.
+
+    A central handler translates Django and DRF exceptions into a predictable response. Preserve field paths, codes and readable messages. The service reports the cause, the API chooses the HTTP status, and unexpected failures remain visible in logs.
+  ja: |-
+    入力ミス、業務上の拒否、サーバー障害では、利用者が取れる行動が違う。文字列や配列が毎回違う形で返ると、画面ごとに解釈が必要になる。
+
+    Django と DRF の例外を共通のハンドラーで整え、対象の項目、コード、説明を残す。業務側は失敗の理由を伝え、API 側が HTTP ステータスを決める。予期しない障害はログで追えるようにする。
+  ko: |-
+    입력 오류와 업무 규칙에 따른 거절, 서버 장애는 사용자가 취할 수 있는 조치가 다르다. 오류가 문자열이나 중첩 목록으로 제각각 오면 화면마다 해석을 다시 해야 한다.
+
+    공통 처리기에서 Django와 DRF의 예외를 변환해 필드 경로, 오류 코드와 설명을 보존한다. 서비스는 실패 이유를 알리고 API가 HTTP 상태를 정한다. 예기치 않은 장애는 로그에 남긴다.

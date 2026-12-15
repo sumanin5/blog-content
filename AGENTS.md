@@ -110,6 +110,13 @@ cover: assets/background-tasks-cover.png
 - 只有用到 JSX 组件时才设 `enable_jsx: true`（建议使用 `.mdx` 扩展名）；普通 Markdown、数学公式、Mermaid 不需要。
 - 想让文章下线：改成 `status: draft`，不要删除文件。
 
+### 同步撰写文章页的 AI 摘要
+
+- AI 助手写完或改完文章后，通读定稿，直接在原文旁撰写或修订同名 `.summary.yaml` 文件。将原来的 `.md`、`.mdx` 或 `.html` 扩展名替换为 `.summary.yaml`，重命名、移动和提交时把两者放在一起。已有文章的作者、列表短介 `summary`、发布时间保持原样。尊重 `ai_summary: false`，不得公开未发布内容。
+- 文件顶层的 `author` 写实际撰写摘要的助手名称（例如 `ChatGPT`）。正文修改后先重新核读摘要，确认对应，再更新 `sourceSha256`。使用原文完整文件的 SHA-256，换行统一为 LF。不要只改校验值。
+- 用 `locales.zh`、`en`、`ja`、`ko` 四个 YAML 块标量各写一份可独立阅读的 Markdown。提炼关键判断、例子和适用条件，随内容安排篇幅。保留原文的疑问和不确定性，不替作者补立场。公式用 `$...$` 或 `$$...$$`，无需双写反斜杠。
+- 具体样例见 `ideas/数海拾贝/一个三角形要滚多远才会变成圆.summary.yaml`。不要等上线时调用模型补写。
+
 ## 3.5 MDX 组件与原子化组合规范
 
 只有文章用到 JSX 组件时才在 Frontmatter 设置 `enable_jsx: true`（建议使用 `.mdx` 扩展名）。**全部已注册 MDX 组件（13 个交互引擎、自定义图表/按钮与所有通用原子组件）的完整 Props、使用边界、Tailwind 类名白名单与可复制示例，统一维护在技能 `.agent/skills/mdx-components/SKILL.md`**，编写 `.mdx` 文章前请先按需读取该技能。

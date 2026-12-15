@@ -1,0 +1,19 @@
+author: ChatGPT
+sourceSha256: 6d7aeba532490d1767c188804a7745f551b2e53d3888ee8f5db39e5dc32a36b9
+locales:
+  zh: |-
+    一份能直接联调的接口文档，需要让调用者知道哪些值合法、成功后拿到什么、失败时如何处理。枚举列出可选值，字段描述说明含义，示例给出一份能照着发送的请求。
+
+    `response_model` 参与正常响应的校验和字段过滤。`responses` 可以补全错误状态和示例，实际错误仍要由处理代码按约定返回。核对文档时，也要拿一次真实的失败响应来比对。
+  en: |-
+    Useful API docs let a caller assemble a valid request and recognize both success and failure. Enums show choices, descriptions explain fields and examples show how the pieces fit.
+
+    `response_model` validates and filters normal output. `responses` documents additional statuses and examples. The error handler still has to return that shape, so compare the schema with a real failure.
+  ja: |-
+    呼び出す側が正しいリクエストを組み立て、成功と失敗の両方を判断できる文書を目指す。列挙型で候補を示し、説明と例で入力方法を伝える。
+
+    `response_model` は通常の応答を検証し、返す項目を絞る。`responses` にエラーの例を書いたら、実際のハンドラーが同じ形を返しているか、失敗時の応答と照らし合わせる。
+  ko: |-
+    호출자가 유효한 요청을 만들고 성공과 실패를 구분할 수 있어야 문서를 바로 쓸 수 있다. 열거형은 선택지를, 설명과 예시는 입력 방법을 보여 준다.
+
+    `response_model`은 정상 응답을 검증하고 필드를 걸러 낸다. `responses`에 오류 상태와 예시를 적었다면 실제 오류 처리기가 그 형식으로 응답하는지 실패 사례와 대조한다.

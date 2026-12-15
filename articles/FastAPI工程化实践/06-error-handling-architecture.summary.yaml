@@ -1,0 +1,19 @@
+author: ChatGPT
+sourceSha256: 326926cba41bc9d35151e74375d1cca4eed8d3899515852060c3e45f80efc76b
+locales:
+  zh: |-
+    同一条业务规则可能在 HTTP 请求、定时任务和脚本里触发。若服务层直接抛出 `HTTPException`，后台任务也得理解一次请求的状态码，才能判断业务上发生了什么。
+
+    让服务抛出有具体含义的异常，由 FastAPI 的全局处理器映射为状态码和统一的错误结构。客户端按稳定的错误码采取行动，意外故障的诊断细节留在服务端。
+  en: |-
+    The same rule can fail in an HTTP request, a scheduled job or a script. If the service raises `HTTPException`, every caller has to interpret an HTTP status to understand the business outcome.
+
+    Raise a domain exception and let a global FastAPI handler assign the status and response shape. Clients can act on a stable code while diagnostic details stay on the server.
+  ja: |-
+    同じ業務規則は HTTP リクエストでも定期ジョブでも使う。サービスが `HTTPException` を投げると、ジョブまで HTTP ステータスの意味を解釈する必要が生じる。
+
+    業務上の理由を表す例外を投げ、FastAPI の共通ハンドラーでステータスと応答形式を決める。クライアントには安定したコードを返し、調査用の詳細はサーバーに残す。
+  ko: |-
+    같은 업무 규칙이 HTTP 요청과 예약 작업, 스크립트에서 모두 쓰인다. 서비스가 `HTTPException`을 던지면 백그라운드 작업도 HTTP 상태를 해석해야 원인을 알 수 있다.
+
+    업무상 실패를 나타내는 예외를 던지고 FastAPI 전역 처리기에서 상태와 응답 형식을 결정한다. 클라이언트는 고정된 코드로 대응하고 진단 정보는 서버에 남긴다.

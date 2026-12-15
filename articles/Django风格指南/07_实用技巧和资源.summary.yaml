@@ -1,0 +1,19 @@
+author: ChatGPT
+sourceSha256: 9cc214f1edcd52d0cdf32f75fda9bff1dd9c25779c43a60674413b654e114c19
+locales:
+  zh: |-
+    一条更新请求只改了昵称，哪些字段可以写，值是否真的变了，更新后要不要发邮件？这几个问题可以分开回答。
+
+    `model_update` 按允许的字段逐项比较，执行校验，保存有变化的内容。具体的 `user_update` 决定权限和通知。把类型注解优先补在 Service 和 Selector 的边界上，调用者在运行之前就能发现一部分参数或返回值不匹配的问题。
+  en: |-
+    A request changes a nickname. Which fields are writable, did anything change, and should a notification go out?
+
+    The shared `model_update` helper compares allowed fields, validates the model and saves changes. The specific `user_update` service decides permissions and notifications. Type hints on service and selector boundaries let a checker catch incompatible arguments and return values before execution.
+  ja: |-
+    ニックネームの変更では、書き換えてよい項目、実際の変更の有無、通知の要否を別々に判断できる。
+
+    共通の `model_update` は許可された項目を比較し、検証して変更を保存する。権限と通知は個別の `user_update` が扱う。Service と Selector の境界に型を付けると、引数や戻り値の食い違いを実行前に見つけやすい。
+  ko: |-
+    닉네임 변경 요청에는 수정 가능한 필드, 실제 값의 변경 여부, 알림을 보낼 조건이 얽혀 있다.
+
+    공통 함수 `model_update`는 허용된 필드를 비교하고 검증한 뒤 변경 사항을 저장한다. 권한과 알림은 `user_update`가 결정한다. 서비스와 셀렉터의 인자와 반환값에 타입을 명시하면 호출 오류를 실행 전에 발견할 수 있다.

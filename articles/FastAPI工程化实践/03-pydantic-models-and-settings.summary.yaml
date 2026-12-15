@@ -1,0 +1,19 @@
+author: ChatGPT
+sourceSha256: 0a77d6e505ce623e39deaab943f8cb6b7604c006441292360179ed6e94460e80
+locales:
+  zh: |-
+    注册时要接收密码，展示资料时却不该返回密码。若创建、更新、响应都共用一个模型，字段很快会充满“有时必填、有时禁止”的例外。
+
+    按数据流向定义 Pydantic 模型，让必填项和允许公开的字段一目了然。用内置约束处理常规校验，用 `from_attributes=True` 从 ORM 对象读取属性。运行配置也按模块拆分，让每个模块只接触需要的设置。
+  en: |-
+    Registration accepts a password that a profile response must omit. One model for creation, updates and output soon accumulates exceptions.
+
+    Separate Pydantic models make required and public fields explicit. Use built-in constraints for common checks and `from_attributes=True` to read ORM objects. Group runtime settings by the module that needs them.
+  ja: |-
+    登録時に受け取るパスワードをプロフィールの応答に含めてはいけない。作成、更新、出力に一つのモデルを使うと、必須項目にも例外が増えていく。
+
+    用途ごとに Pydantic モデルを分け、標準の制約で値を検証する。ORM の属性は `from_attributes=True` で読み取れる。実行時の設定も利用するモジュールごとにまとめる。
+  ko: |-
+    가입할 때 받는 비밀번호는 프로필 응답에서 빠져야 한다. 생성과 수정, 응답에 같은 모델을 쓰면 필수 항목마다 예외가 생긴다.
+
+    용도별로 Pydantic 모델을 나누고 기본 제약으로 값을 검증한다. ORM 속성은 `from_attributes=True`로 읽는다. 실행 설정도 사용하는 모듈별로 묶는다.

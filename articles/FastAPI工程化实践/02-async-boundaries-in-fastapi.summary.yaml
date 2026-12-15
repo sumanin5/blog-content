@@ -1,0 +1,19 @@
+author: ChatGPT
+sourceSha256: 831be5f22e641a7d8246164bf13c10c9049b508d412e5df3dff66a404817120a
+locales:
+  zh: |-
+    一个请求在等外部接口时，事件循环能不能转去处理别的请求，取决于等待期间有没有交还控制权。把同步 SDK 直接放进 `async def`，它照样会卡住同一循环里的其他任务。
+
+    异步客户端配合 `await` 使用。全程同步的路由可以用 `def`，混合调用时把阻塞的那一段放进线程池。线程数量有限，重计算还要另做安排。
+  en: |-
+    While a request waits for a remote service, can the event loop run another task? A synchronous SDK called directly inside `async def` still blocks that loop.
+
+    Use `await` with an async client. A fully synchronous route can use `def`. In a mixed route, offload the blocking call to a thread pool. Its workers are finite, and CPU-heavy work needs a separate plan.
+  ja: |-
+    外部サービスの応答を待つ間、イベントループに制御が戻れば別の処理を進められる。`async def` の中でも同期 SDK を直接呼ぶとループは止まる。
+
+    非同期クライアントには `await` を使う。全体が同期処理なら `def` で書ける。両者が混ざるときはブロックする部分をスレッドプールに移す。スレッド数には限りがあり、重い計算には別の対策が要る。
+  ko: |-
+    외부 응답을 기다리는 동안 이벤트 루프에 제어권을 돌려줘야 다른 요청을 처리할 수 있다. `async def` 안에서 동기 SDK를 직접 호출해도 루프는 멈춘다.
+
+    비동기 클라이언트에는 `await`를 쓴다. 전부 동기식인 라우트는 `def`로 두고 혼합된 경우 차단 구간만 스레드 풀에 넘긴다. 스레드 수는 제한되며 무거운 계산은 별도로 설계해야 한다.

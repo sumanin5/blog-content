@@ -1,0 +1,19 @@
+author: ChatGPT
+sourceSha256: ca3a65a7ba0c05396f94c67413026cfcf0f541dac885b08c0941174c5894c66b
+locales:
+  zh: |-
+    后台发了一篇新文章，详情页更新了，首页列表却没动。沿着请求往回查，先看浏览器是否访问了服务器，再看整页输出和列表查询各自复用了什么。
+
+    发布动作若发生在独立后端，可以在写入成功后发送 Webhook，让 Next.js 的 Route Handler 按标签刷新受影响的数据。通知失败要有记录，已经成功保存的文章仍应保留。
+  en: |-
+    A newly published post appears on its detail page but the home feed stays unchanged. Check whether the browser contacted the server, then inspect the cached page output and list query separately.
+
+    An independent backend can send a webhook after a successful write. A Next.js Route Handler revalidates the relevant tags. Log notification failures while preserving the successful publication.
+  ja: |-
+    新しい記事の詳細は見えるのにトップの一覧に出ない。ブラウザーが通信したかを確認し、ページの描画結果と一覧の取得結果を順に調べる。
+
+    別のバックエンドで公開した場合は、保存成功後に Webhook を送り、Next.js の Route Handler で関連タグを再検証する。通知に失敗しても保存済みの記事は残し、失敗を記録する。
+  ko: |-
+    새 글이 상세 페이지에는 보이는데 첫 화면 목록에는 없다. 브라우저가 서버에 요청했는지 확인한 뒤 페이지 렌더링 결과와 목록 쿼리가 각각 무엇을 재사용했는지 살핀다.
+
+    별도 백엔드에서 발행하면 저장 성공 후 웹훅을 보내 Next.js Route Handler가 관련 태그를 재검증하게 할 수 있다. 알림이 실패하면 기록을 남기고 저장된 글은 유지한다.

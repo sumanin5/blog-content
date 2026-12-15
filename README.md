@@ -14,6 +14,7 @@ blog-content/
 │   └── <专栏目录>/
 │       ├── index.md              # 专栏元数据与介绍
 │       ├── 01-<文章>.md          # 文章
+│       ├── 01-<文章>.summary.yaml # 同名四语阅读摘要
 │       └── assets/               # 图片、图标（也可以叫 media/）
 ├── ideas/                        # 「想法流」
 │   └── <专栏目录>/ ...
@@ -125,7 +126,20 @@ CONTENT_DIR=/path/to/blog-content bun run dev
 - 修改文章：编辑原文件并保留 `slug`，校验通过后提交。
 - 下线文章：改为 `status: draft`（或 `archived`）；删除源文件会在下次构建部署后从站点移除，请谨慎使用。
 - 新建分类：在中文分类目录中创建 `index.md`，至少填写 `title` 和显式 `slug`，完整模板见 [AGENTS.md](AGENTS.md)。分类 `slug` 在同一板块（`articles` / `ideas`）内唯一。
-- 图片与文章源码一并提交，全部内容在部署时全量构建，不依赖数据库或后台手动同步。Stillwater 部署工作流同时会增量生成并缓存四语种 AI 阅读摘要，无需在本仓库手工维护。
+- 图片、文章源码和同名阅读摘要一起提交。普通部署不调用模型。
+
+## 文章页的 AI 摘要
+
+写文章的助手在定稿后通读全文，在同一目录把原文件的扩展名换成 `.summary.yaml`，创建或更新这份摘要。示例见 [三角形的四语摘要](ideas/数海拾贝/一个三角形要滚多远才会变成圆.summary.yaml)。文章改名或移动时，摘要也一起改名或移动。
+
+- `author` 只给摘要署名，填写实际撰写者，例如 `ChatGPT`。保留原文的作者与用于列表和搜索的 `summary`。
+- `locales` 下用 `zh`、`en`、`ja`、`ko` 四个多行文本块写 Markdown。数学使用 `$...$` 或 `$$...$$`，在 YAML 的 `|-` 块中原样保留反斜杠。
+- `sourceSha256` 对应完整原文文件，按 UTF-8、LF 换行计算。原文更新后先核读修改摘要，再用下方命令取得新校验值。发布时若没有有效摘要或匹配的备用缓存，页面会隐藏摘要入口。
+
+```bash
+python3 -c 'import hashlib, pathlib, sys; print(hashlib.sha256(pathlib.Path(sys.argv[1]).read_text(encoding="utf8").encode()).hexdigest())' "ideas/数海拾贝/一个三角形要滚多远才会变成圆.html"
+python3 tools/content_contract.py
+```
 
 ## 相关文档
 

@@ -1,0 +1,19 @@
+author: ChatGPT
+sourceSha256: a9c5d9a2fe8c7daa4e42703a462539467cca6971e9050c3e8d06549dac892e35
+locales:
+  zh: |-
+    在 Montree 里取消 PDF 导出，排版进程接到停止通知时，可能还在读临时文件。窗口可以先关，但得有一个活得更久的程序，等排版确实退出后再清理目录。
+
+    换成一个要跑很久的 AI 任务，关掉页面又可能意味着“等你做好我再来看”。这时进度要留在页面之外。连后台也可能重启，就得把已经完成的工作存下来。设计一个功能时，还要替用户想好，离开以后谁接手，回来时能接着做什么。
+  en: |-
+    Cancel a PDF export in Montree and the typesetter may still be reading temporary files when it receives the stop request. The window can close first if a longer-lived process waits for the typesetter to exit and then cleans up.
+
+    Closing an AI task’s tab may mean “I’ll come back when it’s done.” Progress must then live outside the page. If the worker can restart, completed work needs durable storage. Who takes over when the user leaves, and what can they resume?
+  ja: |-
+    Montree で PDF 出力を取り消しても、停止の通知を受けた組版プロセスがまだ一時ファイルを読んでいるかもしれない。ウィンドウを先に閉じるなら、別のプロセスが終了を見届けてから片付ける必要がある。
+
+    長い AI 処理なら、タブを閉じるのは「終わる頃に戻る」という意味にもなる。進捗は画面の外で管理し、裏側の処理も再起動するなら完了した分を保存する。離れた後は誰が引き継ぎ、戻ったらどこから再開できるだろう。
+  ko: |-
+    Montree에서 PDF 내보내기를 취소해도 조판 프로세스는 중지 요청을 받은 순간 임시 파일을 읽고 있을 수 있다. 창을 먼저 닫으려면 더 오래 살아 있는 프로세스가 종료를 확인한 뒤 파일을 정리해야 한다.
+
+    오래 걸리는 AI 작업에서는 탭을 닫는 행동이 ‘끝나면 다시 올게’라는 뜻일 수 있다. 진행 상황을 화면 밖에서 관리하고 백그라운드 작업도 재시작할 수 있다면 완료한 내용은 따로 저장해야 한다. 사용자가 떠나면 누가 이어받고, 돌아오면 어디서 다시 시작할 수 있을까?

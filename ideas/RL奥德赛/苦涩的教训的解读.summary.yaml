@@ -1,0 +1,19 @@
+author: ChatGPT
+sourceSha256: b318108f14d3d5582b03051e3e3bb3e4af14abafada72f09c4a3af06409e222f
+locales:
+  zh: |-
+    棋手积累多年的判断，为什么有时会输给一个能往后多看几步的程序？萨顿回顾国际象棋、围棋、语音和视觉研究，指出一个反复出现的时间差。把专家经验写进程序，眼前往往见效。多年后，能把新增算力用在搜索和学习上的方法，还在继续进步。
+
+    这条教训的苦涩之处，也在于研究者的投入。越是花心血理解了某个领域，越难接受机器可能沿着另一条路走得更远。
+  en: |-
+    Why can a program that looks further ahead outplay years of expert judgment? Across chess, Go, speech and vision, Sutton points to a difference in timescales. Encoding expertise often pays off immediately. Methods that put additional computation into search and learning can keep improving years later.
+
+    Part of the bitterness is personal. The more effort researchers invest in understanding a field, the harder it is to accept that a machine might find a different way through it.
+  ja: |-
+    長年かけて磨いた棋士の判断を、より先まで読めるプログラムが上回るのはなぜか。サットンはチェス、囲碁、音声、画像の研究に共通する時間差を見る。専門家の知識を組み込むとすぐに効果が出る。増えた計算量を探索と学習に使える手法は、その後も長く伸び続ける。
+
+    苦さには研究者の思い入れもある。理解に時間を費やした分だけ、機械が別の道を見つけて先へ進むことを受け入れにくくなる。
+  ko: |-
+    오랜 세월 갈고닦은 판단을 더 멀리 내다보는 프로그램이 앞서는 이유는 무엇일까? 서튼은 체스와 바둑, 음성과 시각 연구에서 시간에 따른 차이를 짚는다. 전문가의 지식을 넣으면 당장 성과가 나기 쉽다. 늘어나는 계산량을 탐색과 학습에 쓸 수 있는 방법은 그 뒤로도 계속 발전한다.
+
+    씁쓸함에는 연구자의 애착도 담겨 있다. 한 분야를 이해하는 데 오랜 시간을 들일수록 기계가 다른 길로 더 멀리 갈 수 있다는 사실을 받아들이기 어려워진다.

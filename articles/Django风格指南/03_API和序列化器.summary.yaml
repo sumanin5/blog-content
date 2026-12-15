@@ -1,0 +1,19 @@
+author: ChatGPT
+sourceSha256: 638672e1b791ffdcf9581ff329ed30cf15ca6e985b8fe922012a02c43662ea12
+locales:
+  zh: |-
+    用户列表涉及三个独立问题。客户端可以传哪些筛选条件，当前用户能看见哪些记录，每条记录又能返回哪些字段？
+
+    `FilterSerializer` 解析查询参数，Selector 限定数据范围，输出序列化器列出允许公开的字段。写入时，输入序列化器校验请求，Service 执行业务操作。这样，即使模型新增了内部字段，客户端得到的响应也不会跟着无意改变。
+  en: |-
+    A user list involves three decisions. Which filters may clients send? Which records may this caller see? Which fields may leave the server?
+
+    A `FilterSerializer` parses query parameters, a selector scopes the records and an output serializer lists public fields. For writes, an input serializer checks the request before calling a service. An internal model field can then be added without accidentally changing the response.
+  ja: |-
+    ユーザー一覧では、受け付ける絞り込み条件、閲覧できるレコード、公開する項目を分けて考える。
+
+    `FilterSerializer` が検索条件を読み取り、Selector が取得範囲を限定し、出力用シリアライザーが返す項目を決める。更新時は入力を検証して Service に渡す。モデルに内部用の項目が増えても、意図せず応答に混ざるのを防げる。
+  ko: |-
+    사용자 목록을 만들 때는 허용할 검색 조건, 요청자가 볼 수 있는 레코드, 응답에 넣을 필드를 각각 정해야 한다.
+
+    `FilterSerializer`가 쿼리 매개변수를 읽고 셀렉터가 조회 범위를 정한다. 출력 직렬화기는 공개할 필드를 명시한다. 쓰기 요청은 입력 직렬화기로 검증한 뒤 서비스에 넘긴다. 모델에 내부 필드가 늘어도 응답에 따라 나가지 않는다.

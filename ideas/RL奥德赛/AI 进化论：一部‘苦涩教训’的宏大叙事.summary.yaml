@@ -1,0 +1,19 @@
+author: ChatGPT
+sourceSha256: 47a93e34db325458a1866e98d4ade5b95025873da83adbd4903bc417dad40c9b
+locales:
+  zh: |-
+    早期的视觉系统由人先规定该找哪些边缘、纹理和形状。深度网络把其中一部分选择也交给了训练。随着数据和计算资源增加，原来能帮模型省力的经验，有时反而限制了它能发现的关系。
+
+    卷积与注意力、对抗生成与扩散、语言模型的下一个词预测，都可以放在这个问题下重新看。设计者把哪些判断提前写进结构，又给学习留下多少空间？选择训练目标和计算方式，仍然是人的工作。
+  en: |-
+    Early vision systems relied on people to specify edges, textures and shapes. Deep networks learned many of those choices from examples. With more data and computation, an assumption that once saved effort could also limit the relationships a model could discover.
+
+    Convolution and attention, adversarial training and diffusion, and next-token prediction raise a common question. What does the architecture decide in advance, and what can training discover? People still choose the objective and how computation is spent.
+  ja: |-
+    かつての画像認識では、どの輪郭や質感に注目するかを人が決めた。深層学習はその選択の一部も訓練に委ねた。データと計算量が増えると、かつて役立った前提が、発見できる関係を狭めることもある。
+
+    畳み込みと注意機構、敵対的生成と拡散、次のトークンの予測にも共通の問いがある。設計の段階で何を決め、何を学習に委ねるのか。目標と計算資源の使い方は、今も人が選んでいる。
+  ko: |-
+    초기 컴퓨터 비전에서는 어떤 윤곽과 질감, 형태를 찾을지 사람이 정했다. 심층 신경망은 그 선택의 일부까지 데이터에서 배웠다. 데이터와 계산량이 늘면 한때 효율적이던 가정이 모델이 발견할 관계를 제한하기도 한다.
+
+    합성곱과 어텐션, 적대적 생성과 확산, 다음 토큰 예측에도 같은 질문을 던질 수 있다. 설계자가 미리 정할 부분과 학습에 맡길 부분은 어디까지일까? 목표와 계산 자원의 쓰임은 여전히 사람이 정한다.

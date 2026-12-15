@@ -1,0 +1,19 @@
+author: ChatGPT
+sourceSha256: b1811deae64fa810b1e425bdc36e37866912192c93f78af2453df752ea1b33f4
+locales:
+  zh: |-
+    布局、头像和个人资料卡各自请求同一份用户信息，组件就能在使用数据的地方声明依赖。React 在同一次服务端渲染中，可以合并 URL 和选项相同的 `GET` 请求。
+
+    换了参数就可能再发一次请求，下一次渲染也会重新计数。即便 `fetch` 设为 `no-store`，同一轮渲染中的请求仍可能被合并。用两次独立访问才能观察跨请求缓存。
+  en: |-
+    A layout, avatar and profile card can each request the user they need. During a single server render, React can deduplicate matching `GET` calls with the same URL and options.
+
+    Different arguments may trigger another call. The next render starts fresh. Even with `no-store`, duplicate calls may be folded together within a render. Test separate visits to investigate persistence.
+  ja: |-
+    レイアウト、アバター、プロフィール欄がそれぞれ利用者情報を取得しても、一度のサーバー描画の中で URL とオプションが一致する `GET` は React がまとめられる。
+
+    引数が変われば別の呼び出しになり、次の描画では記憶がリセットされる。`no-store` でも同じ描画内の重複は省ける。持続性を確認するには別々のリクエストで試す。
+  ko: |-
+    레이아웃과 아바타, 프로필 카드가 각각 사용자 정보를 요청해도 한 번의 서버 렌더링 안에서는 React가 URL과 옵션이 같은 `GET` 요청을 합칠 수 있다.
+
+    인자가 달라지면 별도 호출이 생길 수 있고 다음 렌더링에서는 다시 시작한다. `no-store`를 써도 한 번의 렌더링에서는 중복이 사라질 수 있다. 요청 간 캐시는 별도 방문으로 확인한다.

@@ -1,0 +1,19 @@
+author: ChatGPT
+sourceSha256: dd2e9a9e7a4f7a821ae7367a7134ce5f7d966b8b94c80221b65645da69ba8a4a
+locales:
+  zh: |-
+    同一笔订单，可能从网页提交，也可能由后台脚本创建。若扣库存写在视图里，发送通知藏在信号里，换个入口就很难说清哪些操作还会执行。
+
+    HackSoft 的做法是给每项业务操作一个明确的入口。Service 负责变更数据，Selector 负责查询。视图、脚本和后台任务都能沿用同一套规则，排查问题时也有一条可追踪的调用路径。
+  en: |-
+    An order can arrive through a web form or a management command. If the view adjusts stock and a signal sends notifications, changing the entry point can change what actually runs.
+
+    HackSoft gives each operation an explicit home. Services change state and selectors read it. Views, scripts and background jobs share the same rules, and a developer can trace the calls.
+  ja: |-
+    注文は画面からも管理コマンドからも入る。在庫の更新をビューに、通知をシグナルに置くと、入口を変えたときに何が実行されるのか追いにくい。
+
+    HackSoft の設計では、データを変更する処理を Service に、読み取る処理を Selector に集める。画面もスクリプトも同じ規則を使え、呼び出しの順序をたどれる。
+  ko: |-
+    주문은 웹 화면에서도 관리 명령에서도 들어온다. 재고 차감은 뷰에, 알림은 시그널에 두면 진입점이 바뀔 때 어떤 작업이 실행되는지 추적하기 어렵다.
+
+    HackSoft는 상태 변경을 서비스에, 조회를 셀렉터에 맡긴다. 화면과 스크립트, 백그라운드 작업이 같은 규칙을 공유하고 호출 순서도 드러난다.

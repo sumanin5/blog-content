@@ -1,0 +1,19 @@
+author: ChatGPT
+sourceSha256: b9929e8fbdbcb68b54565f604a37b91fab94e3e6b69b46494f790511052a49f7
+locales:
+  zh: |-
+    对以增删改查为主的接口，一次走通请求、数据库和响应的集成测试，往往能覆盖最容易出错的连接处。计价、状态转换等分支多的规则，适合另写单元测试。
+
+    异步测试可以把业务会话绑定到测试持有的连接上，让应用的提交落在保存点内，测试结束后回滚外层事务。Ruff 在提交前处理格式和常见代码问题，让测试专注于行为。
+  en: |-
+    For a CRUD endpoint, an integration test spanning the request, database and response exercises the joins where failures often occur. Branching rules such as pricing deserve focused unit tests.
+
+    Bind the async session to the test connection. With savepoints, application commits can leave the outer transaction available for rollback. Ruff catches common code and formatting issues before review.
+  ja: |-
+    基本的な CRUD なら、リクエストからデータベース、応答まで通す結合テストで境界の不具合を見つけやすい。料金計算のように分岐が多い規則は単体で確かめる。
+
+    非同期セッションをテスト用の接続に結び、セーブポイントを使えば、アプリ側がコミットしても最後に外側のトランザクションを戻せる。書式やよくあるコードの問題は Ruff で先に拾う。
+  ko: |-
+    CRUD 중심의 API는 요청부터 데이터베이스와 응답까지 이어지는 통합 테스트로 연결 지점의 오류를 찾기 좋다. 가격 계산처럼 분기가 많은 규칙은 단위 테스트로 다룬다.
+
+    비동기 세션을 테스트 연결에 묶고 저장점을 쓰면 앱이 커밋해도 테스트 종료 시 외부 트랜잭션을 롤백할 수 있다. 형식과 흔한 코드 문제는 Ruff로 먼저 잡는다.

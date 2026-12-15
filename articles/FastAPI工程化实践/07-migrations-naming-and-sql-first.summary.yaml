@@ -1,0 +1,19 @@
+author: ChatGPT
+sourceSha256: 8f5db031faebaf5da3fade4cb2ff031881af52bf4108bc0f402c2f770f13fa8d
+locales:
+  zh: |-
+    半年后重放一次迁移，旧脚本若引用了今天的 ORM 模型，执行的可能已经是另一套表结构。把当时的变更写进迁移本身，并验证 `downgrade()` 确实能撤销可逆操作。
+
+    约束命名规则要通过同一份 `metadata` 传给 Alembic。查询时先想清楚需要哪些行和列，把过滤、关联和聚合交给数据库，减少传回 Python 再加工的数据。
+  en: |-
+    A migration that imports today’s ORM model may recreate the wrong schema months later. Capture the change in the migration itself and verify that `downgrade()` reverses what can be undone.
+
+    Pass the same `metadata` to Alembic so constraint names stay predictable. For reads, decide which rows and columns are needed and let the database filter, join and aggregate them.
+  ja: |-
+    過去のマイグレーションが現在の ORM モデルを参照すると、数か月後に違う表を作りかねない。当時の変更をスクリプト内に残し、戻せる操作は `downgrade()` で実際に戻るか確かめる。
+
+    制約名をそろえるには同じ `metadata` を Alembic に渡す。検索では必要な行と列を決め、絞り込み、結合、集計をデータベースに任せる。
+  ko: |-
+    예전 마이그레이션이 현재 ORM 모델을 참조하면 몇 달 뒤 다른 테이블을 만들 수 있다. 변경 내용을 스크립트에 고정하고 되돌릴 수 있는 작업은 `downgrade()`로 실제 복구되는지 확인한다.
+
+    같은 `metadata`를 Alembic에 전달해 제약 이름을 일관되게 유지한다. 조회 시에는 필요한 행과 열을 정하고 필터링과 조인, 집계를 데이터베이스에서 처리한다.

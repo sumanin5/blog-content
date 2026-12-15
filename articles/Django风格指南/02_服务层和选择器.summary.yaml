@@ -1,19 +1,44 @@
-author: ChatGPT
+author: GPT6.3 Astra
+model: Codex (GPT-6)
 sourceSha256: ad6b654a8693f238808950a57b2fa5db19c6b47fa72ab7c64f0602c257f43f96
 locales:
   zh: |-
     “创建用户”和“找出符合条件的用户”都涉及用户表，调用者关心的却是两种不同的承诺。前者由 Service 组织校验、写入和事务，后者交给 Selector，重复查询不会悄悄改变数据。
 
+    ### 什么时候需要一个类
+
     一个命名清楚、使用关键字参数的函数通常就够用。几步操作确实需要共享状态或配置时，再把它们组织成类。测试也可以分别核对写入结果和查询范围。
+
+    ### 让查询条件也能复用
+
+    “哪些用户算已过期”只需在一个地方定义。网页要分页，后台任务要遍历，管理命令要计数，三者都能从同一条查询出发。把筛选规则单独拿出来测试，也就能发现边界日期是否多算了一天。
   en: |-
     Creating a user and finding eligible users touch the same table but make different promises. A service coordinates validation, writes and transactions. A selector can run repeatedly without changing state.
 
+    ### When a class helps
+
     Start with a named function and keyword arguments. A class earns its place when several steps share state or configuration. Test the effects of a write separately from the scope of a query.
+
+    ### Share the meaning of a query
+
+    Define “expired user” once. A view can paginate that selection, a task can iterate it and a command can count it. Test the cutoff date directly to catch an extra day at the boundary.
   ja: |-
     ユーザーを作る処理と条件に合うユーザーを探す処理は、同じ表を使っても役割が違う。Service は検証、書き込み、トランザクションをまとめる。Selector は何度呼んでも状態を変えない。
 
+    ### クラスが役立つ場面
+
     まずは目的のわかる関数名とキーワード引数で表す。複数の処理で状態や設定を共有するときにクラスを使う。更新結果と検索範囲は別々にテストできる。
+
+    ### 検索条件の意味を共有する
+
+    期限切れの利用者を一か所で定義する。同じ検索結果を画面ではページ分けし、ジョブでは順に処理し、コマンドでは数えられる。境界日のテストで一日のずれも見つけやすい。
   ko: |-
     사용자를 만들 때와 조건에 맞는 사용자를 찾을 때는 같은 테이블을 다루지만 호출 결과가 다르다. 서비스는 검증과 쓰기, 트랜잭션을 조율한다. 셀렉터는 반복 호출해도 상태를 바꾸지 않는다.
 
+    ### 클래스가 필요한 때
+
     먼저 동작이 드러나는 함수 이름과 키워드 인자를 쓴다. 여러 단계가 상태나 설정을 공유할 때 클래스로 묶고, 쓰기의 결과와 조회 범위는 따로 검증한다.
+
+    ### 같은 조회 조건을 여러 곳에서 쓰기
+
+    만료된 사용자의 기준을 한 번만 정의한다. 같은 범위에서 화면은 페이지를 나누고 작업은 순회하며 명령은 건수를 센다. 만료 경계일을 직접 테스트하면 하루 차이도 발견할 수 있다.

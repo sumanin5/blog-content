@@ -1,19 +1,60 @@
-author: ChatGPT
+author: GPT6.3 Astra
+model: Codex (GPT-6)
 sourceSha256: b318108f14d3d5582b03051e3e3bb3e4af14abafada72f09c4a3af06409e222f
 locales:
   zh: |-
     棋手积累多年的判断，为什么有时会输给一个能往后多看几步的程序？萨顿回顾国际象棋、围棋、语音和视觉研究，指出一个反复出现的时间差。把专家经验写进程序，眼前往往见效。多年后，能把新增算力用在搜索和学习上的方法，还在继续进步。
 
+    ### 再多给一倍计算，程序拿它做什么
+
+    把棋手熟悉的局面写成规则，遇到相似棋形就能很快判断。换一种做法，让程序往下搜索更多变化，再从大量对局里学会估计局势。即使人没有补上一条新棋诀，增加计算也能给后两件事带来新的收益。
+
+    ### 为什么明知如此还会重来一遍
+
     这条教训的苦涩之处，也在于研究者的投入。越是花心血理解了某个领域，越难接受机器可能沿着另一条路走得更远。
+
+    ### 设计一种能继续学的办法
+
+    我从萨顿 2019 年这篇短文里读出的提醒是，设计系统时，除了问今天的办法能得多少分，还得问，明天多出来的时间和计算能用在哪里？人依然要设计学习和搜索的方法，至于哪些局面值得看、哪些特征重要，可以留给机器自己发现。
   en: |-
     Why can a program that looks further ahead outplay years of expert judgment? Across chess, Go, speech and vision, Sutton points to a difference in timescales. Encoding expertise often pays off immediately. Methods that put additional computation into search and learning can keep improving years later.
 
+    ### What would the program do with twice the compute?
+
+    A chess rule helps when a familiar position recurs. A program can also explore more continuations and learn to evaluate positions from many games. Both activities can put extra computation to use even when nobody adds a new rule.
+
+    ### Why the lesson keeps repeating
+
     Part of the bitterness is personal. The more effort researchers invest in understanding a field, the harder it is to accept that a machine might find a different way through it.
+
+    ### Designing a way to keep learning
+
+    I take a practical question from Sutton’s 2019 essay. Alongside today’s score, where could a system spend tomorrow’s extra time and computation? We can design the search and learning procedures while leaving the machine to discover which positions and features deserve attention.
   ja: |-
     長年かけて磨いた棋士の判断を、より先まで読めるプログラムが上回るのはなぜか。サットンはチェス、囲碁、音声、画像の研究に共通する時間差を見る。専門家の知識を組み込むとすぐに効果が出る。増えた計算量を探索と学習に使える手法は、その後も長く伸び続ける。
 
+    ### 計算量が倍になったら何に使うか
+
+    棋士の定石を入れておけば、似た局面ですぐ判断できる。別の方法として、先の展開を多く探索し、大量の対局から形勢判断を学ぶこともできる。こちらは人が定石を一つも足さなくても、増えた計算量を生かせる。
+
+    ### なぜ同じことを繰り返すのか
+
     苦さには研究者の思い入れもある。理解に時間を費やした分だけ、機械が別の道を見つけて先へ進むことを受け入れにくくなる。
+
+    ### 学び続けられる仕組みを作る
+
+    私がサットンの 2019 年の文章から受け取った問いは、今日の点数に加え、明日増える時間や計算量をどこに使えるかだ。探索や学習の方法を人が設計し、注目すべき局面や特徴の発見は機械に委ねられる。
   ko: |-
     오랜 세월 갈고닦은 판단을 더 멀리 내다보는 프로그램이 앞서는 이유는 무엇일까? 서튼은 체스와 바둑, 음성과 시각 연구에서 시간에 따른 차이를 짚는다. 전문가의 지식을 넣으면 당장 성과가 나기 쉽다. 늘어나는 계산량을 탐색과 학습에 쓸 수 있는 방법은 그 뒤로도 계속 발전한다.
 
+    ### 계산량이 두 배가 되면 어디에 쓸까
+
+    기사가 아는 정석을 규칙으로 넣으면 익숙한 국면을 빠르게 판단할 수 있다. 다른 길도 있다. 더 많은 수를 탐색하고 수많은 대국에서 형세를 평가하는 법을 배운다. 사람이 새 규칙을 넣지 않아도 이 두 작업에는 늘어난 계산량을 활용할 수 있다.
+
+    ### 왜 같은 일이 반복될까
+
     씁쓸함에는 연구자의 애착도 담겨 있다. 한 분야를 이해하는 데 오랜 시간을 들일수록 기계가 다른 길로 더 멀리 갈 수 있다는 사실을 받아들이기 어려워진다.
+
+    ### 계속 배울 수 있는 방법을 설계하기
+
+    서튼의 2019년 글에서 내가 얻은 질문은 오늘의 점수와 함께 내일 더 주어질 시간과 계산량을 어디에 쓸지도 묻자는 것이다. 사람은 탐색과 학습 방법을 설계하고 중요한 국면과 특징은 기계가 발견하도록 맡길 수 있다.

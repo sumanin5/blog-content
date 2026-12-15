@@ -1,19 +1,60 @@
-author: ChatGPT
+author: GPT6.3 Astra
+model: Codex (GPT-6)
 sourceSha256: 47a93e34db325458a1866e98d4ade5b95025873da83adbd4903bc417dad40c9b
 locales:
   zh: |-
     早期的视觉系统由人先规定该找哪些边缘、纹理和形状。深度网络把其中一部分选择也交给了训练。随着数据和计算资源增加，原来能帮模型省力的经验，有时反而限制了它能发现的关系。
 
-    卷积与注意力、对抗生成与扩散、语言模型的下一个词预测，都可以放在这个问题下重新看。设计者把哪些判断提前写进结构，又给学习留下多少空间？选择训练目标和计算方式，仍然是人的工作。
+    ### 隔着半张图的两块像素
+
+    卷积先看邻近区域，再逐层把局部信息拼起来。注意力机制允许相距很远的两个位置直接建立联系。数据稀少时，预先规定先看哪里，能省去许多摸索。数据充足时，让模型自己学哪些位置值得放在一起看，就有了另一种可能。
+
+    ### 生成一张图，可以给机器几次修正的机会
+
+    生成对抗网络让生成器和判别器互相较量。扩散模型把生成拆成一连串去噪步骤。把这两条路线放在一起，我关心的是，假如愿意多花一些计算，模型有没有机会一点点修正结果？
+
+    ### 如果裁判始终是人
+
+    用人类反馈训练语言模型，可以让回答更符合人的偏好。沿着萨顿的思路追问下去，如果一种解法连评分的人也没想到，它又怎样得到奖励？让模型自己尝试，再从环境中检验结果，可能是走出模仿的下一步。
   en: |-
     Early vision systems relied on people to specify edges, textures and shapes. Deep networks learned many of those choices from examples. With more data and computation, an assumption that once saved effort could also limit the relationships a model could discover.
 
-    Convolution and attention, adversarial training and diffusion, and next-token prediction raise a common question. What does the architecture decide in advance, and what can training discover? People still choose the objective and how computation is spent.
+    ### Across an image
+
+    Convolution starts with neighbors and combines information layer by layer. Attention lets distant regions interact directly. With few examples, a hint about where to look can save considerable effort. With abundant data, a model has room to learn which regions matter to one another.
+
+    ### More chances to revise an image
+
+    A GAN pits a generator against a discriminator. A diffusion model builds an image through successive denoising steps. What interests me here is whether extra computation gives the model a chance to refine a result along the way.
+
+    ### Who judges the answer?
+
+    Human feedback can steer a language model toward answers people prefer. Following Sutton’s argument leaves me with a question. How would we reward a solution the judge had never imagined? Letting a model try things and observe the consequences could take it beyond imitation.
   ja: |-
     かつての画像認識では、どの輪郭や質感に注目するかを人が決めた。深層学習はその選択の一部も訓練に委ねた。データと計算量が増えると、かつて役立った前提が、発見できる関係を狭めることもある。
 
-    畳み込みと注意機構、敵対的生成と拡散、次のトークンの予測にも共通の問いがある。設計の段階で何を決め、何を学習に委ねるのか。目標と計算資源の使い方は、今も人が選んでいる。
+    ### 画像の両端にあるもの
+
+    畳み込みは近くの情報を層ごとに組み合わせる。注意機構なら離れた場所も直接結び付けられる。例が少ないときは見る場所を先に絞ると助かる。十分なデータがあれば、どことどこを一緒に見るべきかも学習できる。
+
+    ### 一枚の絵を何度直せるか
+
+    GAN では生成器と識別器が競う。拡散モデルは段階的にノイズを取り除く。私が気になるのは、計算を増やしたとき、途中で少しずつ結果を修正する余地があるかどうかだ。
+
+    ### 答えを判定するのが人なら
+
+    人の評価を使えば言語モデルの答えを人の好みに近づけられる。サットンの考えをたどると、採点者も思いつかなかった解をどう評価するのか、という疑問が残る。自分で試し、環境から結果を受け取ることが模倣の先へ進む一歩かもしれない。
   ko: |-
     초기 컴퓨터 비전에서는 어떤 윤곽과 질감, 형태를 찾을지 사람이 정했다. 심층 신경망은 그 선택의 일부까지 데이터에서 배웠다. 데이터와 계산량이 늘면 한때 효율적이던 가정이 모델이 발견할 관계를 제한하기도 한다.
 
-    합성곱과 어텐션, 적대적 생성과 확산, 다음 토큰 예측에도 같은 질문을 던질 수 있다. 설계자가 미리 정할 부분과 학습에 맡길 부분은 어디까지일까? 목표와 계산 자원의 쓰임은 여전히 사람이 정한다.
+    ### 이미지 양끝을 잇는 방법
+
+    합성곱은 가까운 영역부터 살피고 층을 거치며 정보를 합친다. 어텐션은 멀리 떨어진 위치를 직접 연결할 수 있다. 예시가 적으면 어디부터 볼지 알려 주는 것이 도움이 된다. 데이터가 충분하면 어떤 위치를 함께 볼지도 학습할 수 있다.
+
+    ### 한 장의 그림을 몇 번 고칠 수 있을까
+
+    GAN에서는 생성기와 판별기가 경쟁한다. 확산 모델은 여러 단계에 걸쳐 노이즈를 없앤다. 내가 궁금한 건 계산을 더 들였을 때 결과를 조금씩 고쳐 갈 기회가 생기느냐다.
+
+    ### 언제나 사람이 채점한다면
+
+    사람의 피드백으로 언어 모델의 답을 사람의 취향에 맞출 수 있다. 서튼의 생각을 따라가다 보면 질문이 남는다. 평가자도 떠올리지 못한 풀이에는 어떻게 보상을 줄까? 모델이 직접 시도하고 환경에서 결과를 확인하는 일이 모방을 넘어서는 첫걸음일지도 모른다.

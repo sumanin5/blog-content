@@ -1,19 +1,44 @@
-author: ChatGPT
+author: GPT6.3 Astra
+model: Codex (GPT-6)
 sourceSha256: 2e67d5b7a35cc478f37b08697f7993cbdf3e4d3f516263be931d16f4f0f6752c
 locales:
   zh: |-
     `save()` 默认不会替模型执行 `full_clean()`。若要求结束时间晚于开始时间，可以把这条跨字段规则写进 `clean()`，在保存前显式调用 `full_clean()`，再用数据库约束守住并发写入时也必须成立的条件。
 
+    ### 属性访问的隐性成本
+
     读取一个属性若会触发查询，遍历列表时就可能多查上百次。模型适合保留只依赖自身字段的计算，把批量查询交给调用方安排。
+
+    ### 怎样验证一条规则放对了地方
+
+    拿一条结束时间早于开始时间的记录，直接调用模型校验，确认能得到具体错误。再检查绕过表单的写入入口有没有做同样的校验。若规则依赖别的对象或要调用外部服务，就得在更了解这次操作的地方处理。
   en: |-
     Django’s `save()` skips `full_clean()` by default. A model can check that an end time follows a start time in `clean()`. Call `full_clean()` before saving and use database constraints for conditions that must survive concurrent writes.
 
+    ### The hidden cost of a property
+
     A property that queries the database can add a query per row. Keep local calculations on the model and plan bulk reads explicitly.
+
+    ### Test the rule at its boundary
+
+    Try an end time before the start time and check the model error. Then check the write path that skips the form. Rules involving other objects or external services need the wider context of the operation.
   ja: |-
     `save()` は標準では `full_clean()` を呼ばない。終了時刻が開始時刻より後かどうかを `clean()` で調べ、保存前に `full_clean()` を明示的に呼ぶ。同時更新でも守るべき条件にはデータベース制約を使う。
 
+    ### プロパティ参照の隠れた負荷
+
     プロパティの参照で毎回クエリが走ると一覧表示の負荷が増す。モデル内の計算は手元のフィールドで完結させ、まとめて読む処理は呼び出し側で組み立てる。
+
+    ### 規則を置く場所を確かめる
+
+    開始より早い終了時刻でモデルを検証し、エラーの内容を見る。フォームを通らない保存経路でも確認する。他のオブジェクトや外部サービスに関わる判断は、操作全体を把握できる場所で行う。
   ko: |-
     `save()`는 기본적으로 `full_clean()`을 호출하지 않는다. 종료 시간이 시작 시간보다 늦어야 한다면 `clean()`에 규칙을 두고 저장 전에 `full_clean()`을 호출한다. 동시 쓰기에도 지켜야 하는 조건은 데이터베이스 제약으로 보장한다.
 
+    ### 속성 조회에 숨어 있는 비용
+
     속성을 읽을 때마다 쿼리가 발생하면 목록의 행 수만큼 조회가 늘어난다. 모델에는 자체 필드로 끝나는 계산을 두고 관련 데이터는 한꺼번에 조회한다.
+
+    ### 규칙을 어디서 검증할까
+
+    시작보다 이른 종료 시간을 넣어 모델 오류를 확인한다. 폼을 거치지 않는 저장 경로도 점검한다. 다른 객체나 외부 서비스가 필요한 판단은 작업 전체를 아는 곳에서 내린다.

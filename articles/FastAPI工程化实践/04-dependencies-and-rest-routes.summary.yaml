@@ -1,19 +1,44 @@
-author: ChatGPT
+author: GPT6.3 Astra
+model: Codex (GPT-6)
 sourceSha256: e35cf6d3e426c2cc14b2c94d206e111100138443757b2676c653ffcc07ec7479
 locales:
   zh: |-
     查看、修改和删除同一条记录，都得先找到它。若几条路由对同一个路径参数分别叫 `id`、`creator_id`，共享依赖就很难直接复用。
 
+    ### 把共同的前置条件提出来
+
     统一资源路径和参数名，用 `Depends()` 获取记录，再按操作叠加权限检查。路由拿到的是已经检查过的对象。若要翻好几层依赖才能知道谁有权修改，就该把关键判断移回看得见的位置。
+
+    ### 权限检查会多查一次数据库吗
+
+    在同一次请求里，路由和权限检查若都依赖同一个查询，FastAPI 默认会复用依赖的结果。于是查看时可以只取资源，修改时再检查归属，两处拿到同一份记录。下一次请求仍要重新查询。
   en: |-
     Reading, editing and deleting a record all start with finding it. Calling the same path parameter `id` in one route and `creator_id` in another complicates reuse.
 
+    ### Share the prerequisites
+
     Use consistent resource names, load the object through `Depends()` and add the permission check each operation needs. Keep the chain short enough to see who can make a change.
+
+    ### Does checking access require a second query?
+
+    When a handler and its permission check depend on the same lookup, FastAPI normally reuses the result within that request. A read can load just the record. An edit can check ownership against that same record. The next request gets a fresh lookup.
   ja: |-
     同じレコードの参照、更新、削除は、いずれも対象を探すところから始まる。パス変数が `id` と `creator_id` に分かれていると依存処理を共有しにくい。
 
+    ### 前提条件を共有する
+
     名前をそろえ、`Depends()` で対象を取得し、操作ごとに必要な権限を確かめる。誰が更新できるのか見通せる深さに依存関係を抑える。
+
+    ### 権限確認のたびに再検索するのか
+
+    同じリクエスト内でルートと権限確認が同じ検索に依存する場合、FastAPI は既定で結果を再利用する。閲覧では取得だけ、編集ではそのレコードで所有者も確認できる。次のリクエストでは改めて検索する。
   ko: |-
     조회와 수정, 삭제는 모두 같은 레코드를 찾는 일에서 시작한다. 경로 매개변수를 어떤 곳에서는 `id`, 다른 곳에서는 `creator_id`라고 부르면 의존성을 공유하기 어렵다.
 
+    ### 공통 전제 조건 분리하기
+
     이름을 통일하고 `Depends()`로 대상을 가져온 뒤 작업별 권한을 확인한다. 누가 수정할 수 있는지 바로 알 수 있도록 의존 관계를 짧게 유지한다.
+
+    ### 권한을 확인하면 조회도 두 번 할까
+
+    라우트와 권한 검사가 같은 조회에 의존하면 FastAPI는 기본적으로 한 요청 안에서 결과를 재사용한다. 조회할 때는 레코드를 가져오고 수정할 때는 그 레코드로 소유권까지 검사한다. 다음 요청에서는 다시 조회한다.

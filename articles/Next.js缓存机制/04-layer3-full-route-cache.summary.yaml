@@ -1,19 +1,44 @@
-author: ChatGPT
+author: GPT6.3 Astra
+model: Codex (GPT-6)
 sourceSha256: 044de537a5326a378d2ceb674b305c346938c35a250e970f4d4e653acddb9800
 locales:
   zh: |-
     开发时每次刷新都能看到修改，上线后页面却一直没变。值得先用生产构建复现，看看响应是否直接来自静态预渲染的 HTML 和 RSC 数据。命中整页缓存时，组件无需再次执行。
 
+    ### 数据和页面怎样一起更新
+
     页面依赖的数据重新验证后，相关渲染结果也要随之更新。反过来，按请求动态渲染的页面，仍然可以复用其中适合共享的数据。
+
+    ### 登录状态和公共列表出现在同一页
+
+    假设页头要读 `cookies()` 显示当前用户，下面是人人可见的文章列表。在传统 App Router 渲染模式下，页头让整页按请求渲染，列表查询仍可显式缓存。排查时可以分别记录组件执行次数和数据库查询次数，两者未必相同。
   en: |-
     Edits show up on every development refresh, yet production keeps serving the old page. Reproduce with a production build and check whether prerendered HTML and the RSC payload are being reused. A hit can skip component execution.
 
+    ### How a data change reaches the page
+
     Revalidating a dependency affects the rendered output built from it. A dynamically rendered page can still reuse selected data across requests.
+
+    ### A personal header over a public list
+
+    Suppose a header reads `cookies()` to identify the visitor above a public list of posts. In the classic App Router model the page renders per request, while the list query can opt into caching. Count component executions and database queries separately. The numbers can differ.
   ja: |-
     開発中は更新がすぐ見えるのに、本番では同じページが返り続ける。本番用にビルドし、事前生成した HTML と RSC ペイロードが使われているかを調べる。ページ全体を再利用できればコンポーネントの実行を省ける。
 
+    ### データとページが更新される関係
+
     元のデータの再検証は描画結果にも影響する。一方、リクエストごとに描画するページでも共有できるデータは再利用できる。
+
+    ### ログイン表示と公開一覧が同居する場合
+
+    ヘッダーが `cookies()` で訪問者を識別し、その下に公開記事を並べるとする。従来の App Router ではリクエストごとにページを描画しつつ、一覧の取得は明示的にキャッシュできる。コンポーネントの実行回数と DB の検索回数は別々に数えるとよい。
   ko: |-
     개발 중에는 새로 고칠 때마다 바뀌던 페이지가 배포 후에는 그대로일 수 있다. 운영용 빌드에서 미리 생성한 HTML과 RSC 페이로드가 재사용되는지 확인한다. 페이지 전체가 캐시에 있으면 컴포넌트를 다시 실행할 필요가 없다.
 
+    ### 데이터 변경이 페이지에 반영되는 과정
+
     원본 데이터를 재검증하면 그 데이터로 만든 결과도 영향을 받는다. 동적 페이지에서도 공유 가능한 데이터는 재사용할 수 있다.
+
+    ### 로그인 정보와 공개 목록이 한 페이지에 있다면
+
+    헤더가 `cookies()`로 사용자를 확인하고 아래에 공개 글 목록이 있다고 하자. 기존 App Router 방식에서는 요청마다 페이지를 렌더링하면서 목록 조회는 명시적으로 캐시할 수 있다. 컴포넌트 실행 횟수와 데이터베이스 조회 횟수를 따로 세면 차이가 보인다.

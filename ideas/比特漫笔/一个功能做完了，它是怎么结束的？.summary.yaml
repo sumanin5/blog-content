@@ -1,19 +1,76 @@
-author: ChatGPT
+author: GPT6.3 Astra
+model: Codex (GPT-6)
 sourceSha256: a9c5d9a2fe8c7daa4e42703a462539467cca6971e9050c3e8d06549dac892e35
 locales:
   zh: |-
-    在 Montree 里取消 PDF 导出，排版进程接到停止通知时，可能还在读临时文件。窗口可以先关，但得有一个活得更久的程序，等排版确实退出后再清理目录。
+    我在 Montree 里做 PDF 导出，起初最惦记的是中文能不能印对。后来才发现，很大一部分代码都在管一件事。**我点了取消以后，刚才请去干活的程序还能做什么？**
 
-    换成一个要跑很久的 AI 任务，关掉页面又可能意味着“等你做好我再来看”。这时进度要留在页面之外。连后台也可能重启，就得把已经完成的工作存下来。设计一个功能时，还要替用户想好，离开以后谁接手，回来时能接着做什么。
+    ### 第六秒看过了，第七秒还得再看
+
+    假设通知里的“东门”写错了，我取消导出，改成“西门”重新导出。第六秒打开文件，没错。第七秒，头一回的排版才做完，又把新文件盖了过去。
+
+    可以让两次任务各领一个编号，各用自己的临时目录。排版程序交回结果时，由编辑器确认这一份还能不能替换目标文件。即使旧任务一时停不下来，它也已经失去了交稿的资格。
+
+    ### 窗口能走，谁留下收尾
+
+    关掉文档窗口，主程序还得等排版进程退出、输入输出流关闭，再清理临时文件。换到 AutumnFlow 里，我关掉聊天页，却往往是想让 AI 接着干活。要是连后台都重启了，就得靠留下的记录分清哪些事已经办完、哪些需要核对、哪一次是我主动叫停的。
+
+    ### 重新开始，还是接上半句话
+
+    有一回我只问了一次，回答却出现了十个开头。重试后的新稿丢了消息编号，程序把它当成上一稿的下一句话。
+
+    现在再想一个功能怎样才算做完，我会把迟到的那份旧稿也放回来，再检查一次结果。**用户不过是写错了一个字，哪有道理让他替程序善后。**
   en: |-
-    Cancel a PDF export in Montree and the typesetter may still be reading temporary files when it receives the stop request. The window can close first if a longer-lived process waits for the typesetter to exit and then cleans up.
+    I started work on Montree’s PDF export worrying about Chinese fonts. Much of the code ended up answering a different question. **Once I click Cancel, what is the old job still allowed to do?**
 
-    Closing an AI task’s tab may mean “I’ll come back when it’s done.” Progress must then live outside the page. If the worker can restart, completed work needs durable storage. Who takes over when the user leaves, and what can they resume?
+    ### Look again at second seven
+
+    Suppose I cancel an export, correct East Gate to West Gate and try again. At second six the file is right. At second seven the slower first export overwrites it.
+
+    Give each job an ID and a temporary directory. When a result arrives, the editor decides whether it may replace the file. The old process can take time to stop and still lose its right to publish immediately.
+
+    ### Who stays to clean up?
+
+    After the document window closes, the host waits for the typesetter and its streams to close before removing temporary files. In AutumnFlow I often close a chat expecting the AI to keep working. After a restart, a record must distinguish completed steps, uncertain outcomes and work I explicitly canceled.
+
+    ### A new answer or the next sentence?
+
+    I once asked one question and got ten beginnings. A retry started a new draft, but its message ID was lost and the text was appended to the old draft.
+
+    Now I want a test that lets the late job finish and checks the file again. **Someone who corrected a typo shouldn’t have to clean up after the program.**
   ja: |-
-    Montree で PDF 出力を取り消しても、停止の通知を受けた組版プロセスがまだ一時ファイルを読んでいるかもしれない。ウィンドウを先に閉じるなら、別のプロセスが終了を見届けてから片付ける必要がある。
+    Montree に PDF 出力を付けたとき、最初に気になったのは中国語のフォントだった。ところが、コードの多くは別の問いに答えていた。**取り消しを押した後、前の処理にはまだ何を許してよいのか。**
 
-    長い AI 処理なら、タブを閉じるのは「終わる頃に戻る」という意味にもなる。進捗は画面の外で管理し、裏側の処理も再起動するなら完了した分を保存する。離れた後は誰が引き継ぎ、戻ったらどこから再開できるだろう。
+    ### 六秒目に確認しても、七秒目に変わる
+
+    案内の東門を西門に直し、出力し直す。六秒目に開くと正しい。ところが七秒目に最初の組版が終わり、ファイルを上書きしてしまう。
+
+    処理ごとに番号と作業用の場所を分け、結果が届いたときにファイルを置き換えてよいかをエディターが決める。古い処理がすぐに止まらなくても、もう上書きは許さずに済む。
+
+    ### 画面を閉じた後に残る仕事
+
+    文書を閉じても、親のプログラムは組版プロセスと入出力の終了を待ってから片付ける。AutumnFlow では、AI に作業を続けてもらうつもりで画面を閉じることが多い。再起動後にも、完了した作業、確認が必要な作業、自分で取り消した作業を記録から見分けたい。
+
+    ### 書き直しか、続きの一文か
+
+    一度しか質問していないのに、答えの書き出しが十回も現れたことがある。再試行の際に新しい原稿のメッセージ ID が抜け落ち、前の原稿に追記されたのだ。
+
+    テストでは遅れた原稿が届いた後にもファイルを開く。**一文字直した人に、プログラムの後始末までさせる理由はない。**
   ko: |-
-    Montree에서 PDF 내보내기를 취소해도 조판 프로세스는 중지 요청을 받은 순간 임시 파일을 읽고 있을 수 있다. 창을 먼저 닫으려면 더 오래 살아 있는 프로세스가 종료를 확인한 뒤 파일을 정리해야 한다.
+    Montree에 PDF 내보내기를 붙일 때 처음 걱정한 건 중국어 글꼴이었다. 그런데 코드의 상당 부분은 다른 문제를 다뤘다. **내가 취소를 누른 뒤에도 이전 작업은 어디까지 할 수 있을까?**
 
-    오래 걸리는 AI 작업에서는 탭을 닫는 행동이 ‘끝나면 다시 올게’라는 뜻일 수 있다. 진행 상황을 화면 밖에서 관리하고 백그라운드 작업도 재시작할 수 있다면 완료한 내용은 따로 저장해야 한다. 사용자가 떠나면 누가 이어받고, 돌아오면 어디서 다시 시작할 수 있을까?
+    ### 6초에 확인해도 7초에 바뀐다
+
+    안내문의 동문을 서문으로 고쳐 다시 내보냈다고 하자. 6초에 열어 보면 맞다. 7초에 첫 번째 조판이 끝나서 새 파일을 덮어쓴다.
+
+    작업마다 번호와 임시 폴더를 따로 주고, 결과를 받을 때 편집기가 파일을 교체해도 되는지 판단한다. 이전 작업이 늦게 멈추더라도 파일을 덮어쓸 권한은 바로 거둘 수 있다.
+
+    ### 창을 닫고 나면 누가 남을까
+
+    문서 창이 닫혀도 주 프로그램은 조판 프로세스와 입출력 스트림이 종료된 뒤 파일을 정리한다. 반면 AutumnFlow에서 채팅 창을 닫을 때는 AI가 계속 일하길 바랄 때가 많다. 재시작 후에는 끝난 일과 확인이 필요한 일, 내가 직접 취소한 일을 기록으로 구분해야 한다.
+
+    ### 새 답변일까, 앞 문장의 뒷부분일까
+
+    한 번 질문했는데 답변의 첫머리가 열 번 나온 적이 있다. 재시도한 새 원고의 메시지 ID가 빠져 이전 원고 뒤에 붙어 버렸다.
+
+    이제는 늦게 도착한 원고까지 돌려보낸 뒤 파일을 다시 열어 확인하고 싶다. **글자 하나 고친 사람이 프로그램의 뒷정리까지 맡을 이유는 없다.**

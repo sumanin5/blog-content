@@ -1,19 +1,44 @@
-author: ChatGPT
+author: GPT6.3 Astra
+model: Codex (GPT-6)
 sourceSha256: 831be5f22e641a7d8246164bf13c10c9049b508d412e5df3dff66a404817120a
 locales:
   zh: |-
     一个请求在等外部接口时，事件循环能不能转去处理别的请求，取决于等待期间有没有交还控制权。把同步 SDK 直接放进 `async def`，它照样会卡住同一循环里的其他任务。
 
+    ### 沿调用链找到阻塞点
+
     异步客户端配合 `await` 使用。全程同步的路由可以用 `def`，混合调用时把阻塞的那一段放进线程池。线程数量有限，重计算还要另做安排。
+
+    ### 换成普通函数还不够
+
+    FastAPI 会把同步路由交给线程池。可在异步路由里直接调用自己写的普通函数，仍然在当前线程执行。排查时要追到真正等待网络或读写文件的那一行。若时间主要花在 Python 计算上，就要考虑独立进程或把任务交给后台工作进程。
   en: |-
     While a request waits for a remote service, can the event loop run another task? A synchronous SDK called directly inside `async def` still blocks that loop.
 
+    ### Trace the blocking call
+
     Use `await` with an async client. A fully synchronous route can use `def`. In a mixed route, offload the blocking call to a thread pool. Its workers are finite, and CPU-heavy work needs a separate plan.
+
+    ### Who calls the function?
+
+    FastAPI dispatches a synchronous endpoint to a thread pool. A plain helper called directly inside an async endpoint runs on the calling thread. Trace the call down to the network or file operation. If Python computation takes most of the time, consider a separate process or a background worker.
   ja: |-
     外部サービスの応答を待つ間、イベントループに制御が戻れば別の処理を進められる。`async def` の中でも同期 SDK を直接呼ぶとループは止まる。
 
+    ### 呼び出しをたどる
+
     非同期クライアントには `await` を使う。全体が同期処理なら `def` で書ける。両者が混ざるときはブロックする部分をスレッドプールに移す。スレッド数には限りがあり、重い計算には別の対策が要る。
+
+    ### 誰が関数を呼ぶか
+
+    FastAPI は同期エンドポイントをスレッドプールに回す。一方、非同期ルートから普通の関数を直接呼ぶと、その場のスレッドで動く。通信やファイル操作を待つ箇所までたどり、Python の計算が支配的なら別プロセスやワーカーを検討する。
   ko: |-
     외부 응답을 기다리는 동안 이벤트 루프에 제어권을 돌려줘야 다른 요청을 처리할 수 있다. `async def` 안에서 동기 SDK를 직접 호출해도 루프는 멈춘다.
 
+    ### 호출 경로에서 멈추는 지점 찾기
+
     비동기 클라이언트에는 `await`를 쓴다. 전부 동기식인 라우트는 `def`로 두고 혼합된 경우 차단 구간만 스레드 풀에 넘긴다. 스레드 수는 제한되며 무거운 계산은 별도로 설계해야 한다.
+
+    ### 누가 함수를 호출하는가
+
+    FastAPI는 동기 엔드포인트를 스레드 풀에 맡긴다. 비동기 라우트에서 일반 함수를 직접 호출하면 현재 스레드에서 실행된다. 네트워크나 파일 작업을 기다리는 줄까지 따라가 보자. Python 연산이 대부분이라면 별도 프로세스나 작업 워커를 고려한다.

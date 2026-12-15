@@ -1,19 +1,60 @@
-author: ChatGPT
+author: GPT6.3 Astra
+model: Codex (GPT-6)
 sourceSha256: e9794fc3fa9556e92707418829e52e263fd69115207cd429db744526119ea6fc
 locales:
   zh: |-
-    年轻时想和一个人多待一会儿，后来却越来越想先知道，这段关系能不能走到结婚，付出去的时间能不能换来安稳。时间越显得输不起，越希望从看得见的条件里找到保证。
+    买一只包，付了钱就知道它归谁。可谈一场恋爱，哪怕把能给的都给了，也不知道两个人能不能走到最后。我想，正是这份没把握，让我们总想给爱情找个价钱。
 
-    住房和收入可以商量，另一个人愿不愿意在日复一日里继续靠近，却很难提前折成一个数。若每一次靠近都先问回报，最后连自己愿意怎样去爱，也可能一并交给那张价目表决定。
+    ### 我们想从价钱里看出什么
+
+    朋友的女友第一次登门，收到了六千块钱的见面礼。我猜那一刻让她高兴的，是觉得这家人郑重地接纳了她。另一个朋友发了一千块奖金，女友说一人一半，他摇了摇头。让人心凉的，也许恰恰是那个摇头的动作。两件事摆在一起，我很难从数目上看出爱情到底值多少钱。
+
+    ### 为什么越到后来，越觉得输不起
+
+    年轻时，能跟喜欢的人多待一会儿就很开心。后来时间越来越贵，怕白白耽误几年，便想提前知道对方能给我怎样的日子。房子、收入都可以坐下来谈。可我们拿这些条件去担保往后的感情时，谁又能保证，条件一变，人心还留在原处？
+
+    ### “止损”时漏算的一笔账
+
+    **爱情无价，在我看来，是因为它根本不在这套计价的办法里。** 账面上避开了一次风险，放手的却可能是一个具体的人，以及自己曾经愿意相信一个人、真心待他的那份勇气。往后再添多少东西，未必刚好填得上那个空缺。
   en: |-
-    Wanting another hour together can gradually give way to wanting certainty about marriage and security. As time feels harder to lose, visible signs of stability begin to look like guarantees.
+    When I pay for a bag, I know it’s mine. I can give a relationship everything I have and still not know if it will last. I wonder how much of our urge to put a price on love comes from wanting that uncertainty to go away.
 
-    A couple can agree on housing and income. The willingness to keep turning toward each other, day after day, is harder to price in advance. Measuring every gesture by its return can eventually decide how much of yourself you are willing to offer.
+    ### What does the gift mean?
+
+    A friend’s girlfriend was given 6,000 yuan on her first visit to his family. I imagine she felt welcomed. Another friend got a 1,000-yuan bonus. When his girlfriend suggested splitting it, he shook his head. Perhaps it was that small gesture that stung. What can the numbers alone tell me about either relationship?
+
+    ### When time feels too expensive to lose
+
+    Once, an extra hour together was enough. Later, the thought of losing years makes me want assurances. We can agree on housing and income. If those conditions change, what guarantee do I have about how we’ll feel?
+
+    ### The cost missing from the ledger
+
+    **To me, calling love priceless means it falls outside that whole system of accounting.** Cutting my losses might cost me a particular person and my own willingness to trust someone. More possessions may never fill a gap of precisely that shape.
   ja: |-
-    もう少し一緒にいたいという気持ちが、やがて結婚できるか、暮らしが安定するかを先に確かめたい気持ちに変わる。時間を失うのが怖くなるほど、目に見える条件に保証を求めたくなる。
+    バッグは代金を払えば自分のものになる。恋愛は、できることを全部しても、二人が最後まで一緒にいられるかはわからない。その心細さから、私たちは愛に値段を付けたくなるのかもしれない。
 
-    住まいや収入は話し合える。日々の暮らしで互いに歩み寄る気持ちに、あらかじめ値を付けるのは難しい。いつも見返りを計っているうちに、自分がどう人を愛したいかまで、その計算に委ねてしまうかもしれない。
+    ### 贈り物で確かめたかったこと
+
+    友人の恋人は初めて彼の実家を訪ねたときに六千元を受け取った。家族に迎え入れられた気がしてうれしかったのかもしれない。別の友人は千元のボーナスを二人で分けようと言われて首を横に振った。恋人の胸にこたえたのは、そのしぐさだったのかもしれない。金額だけで二人の気持ちがどこまでわかるだろう。
+
+    ### 何年も無駄にしたくないと思う頃
+
+    昔はもう一時間一緒にいられればうれしかった。やがて数年を失うのが怖くなり、将来の暮らしに保証がほしくなる。住まいや収入は話し合える。その条件が変わっても気持ちが変わらないと、誰が保証できるだろう。
+
+    ### 損を避けて失うもの
+
+    **私にとって愛に値段が付かないのは、そもそも金額で量れないからだ。** 身を引いたときに失うのは、その人と、人を信じようとした自分の勇気かもしれない。後でどれだけ物が増えても、そこをちょうど埋められるとは限らない。
   ko: |-
-    조금 더 함께 있고 싶던 마음은 어느새 결혼할 수 있을지, 안정된 생활을 꾸릴 수 있을지 먼저 확인하고 싶은 마음으로 바뀐다. 시간을 잃는 일이 두려울수록 눈에 보이는 조건에서 보증을 찾게 된다.
+    가방은 값을 치르면 내 것이 된다. 사랑은 줄 수 있는 걸 다 줘도 끝까지 함께할지 알 수 없다. 그 막막함 때문에 자꾸 사랑에 값을 매기려는 건 아닐까.
 
-    집과 소득은 의논할 수 있다. 매일 다시 서로에게 다가가려는 마음에는 미리 값을 매기기 어렵다. 모든 행동의 대가를 따지다 보면 내가 어떤 방식으로 사랑하고 싶은지까지 그 계산에 맡기게 될지 모른다.
+    ### 선물에서 확인하고 싶었던 것
+
+    친구의 여자 친구는 처음 인사하러 간 자리에서 6천 위안을 받았다. 식구로 받아들여졌다는 느낌이 반가웠으리라 짐작한다. 다른 친구는 보너스 천 위안을 반씩 나누자는 여자 친구의 말에 고개를 저었다. 마음이 서늘해진 건 그 몸짓 때문이었을지도 모른다. 금액만으로 두 사람의 마음을 얼마나 알 수 있을까?
+
+    ### 몇 년을 잃을까 두려워지면
+
+    한때는 한 시간만 더 같이 있어도 좋았다. 시간이 아까워지면서 앞으로 어떤 삶을 살 수 있을지 보장받고 싶어진다. 집과 수입은 의논할 수 있다. 그 조건이 달라져도 마음이 그대로일지는 누가 보장할 수 있을까?
+
+    ### 손해를 피하며 잃는 것
+
+    **내가 생각하는 사랑은 애초에 돈으로 셈할 수 있는 범위 밖에 있다.** 손실을 줄이려고 돌아섰다가 그 사람과 누군가를 믿어 보려던 내 용기까지 잃을 수 있다. 훗날 물질적으로 넉넉해져도 그 빈자리는 그대로일지 모른다.

@@ -83,6 +83,8 @@ def validate_summaries(files):
             note = yaml.load(text, Loader=UniqueLoader)
             if not isinstance(note, dict) or not isinstance(note.get("author"), str) or not note["author"].strip():
                 raise ValueError("missing summary author")
+            if "model" in note and (not isinstance(note["model"], str) or not note["model"].strip()):
+                raise ValueError("invalid summary model")
             locales = note.get("locales")
             for lang in ("zh", "en", "ja", "ko"):
                 if not isinstance(locales, dict) or not isinstance(locales.get(lang), str) or len(locales[lang].strip()) < 20:

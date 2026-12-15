@@ -1,19 +1,44 @@
-author: ChatGPT
+author: GPT6.3 Astra
+model: Codex (GPT-6)
 sourceSha256: 76383b7d176bd69a07a191eb4b1f04f39cb775f7616ac6acf4ce523627d76d06
 locales:
   zh: |-
     同一页的四个组件都读取用户资料，服务器做了几次查询？第二个人访问同一页，又能复用上次的哪些结果？这两个问题涉及不同的缓存。
 
+    ### 四层缓存各自省掉什么
+
     在 App Router 中，可以分别追踪一次渲染内的重复请求、跨请求的数据、整页的渲染结果和浏览器保存的路由片段。排查旧数据时，先确定是哪一份结果被复用，再核对项目所用版本的默认行为。
+
+    ### 为什么照着旧教程会得到不同结果
+
+    从 Next.js 13、14 的示例迁到 15，省略缓存选项的 `fetch` 默认不再把结果写进数据缓存。希望跨请求共享的公共数据，可以显式指定 `force-cache`。如果只是同一页里的几次读取合成了一次，还得另测第二次访问。
   en: |-
     Four components read a profile. How many queries run during that render? What can a second visitor reuse? The answers involve different caches.
 
+    ### What each layer saves
+
     Track four objects in the App Router model. Look for duplicate reads during a render, data shared across requests, rendered page output and route segments in the browser. Identify the reused object before checking the defaults for your framework version.
+
+    ### Why older examples behave differently
+
+    Moving a Next.js 13 or 14 example to 15 changes the default for an unconfigured `fetch`. Its result no longer goes into the Data Cache by default. Choose `force-cache` explicitly for public data worth sharing. Test a second visit before attributing a single lookup to persistent caching.
   ja: |-
     四つのコンポーネントが同じプロフィールを読むと、何回問い合わせるのか。次の訪問者にも再利用できるものは何か。この二つは別の仕組みで決まる。
 
+    ### 四つの層が省く処理
+
     App Router では一度の描画中の重複、リクエストをまたぐデータ、ページの描画結果、ブラウザー内の経路の断片を区別する。古い表示を見たら、何が再利用されたかを特定し、利用中のバージョンの設定を調べる。
+
+    ### 古い例と結果が違う理由
+
+    Next.js 13 や 14 の例を 15 に移すと、指定のない `fetch` の結果は既定ではデータキャッシュに入らない。共有したい公開データには `force-cache` を明示する。同じページの読み込みが一回にまとまっても、次のアクセスで再利用されるかは別に確かめる。
   ko: |-
     컴포넌트 네 개가 같은 프로필을 읽으면 조회는 몇 번 일어날까? 다음 방문자도 그 결과를 쓸 수 있을까? 두 질문은 서로 다른 캐시와 관련된다.
 
+    ### 각 계층이 줄여 주는 작업
+
     App Router에서는 한 번의 렌더링 안에서 중복된 요청, 요청 간 공유 데이터, 페이지 렌더링 결과, 브라우저의 라우트 조각을 구분한다. 무엇이 재사용됐는지 찾은 뒤 프로젝트 버전의 기본 동작을 확인한다.
+
+    ### 예전 예제와 결과가 다른 이유
+
+    Next.js 13이나 14의 예제를 15로 옮기면 별도 설정이 없는 `fetch`의 결과는 기본적으로 데이터 캐시에 저장되지 않는다. 공유할 공개 데이터에는 `force-cache`를 명시한다. 한 페이지에서 조회가 한 번만 일어나도 다음 방문에서 재사용되는지는 따로 확인해야 한다.

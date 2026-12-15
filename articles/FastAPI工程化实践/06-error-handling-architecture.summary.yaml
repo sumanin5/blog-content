@@ -1,19 +1,44 @@
-author: ChatGPT
+author: GPT6.3 Astra
+model: Codex (GPT-6)
 sourceSha256: 326926cba41bc9d35151e74375d1cca4eed8d3899515852060c3e45f80efc76b
 locales:
   zh: |-
     同一条业务规则可能在 HTTP 请求、定时任务和脚本里触发。若服务层直接抛出 `HTTPException`，后台任务也得理解一次请求的状态码，才能判断业务上发生了什么。
 
+    ### 业务异常在哪里翻译成 HTTP 响应
+
     让服务抛出有具体含义的异常，由 FastAPI 的全局处理器映射为状态码和统一的错误结构。客户端按稳定的错误码采取行动，意外故障的诊断细节留在服务端。
+
+    ### 同样是失败，调用者能做什么
+
+    字段格式有误，调用者需要知道改哪一项。格式正确却找不到资源，调用者需要知道目标已经不存在。数据库连接中断时，改参数也无济于事。把三类错误分开，既便于前端提示，也能避免把服务故障算成用户输入错误。
   en: |-
     The same rule can fail in an HTTP request, a scheduled job or a script. If the service raises `HTTPException`, every caller has to interpret an HTTP status to understand the business outcome.
 
+    ### Where business errors become HTTP responses
+
     Raise a domain exception and let a global FastAPI handler assign the status and response shape. Clients can act on a stable code while diagnostic details stay on the server.
+
+    ### What can the caller do next?
+
+    An invalid field needs a pointer to the input to correct. A valid ID with no match calls for a missing-resource response. Editing the input cannot repair a broken database connection. Distinguishing these cases gives clients useful feedback and keeps outages out of input-error reports.
   ja: |-
     同じ業務規則は HTTP リクエストでも定期ジョブでも使う。サービスが `HTTPException` を投げると、ジョブまで HTTP ステータスの意味を解釈する必要が生じる。
 
+    ### 業務例外を HTTP 応答に変える場所
+
     業務上の理由を表す例外を投げ、FastAPI の共通ハンドラーでステータスと応答形式を決める。クライアントには安定したコードを返し、調査用の詳細はサーバーに残す。
+
+    ### 呼び出し側にできること
+
+    入力形式の誤りなら直す欄を示す。形式が正しくても対象がなければ、その旨を伝える。データベースの接続障害は入力を変えても直らない。三つを分ければ、障害を入力ミスとして扱わずに済む。
   ko: |-
     같은 업무 규칙이 HTTP 요청과 예약 작업, 스크립트에서 모두 쓰인다. 서비스가 `HTTPException`을 던지면 백그라운드 작업도 HTTP 상태를 해석해야 원인을 알 수 있다.
 
+    ### 업무 예외를 HTTP 응답으로 바꾸는 곳
+
     업무상 실패를 나타내는 예외를 던지고 FastAPI 전역 처리기에서 상태와 응답 형식을 결정한다. 클라이언트는 고정된 코드로 대응하고 진단 정보는 서버에 남긴다.
+
+    ### 호출자가 다음에 할 수 있는 일
+
+    형식 오류라면 고칠 필드를 알려 준다. ID 형식은 맞지만 대상이 없다면 리소스를 찾을 수 없다고 알린다. 데이터베이스 연결 장애는 입력을 바꿔도 해결되지 않는다. 이를 구분해야 서비스 장애가 입력 오류로 기록되는 일도 막을 수 있다.

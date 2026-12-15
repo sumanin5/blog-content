@@ -1,19 +1,60 @@
-author: ChatGPT
+author: GPT6.3 Astra
+model: Codex (GPT-6)
 sourceSha256: ca1d370e82377a02e6b05a1724da36b81e4f303f0af3525f93f250223a0316b1
 locales:
   zh: |-
+    读《倚天屠龙记》时，我一直记得张无忌学太极剑的那一幕。强敌就在眼前，他把招式忘得越多，张三丰反倒越放心。可要是换个从来没练过剑的人，一招也记不住，能一样吗？
+
+    ### 什么时候学得越多，越难动手
+
     初学编程时，多掌握一种工具，就多一种解决问题的办法。后来每接到一个小需求，都要先在十几套方案里反复比较。继续搜集资料很安心，动手却会立刻暴露自己的生疏。
 
-    张无忌学太极剑，招式一点点忘了，手上仍有练过的功夫。“日损”也有这样的前提。见得多、做得多，才分得出眼前的事需要什么，哪些步骤只是为了向别人证明自己懂得多。
+    我能理解那份安心。只要还在准备，暂时就不用面对自己做得有多笨拙。日子里也一样，把旁人公认的好东西一件件往身上添，到头来，每做一个决定都得先问过十几把尺子。
+
+    ### 练出来的本事，得留下来
+
+    张无忌忘得了招式，靠的是已经练到身上的功夫。我理解的“日损”，减掉的是拿来就用的成见、非得照搬的章法，还有处处想让人看出自己有本事的那点心思。
+
+    **书还要读，手也得动。** 等到真碰见问题，能看清眼前欠的到底是什么，知道哪样工具可以先放下，学来的东西才算慢慢长成了自己的判断。
   en: |-
+    When Zhang Wuji learns the sword, his teacher seems more pleased with every move the student forgets. I keep wondering what would happen if someone who had never practiced forgot just as much.
+
+    ### When learning keeps me from starting
+
     Each new tool gives a beginner another way to solve a problem. Later, even a small task can set off a comparison of a dozen approaches. More reading feels safe. Trying one exposes what you still cannot do.
 
-    As Zhang Wuji learns the sword, the sequence of moves fades while the skill remains. Practice makes that kind of letting go possible. It helps separate what the task requires from what merely demonstrates expertise.
+    I understand the comfort of preparing. It puts off the moment I have to see how clumsy my first attempt will be. Collect enough of other people’s standards for a good life and every choice has a dozen judges.
+
+    ### What stays after the forms fade
+
+    Zhang can let go of the sequence because he has the skill in his hands. I want to shed borrowed assumptions, the urge to follow every rule and the need to show what I know.
+
+    **I still need to read and to practice.** Experience becomes judgment when I can see what the problem calls for and which tools I can leave alone.
   ja: |-
+    張無忌が太極剣の型を忘れるほど、張三豊は安心していく。あの場面を思い出すたび、剣を握ったこともない人が一つも覚えられなかったら、同じことが言えるだろうかと思う。
+
+    ### 学ぶほど手を動かせなくなるとき
+
     プログラミングを始めた頃は、道具を一つ覚えるたびに解決策が増える。やがて小さな依頼にも十通りの案を比べ始める。調べ続ける間は安心だが、手を動かすと未熟さがすぐに見える。
 
-    張無忌が太極剣の型を忘れていくとき、身に付けた技は手に残っている。経験を積んで初めて、目の前の仕事に必要な手順と、物知りに見せるための手順を見分けられる。
+    準備を続けていれば、自分の不器用さをまだ直視せずに済む。その安心感は私にもわかる。暮らしでも、世間でよいとされる条件を集めるうちに、一つの選択をいくつもの物差しで測るようになる。
+
+    ### 身に付けた力は残る
+
+    型を忘れても、張無忌の手には積み重ねた稽古が残る。私が減らしたいのは、借り物の思い込み、型を守らねばという焦り、知識を人に示したい気持ちだ。
+
+    **これからも本を読み、手を動かす。** 問題を前にして必要なものがわかり、使わずに済む道具を置いておけるようになる。それが自分で判断できるということだと思う。
   ko: |-
+    장무기가 태극검의 동작을 잊을수록 장삼풍은 오히려 안심한다. 그 장면을 떠올리면 궁금해진다. 검을 한 번도 잡아 본 적 없는 사람이 한 동작도 기억하지 못해도 같을까?
+
+    ### 배울수록 시작하기 어려운 때
+
     처음 프로그래밍을 배울 때는 도구 하나를 익힐 때마다 해결 방법이 늘어난다. 나중에는 작은 일에도 열 가지 방식을 비교한다. 자료를 찾는 동안은 마음이 편하지만 직접 해 보면 서툰 부분이 금세 드러난다.
 
-    장무기가 태극검의 동작을 하나씩 잊어도 손에는 익힌 솜씨가 남는다. 충분히 해 본 뒤에야 지금 필요한 절차와 많이 안다는 사실을 보여 주려고 덧붙인 절차를 구분할 수 있다.
+    준비하는 동안은 내 서투른 솜씨를 당장 마주하지 않아도 된다. 그 안도감을 나도 안다. 사는 일도 남들이 좋다는 기준을 하나씩 모으다 보면 결정을 내릴 때마다 수십 개의 잣대를 들이대게 된다.
+
+    ### 익힌 솜씨는 손에 남는다
+
+    장무기가 동작을 잊어도 되는 건 그동안의 연습이 몸에 남아서다. 내가 덜어 내고 싶은 건 남에게 빌린 선입견과 정해진 절차를 따라야 한다는 조바심, 아는 걸 증명하고 싶은 마음이다.
+
+    **책도 읽고 직접 해 보기도 해야 한다.** 눈앞의 문제에 무엇이 필요하고 어떤 도구는 내려놓아도 되는지 보일 때, 배운 것이 내 판단으로 자리 잡는다.

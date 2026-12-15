@@ -1,19 +1,44 @@
-author: ChatGPT
+author: GPT6.3 Astra
+model: Codex (GPT-6)
 sourceSha256: 4f5ed13371e0d5e9a7159843df3d8c1784323ff04a96801f9d8a5342484d1040
 locales:
   zh: |-
     修改资料后，点后退看到旧名字，另开标签页却已经更新。这时先看浏览器有没有发起新请求。路由器可以在内存里保留访问或预取过的 RSC 片段，让返回和切换页面更快。
 
+    ### 刷新路由之后为什么还是旧值
+
     `router.refresh()` 能为当前路由重新请求结果。若服务器本身还在复用旧数据，刷新也可能拿回相同内容。写入后还要检查对应数据的失效策略。
+
+    ### 把浏览器里的两处缓存分开看
+
+    HTTP 缓存按响应头复用网络响应，Router Cache 由应用在导航时复用页面片段。比较站内跳转、后退和整页重载时的网络记录，再核对预取设置。Next.js 15 起，动态页面片段在普通向前导航中的默认复用时间已降为零，后退仍可能恢复之前的内容。
   en: |-
     After editing a profile, Back shows the old name while a new tab shows the change. Check whether the browser made a request. In-memory RSC segments from previous visits or prefetching can speed up navigation.
 
+    ### Why a refresh can still return old data
+
     `router.refresh()` requests the current route again. A server still serving cached data can return the same result. Check how the write invalidates its underlying data.
+
+    ### Two caches in the browser
+
+    HTTP caching follows response headers. The Router Cache reuses segments during navigation. Compare network traffic on link clicks, history navigation and full reloads, then check prefetching. Since Next.js 15 the default stale time for dynamic pages on forward navigation is zero. Going back can still restore earlier content.
   ja: |-
     更新後に戻るボタンを押すと古い名前が出るのに、新しいタブには新しい名前が出る。まず通信が発生したかを見る。ブラウザーは訪問時や先読みで取得した RSC の断片をメモリーに保持できる。
 
+    ### 更新しても古い値が返る理由
+
     `router.refresh()` は現在の経路を再取得する。サーバーに古いデータが残っていれば、同じ結果が返るため、書き込み時の無効化も確認する。
+
+    ### ブラウザー内の二つのキャッシュ
+
+    HTTP キャッシュは応答ヘッダーに従い、Router Cache は画面遷移で断片を再利用する。リンク移動、戻る操作、再読み込みの通信を比べ、先読みの設定も見る。Next.js 15 から動的ページの通常の前方遷移での既定保持時間はゼロだが、戻る操作では以前の表示が復元されうる。
   ko: |-
     프로필을 수정한 뒤 뒤로 가면 예전 이름이 뜨고 새 탭에서는 바뀐 이름이 보인다. 먼저 브라우저가 요청을 보냈는지 확인한다. 방문하거나 미리 가져온 RSC 조각이 메모리에 남아 이동을 빠르게 해 줄 수 있다.
 
+    ### 새로고침 뒤에도 예전 값이 보이는 이유
+
     `router.refresh()`는 현재 경로를 다시 요청한다. 서버가 이전 데이터를 재사용한다면 같은 결과가 돌아오므로 쓰기 이후의 무효화도 살펴본다.
+
+    ### 브라우저의 두 캐시 구분하기
+
+    HTTP 캐시는 응답 헤더에 따라 응답을 재사용하고 Router Cache는 이동할 때 페이지 조각을 재사용한다. 링크 이동, 뒤로 가기, 전체 새로고침의 네트워크 기록과 사전 로딩 설정을 비교한다. Next.js 15부터 일반적인 전진 탐색에서 동적 페이지의 기본 재사용 시간은 0이지만 뒤로 가면 이전 내용이 복원될 수 있다.

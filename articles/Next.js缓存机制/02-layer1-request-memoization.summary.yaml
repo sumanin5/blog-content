@@ -1,19 +1,44 @@
-author: ChatGPT
+author: GPT6.3 Astra
+model: Codex (GPT-6)
 sourceSha256: b1811deae64fa810b1e425bdc36e37866912192c93f78af2453df752ea1b33f4
 locales:
   zh: |-
     布局、头像和个人资料卡各自请求同一份用户信息，组件就能在使用数据的地方声明依赖。React 在同一次服务端渲染中，可以合并 URL 和选项相同的 `GET` 请求。
 
+    ### 一次渲染的边界
+
     换了参数就可能再发一次请求，下一次渲染也会重新计数。即便 `fetch` 设为 `no-store`，同一轮渲染中的请求仍可能被合并。用两次独立访问才能观察跨请求缓存。
+
+    ### 直接查数据库时如何复用
+
+    组件直接通过 Prisma 查询时，可以用 React 的 `cache()` 包装查询函数，让几个组件导入同一个包装后的函数，并传入相同的用户 ID。Route Handler 在 React 组件树之外，不能指望这里的去重规则也替它合并调用。
   en: |-
     A layout, avatar and profile card can each request the user they need. During a single server render, React can deduplicate matching `GET` calls with the same URL and options.
 
+    ### Where one render ends
+
     Different arguments may trigger another call. The next render starts fresh. Even with `no-store`, duplicate calls may be folded together within a render. Test separate visits to investigate persistence.
+
+    ### Sharing a database lookup
+
+    Wrap a Prisma lookup with React’s `cache()` and import that same wrapped function in each component. Call it with the same user ID. Route Handlers run outside the React component tree, so they cannot count on this render-time deduplication.
   ja: |-
     レイアウト、アバター、プロフィール欄がそれぞれ利用者情報を取得しても、一度のサーバー描画の中で URL とオプションが一致する `GET` は React がまとめられる。
 
+    ### 一回のレンダリングの範囲
+
     引数が変われば別の呼び出しになり、次の描画では記憶がリセットされる。`no-store` でも同じ描画内の重複は省ける。持続性を確認するには別々のリクエストで試す。
+
+    ### データベースの検索を共有する
+
+    Prisma の検索関数を React の `cache()` で包み、各コンポーネントが同じ関数を読み込んで同じユーザー ID を渡す。Route Handler は React のツリーの外で動くため、この仕組みで呼び出しがまとまるとは限らない。
   ko: |-
     레이아웃과 아바타, 프로필 카드가 각각 사용자 정보를 요청해도 한 번의 서버 렌더링 안에서는 React가 URL과 옵션이 같은 `GET` 요청을 합칠 수 있다.
 
+    ### 한 번의 렌더링 범위
+
     인자가 달라지면 별도 호출이 생길 수 있고 다음 렌더링에서는 다시 시작한다. `no-store`를 써도 한 번의 렌더링에서는 중복이 사라질 수 있다. 요청 간 캐시는 별도 방문으로 확인한다.
+
+    ### 데이터베이스 조회를 공유하는 방법
+
+    Prisma 조회 함수를 React의 `cache()`로 감싸고 각 컴포넌트에서 같은 함수를 가져와 동일한 사용자 ID를 전달한다. Route Handler는 React 트리 밖에서 실행되므로 렌더링 중의 중복 제거에 의존할 수 없다.

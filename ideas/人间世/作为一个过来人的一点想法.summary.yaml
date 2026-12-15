@@ -1,19 +1,68 @@
-author: ChatGPT
+author: GPT6.3 Astra
+model: Codex (GPT-6)
 sourceSha256: 5d4c171747687f704c9e1f466c379f4b254b4b67a34e44a1cf83ac742d213bb6
 locales:
   zh: |-
+    重看《仰望半月的夜空》，我比从前更能理解夏目为什么要拦着裕一和里香走得太近。他尝过失去挚爱的滋味，眼看另一个年轻人可能也要走这一遭，怎么会不想拦一把？可即便他把往后的痛苦看准了，又能替裕一算出那些相处的日子值多少吗？
+
+    ### 一句“我早就说过了”，说对了多少
+
+    过来人能帮我们省下试错的代价。尤其当生活的条件多年没变时，前人的办法常常管用。可一旦环境、机会和身边的人都变了，当年迫不得已的一次选择，传到今天就未必还是一条非走不可的路。
+
+    ### 先把省略的部分问回来
+
     一句“我当年也这样”，有时能帮人少走弯路。要判断一句劝告值多少，得把那段经历里省掉的细节问回来。当年究竟在哪一步吃了亏？今天的条件还一样吗？代价能否挽回，谁来承担？
 
-    两个人即便看见同一份风险，也可能一个更怕失去，另一个更怕从未拥有。说出自己的担心，说明自己能帮到哪里，仍然可以把最后的选择留给对方。将来轮到自己开口时，这份分寸一样要紧。
+    还有一个更难的问题。就算最后真的吃了亏，走另一条路会失去什么？旁人看得见失去一个人的痛，却未必知道从没和那个人好好相处过，会留下多大的遗憾。
+
+    ### 等我也成了过来人
+
+    我可以把担心说透，讲清自己能帮到哪里，也可以保留不同意见。对方做了别的选择，我们的关系不必就此疏远。**听过劝，想清楚以后照着做，和想清楚以后不照做，都可以是自己的决定。** 当然，我写下的这些话，也得请你自己掂量。
   en: |-
+    Rereading *Looking Up at the Half-Moon*, I understand better why Natsume tries to keep Yuichi and Rika from getting too close. He knows what losing someone feels like. Even if he can predict the grief, can he put a value on the days Yuichi and Rika might share?
+
+    ### How much did the warning predict?
+
+    Experience can spare us costly mistakes. It travels well when circumstances hold steady. As opportunities and relationships change, a compromise someone once had to make can harden into a rule long after its reasons have vanished.
+
+    ### Put the missing details back
+
     “I went through that too” can spare someone a painful mistake. Ask what the story leaves out. Where did things go wrong? Do those conditions still hold? Can the loss be reversed, and who bears it?
 
-    Two people can see the same risk and disagree. One fears losing something, the other fears never having it. You can voice a concern and explain the limits of your help while leaving the choice to the person who will live with it.
+    Even if the warning comes true, what would the safer path have cost? Grief is visible. The regret of never giving a relationship a chance is harder for an observer to measure.
+
+    ### When I’m the one giving advice
+
+    I can say what worries me, where my help ends and why I disagree. I can stay close to someone who chooses differently. **Taking advice after thinking it through can be as much my own decision as declining it.** That goes for the advice I’m giving here, too.
   ja: |-
+    『半分の月がのぼる空』を読み返して、夏目が裕一と里香が親しくなりすぎるのを止めたい気持ちが前よりわかるようになった。愛する人を失う痛みを知っているからだ。それでも、二人が一緒に過ごす時間の重みまで、夏目が決められるだろうか。
+
+    ### 「だから言っただろう」で何がわかるか
+
+    経験者の助言は試行錯誤を減らしてくれる。暮らしの条件が長く変わらなければ、昔の知恵も生きる。けれども環境や人間関係が変われば、かつてやむなく選んだ道を今も通る理由があるとは限らない。
+
+    ### 省かれた事情を聞き直す
+
     「自分も経験した」という一言に助けられることがある。助言を生かすには、省かれた事情を聞き直したい。どこでつまずいたのか。今も条件は同じか。取り返せる損失か。誰が引き受けるのか。
 
-    同じ危険を見ても、失うことを恐れる人も、手にできないまま終わることを恐れる人もいる。心配や手助けできる範囲を伝えたうえで、決める余地を相手に残す。自分が助言する側に回ったときにも大切な距離感だ。
+    予想どおりに傷ついたとしても、別の道を選べば何を失っただろう。大切な人を失う痛みは見えても、一緒に過ごさなかった後悔は他人には測りにくい。
+
+    ### 私が助言する側になったら
+
+    心配な理由も、どこまで助けられるかも、正直に話したい。相手が違う道を選んでも、距離を置く必要はない。**考えた末に忠告に従うことも、従わないことも、自分の選択になりうる。** 私の言葉も、どうか自分で吟味してほしい。
   ko: |-
+    《반쪽 달이 떠오르는 하늘》을 다시 읽으니 나쓰메가 유이치와 리카가 너무 가까워지는 걸 말리고 싶어 하는 마음이 전보다 이해됐다. 사랑하는 사람을 잃는 아픔을 알기 때문이다. 하지만 슬픔을 정확히 예측해도 둘이 함께 보낼 날들의 가치까지 대신 정할 수 있을까?
+
+    ### ‘내가 그럴 줄 알았다’는 말
+
+    경험자의 조언은 시행착오를 줄여 준다. 삶의 조건이 비슷하다면 예전 방법이 잘 통하기도 한다. 환경과 기회가 달라진 뒤에도 한때 어쩔 수 없이 내렸던 선택이 반드시 지켜야 할 규칙으로 남을 때가 있다.
+
+    ### 빠진 사정을 다시 묻기
+
     “나도 겪어 봤어”라는 말이 시행착오를 줄여 줄 때가 있다. 조언을 가늠하려면 생략된 사정을 물어야 한다. 어느 단계에서 문제가 생겼을까? 지금도 조건이 같을까? 손실은 되돌릴 수 있고 누가 감당할까?
 
-    같은 위험을 봐도 누군가는 잃는 일을, 다른 누군가는 가져 보지도 못하는 일을 더 두려워한다. 걱정과 도울 수 있는 범위를 말한 뒤에도 결정은 상대에게 맡길 수 있다. 언젠가 내가 조언하는 쪽이 될 때도 필요한 태도다.
+    경고가 맞았더라도 다른 길을 골랐다면 무엇을 잃었을까? 이별의 고통은 눈에 보여도 함께 지내 보지 못한 후회가 얼마나 클지는 남이 가늠하기 어렵다.
+
+    ### 나도 조언하는 사람이 된다면
+
+    걱정되는 이유와 도울 수 있는 범위를 솔직하게 말하고 싶다. 상대가 다른 결정을 내려도 멀어질 필요는 없다. **충분히 생각하고 조언을 따르는 일과 따르지 않는 일 모두 내 선택일 수 있다.** 내가 여기 쓴 말도 각자 헤아려 주면 좋겠다.

@@ -1,19 +1,44 @@
-author: ChatGPT
+author: GPT6.3 Astra
+model: Codex (GPT-6)
 sourceSha256: 638672e1b791ffdcf9581ff329ed30cf15ca6e985b8fe922012a02c43662ea12
 locales:
   zh: |-
     用户列表涉及三个独立问题。客户端可以传哪些筛选条件，当前用户能看见哪些记录，每条记录又能返回哪些字段？
 
+    ### 把接口的输入和输出分开
+
     `FilterSerializer` 解析查询参数，Selector 限定数据范围，输出序列化器列出允许公开的字段。写入时，输入序列化器校验请求，Service 执行业务操作。这样，即使模型新增了内部字段，客户端得到的响应也不会跟着无意改变。
+
+    ### 列表越长，查询也越多吗？
+
+    动态列表里，每条内容可能都要显示发布者、评论数和当前用户是否点过赞。若序列化一条就查一次，查询量会跟着条数增长。提前准备关联数据和统计结果，序列化器只需把这些值按约定组织起来。
   en: |-
     A user list involves three decisions. Which filters may clients send? Which records may this caller see? Which fields may leave the server?
 
+    ### Separate input and output
+
     A `FilterSerializer` parses query parameters, a selector scopes the records and an output serializer lists public fields. For writes, an input serializer checks the request before calling a service. An internal model field can then be added without accidentally changing the response.
+
+    ### Do queries grow with the feed?
+
+    A feed item may show its creator, comment count and whether the viewer liked it. Fetching each value while serializing each row makes query counts grow with the list. Prepare relations and counts together, then shape the output.
   ja: |-
     ユーザー一覧では、受け付ける絞り込み条件、閲覧できるレコード、公開する項目を分けて考える。
 
+    ### 入力と出力を分ける
+
     `FilterSerializer` が検索条件を読み取り、Selector が取得範囲を限定し、出力用シリアライザーが返す項目を決める。更新時は入力を検証して Service に渡す。モデルに内部用の項目が増えても、意図せず応答に混ざるのを防げる。
+
+    ### 投稿が増えるとクエリも増えるか
+
+    投稿ごとに投稿者、コメント数、閲覧者がいいねを付けたかを表示する。行ごとに問い合わせると件数に比例して負荷が増える。関連データと集計値をまとめて用意し、出力側で整える。
   ko: |-
     사용자 목록을 만들 때는 허용할 검색 조건, 요청자가 볼 수 있는 레코드, 응답에 넣을 필드를 각각 정해야 한다.
 
+    ### 입력과 출력 분리하기
+
     `FilterSerializer`가 쿼리 매개변수를 읽고 셀렉터가 조회 범위를 정한다. 출력 직렬화기는 공개할 필드를 명시한다. 쓰기 요청은 입력 직렬화기로 검증한 뒤 서비스에 넘긴다. 모델에 내부 필드가 늘어도 응답에 따라 나가지 않는다.
+
+    ### 피드가 길어지면 쿼리도 늘어날까?
+
+    게시물마다 작성자와 댓글 수, 현재 사용자의 좋아요 여부가 필요할 수 있다. 직렬화하면서 하나씩 조회하면 행 수에 따라 쿼리가 늘어난다. 관련 데이터와 집계를 미리 준비하고 응답 형태를 구성한다.

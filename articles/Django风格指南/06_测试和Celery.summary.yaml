@@ -1,19 +1,44 @@
-author: ChatGPT
+author: GPT6.3 Astra
+model: Codex (GPT-6)
 sourceSha256: fb26265557285af6125a70db487a7c50aba26ba3460b9fd40d910e59641510cf
 locales:
   zh: |-
     测试订单取消时，用工厂准备关联数据，让用例里最显眼的部分是取消前的状态和取消后的结果。业务规则可以直接测 Service，查询范围可以直接测 Selector，接口测试再核对请求和响应。
 
+    ### 请求已经返回，错误交给谁？
+
     同一项操作移到 Celery 后，任务仍可调用原来的 Service。此时请求可能早已结束，后台失败要另行处理。临时故障值得重试，确定无效的输入则应记录原因，避免反复执行。
+
+    ### 几件后台工作怎样配合
+
+    下一个任务要拿到上一步的结果，可以用 `chain`。互不依赖的工作可以用 `group` 并行分发。要等一批结果齐了再汇总，就要明确由谁收齐结果，以及其中一项失败时怎么办。
   en: |-
     An order cancellation test should make the starting state and the expected result easy to see. Factories can build related records. Test services for business effects, selectors for query scope and endpoints for the HTTP contract.
 
+    ### Who handles a failure after the response?
+
     A Celery task can call the same service after the response has gone out. Decide which failures are transient enough to retry and which invalid inputs need a recorded explanation.
+
+    ### Coordinating several jobs
+
+    Use a Celery `chain` when a step needs the previous result and a `group` for independent jobs. If a final step combines all results, specify who waits for them and what a partial failure means.
   ja: |-
     注文取消のテストでは、関連データをファクトリーで用意し、取消前の状態と期待する結果を読み取りやすくする。Service で業務処理を、Selector で検索範囲を、API で入出力を確認する。
 
+    ### 応答した後の失敗を誰が扱うか
+
     Celery のタスクからも同じ Service を呼べる。応答を返した後の失敗には、一時的な障害なら再試行し、入力に問題があれば理由を記録するといった判断が必要になる。
+
+    ### 複数のジョブを組み合わせる
+
+    前の結果が要る処理は `chain`、独立した処理は `group` でまとめる。すべての結果を集めて処理するなら、誰が完了を待ち、一部の失敗をどう扱うかも決めておく。
   ko: |-
     주문 취소 테스트에서는 팩토리로 연관 데이터를 만들고 취소 전 상태와 예상 결과를 분명히 드러낸다. 서비스는 업무 결과를, 셀렉터는 조회 범위를, API는 요청과 응답을 검증한다.
 
+    ### 응답 이후의 실패는 누가 맡을까?
+
     Celery 작업도 같은 서비스를 호출할 수 있다. 응답이 끝난 뒤의 실패는 작업에서 처리한다. 일시적인 장애는 재시도하고 잘못된 입력은 원인을 기록한다.
+
+    ### 여러 작업 조율하기
+
+    앞 단계의 결과가 필요하면 `chain`을, 서로 독립적이면 `group`을 사용한다. 결과를 모두 모아야 한다면 누가 완료를 기다리고 일부 실패는 어떻게 처리할지도 정한다.

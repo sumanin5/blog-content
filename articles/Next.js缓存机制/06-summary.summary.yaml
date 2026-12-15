@@ -1,19 +1,44 @@
-author: ChatGPT
+author: GPT6.3 Astra
+model: Codex (GPT-6)
 sourceSha256: ca3a65a7ba0c05396f94c67413026cfcf0f541dac885b08c0941174c5894c66b
 locales:
   zh: |-
     后台发了一篇新文章，详情页更新了，首页列表却没动。沿着请求往回查，先看浏览器是否访问了服务器，再看整页输出和列表查询各自复用了什么。
 
+    ### 更新通知从哪里发出
+
     发布动作若发生在独立后端，可以在写入成功后发送 Webhook，让 Next.js 的 Route Handler 按标签刷新受影响的数据。通知失败要有记录，已经成功保存的文章仍应保留。
+
+    ### 一次改动影响哪些查询
+
+    用 `force-cache` 缓存公共查询时，给详情打上文章专属标签，给首页和归档共用的列表打上 `posts`。改标题时两者都要更新。Webhook 入口用 `revalidateTag` 通知刷新。若直接在 Server Action 保存，可以用 `updateTag` 让提交者马上读到新标题。
   en: |-
     A newly published post appears on its detail page but the home feed stays unchanged. Check whether the browser contacted the server, then inspect the cached page output and list query separately.
 
+    ### Where to send an update from
+
     An independent backend can send a webhook after a successful write. A Next.js Route Handler revalidates the relevant tags. Log notification failures while preserving the successful publication.
+
+    ### Which queries did the edit affect?
+
+    When opting into `force-cache`, tag the detail query by post and the lists on the home and archive pages with `posts`. A title edit affects both. A webhook handler can call `revalidateTag` for the affected tags. Saving in a Server Action allows `updateTag` so the editor can read the new title immediately.
   ja: |-
     新しい記事の詳細は見えるのにトップの一覧に出ない。ブラウザーが通信したかを確認し、ページの描画結果と一覧の取得結果を順に調べる。
 
+    ### 更新をどこから知らせるか
+
     別のバックエンドで公開した場合は、保存成功後に Webhook を送り、Next.js の Route Handler で関連タグを再検証する。通知に失敗しても保存済みの記事は残し、失敗を記録する。
+
+    ### 一度の編集が影響する検索
+
+    `force-cache` を使うなら、詳細には個別のタグ、ホームとアーカイブの一覧には `posts` を付ける。タイトルの変更は両方に響く。Webhook では `revalidateTag` を使う。Server Action で保存するなら `updateTag` で編集直後に新しいタイトルを確認できる。
   ko: |-
     새 글이 상세 페이지에는 보이는데 첫 화면 목록에는 없다. 브라우저가 서버에 요청했는지 확인한 뒤 페이지 렌더링 결과와 목록 쿼리가 각각 무엇을 재사용했는지 살핀다.
 
+    ### 어디에서 갱신을 알릴까
+
     별도 백엔드에서 발행하면 저장 성공 후 웹훅을 보내 Next.js Route Handler가 관련 태그를 재검증하게 할 수 있다. 알림이 실패하면 기록을 남기고 저장된 글은 유지한다.
+
+    ### 한 번의 수정이 영향을 주는 조회
+
+    `force-cache`로 공개 정보를 캐시할 때 상세 조회에는 글별 태그를, 홈과 보관함 목록에는 `posts`를 붙인다. 제목을 고치면 둘 다 갱신해야 한다. 웹훅에서는 `revalidateTag`를 호출한다. Server Action에서 저장하면 `updateTag`로 작성자가 새 제목을 바로 확인하게 할 수 있다.

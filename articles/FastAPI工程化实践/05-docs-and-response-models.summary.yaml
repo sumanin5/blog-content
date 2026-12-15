@@ -1,19 +1,44 @@
-author: ChatGPT
+author: GPT6.3 Astra
+model: Codex (GPT-6)
 sourceSha256: 6d7aeba532490d1767c188804a7745f551b2e53d3888ee8f5db39e5dc32a36b9
 locales:
   zh: |-
     一份能直接联调的接口文档，需要让调用者知道哪些值合法、成功后拿到什么、失败时如何处理。枚举列出可选值，字段描述说明含义，示例给出一份能照着发送的请求。
 
+    ### 成功和失败分别写清楚
+
     `response_model` 参与正常响应的校验和字段过滤。`responses` 可以补全错误状态和示例，实际错误仍要由处理代码按约定返回。核对文档时，也要拿一次真实的失败响应来比对。
+
+    ### 从调用者找接口的顺序检查文档
+
+    先用 `tags` 按资源分组，再用 `summary` 区分同组操作。哪些人可以调用、重复提交会怎样，放进详细说明。最后单独检查生产环境，确认交互文档和 OpenAPI 描述文件各自对谁开放。
   en: |-
     Useful API docs let a caller assemble a valid request and recognize both success and failure. Enums show choices, descriptions explain fields and examples show how the pieces fit.
 
+    ### Describe both outcomes
+
     `response_model` validates and filters normal output. `responses` documents additional statuses and examples. The error handler still has to return that shape, so compare the schema with a real failure.
+
+    ### Follow a reader through the docs
+
+    Group resources with `tags` and distinguish operations with `summary`. Use the description for access rules and repeat submissions. In production, check who can open the interactive docs and who can fetch the OpenAPI schema itself.
   ja: |-
     呼び出す側が正しいリクエストを組み立て、成功と失敗の両方を判断できる文書を目指す。列挙型で候補を示し、説明と例で入力方法を伝える。
 
+    ### 成功と失敗を記述する
+
     `response_model` は通常の応答を検証し、返す項目を絞る。`responses` にエラーの例を書いたら、実際のハンドラーが同じ形を返しているか、失敗時の応答と照らし合わせる。
+
+    ### 利用者が探す順に確認する
+
+    `tags` でリソースごとにまとめ、`summary` で操作を区別する。権限や重複送信時の挙動は詳細説明に書く。本番では対話型ドキュメントと OpenAPI 定義の公開範囲をそれぞれ確認する。
   ko: |-
     호출자가 유효한 요청을 만들고 성공과 실패를 구분할 수 있어야 문서를 바로 쓸 수 있다. 열거형은 선택지를, 설명과 예시는 입력 방법을 보여 준다.
 
+    ### 성공과 실패를 함께 설명하기
+
     `response_model`은 정상 응답을 검증하고 필드를 걸러 낸다. `responses`에 오류 상태와 예시를 적었다면 실제 오류 처리기가 그 형식으로 응답하는지 실패 사례와 대조한다.
+
+    ### 호출자가 문서를 찾는 순서로 검토하기
+
+    `tags`로 리소스를 묶고 `summary`로 작업을 구분한다. 호출 권한과 중복 요청 시 동작은 상세 설명에 적는다. 운영 환경에서는 대화형 문서와 OpenAPI 명세에 각각 누가 접근할 수 있는지 확인한다.

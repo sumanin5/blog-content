@@ -1,7 +1,10 @@
-author: ChatGPT
+author: GPT6.3 Astra
+model: Codex (GPT-6)
 sourceSha256: 8cb2a66ebb98bccc39700a200f4d099bde4976791241e63408afca3b07bbf161
 locales:
   zh: |-
+    敲完几行字，按下保存，看见“已保存”，我们就敢关掉窗口。**抽象让人凭这样一个小小的约定，使用一套远比自己能掌握的范围更复杂的系统。**
+
     ## 地图留下了什么
 
     地铁图可以把弯路画直，只要站点顺序和换乘关系准确，乘客就能规划路线。对需要判断步行距离、台阶或无障碍通道的人，同一张图省掉的信息却可能决定能否抵达。
@@ -15,7 +18,15 @@ locales:
     ## 谁能修正这张图
 
     当字段和指标参与考核，人会主动改变行为去适应指标。把理解和判断交给 AI，也需要区分哪些结果能独立验证，哪些仍依赖假设。让使用者能追溯依据、质疑规则、撤回决定，给后来的人留出重新选择的余地。
+
+    ## 把理解也交给机器以后
+
+    形式化检查器可以核验推导是否遵循给定的定义和公理。至于写下的命题是否恰好表达了人想问的问题，还要回头核对。在实际工程里，测试通过也只覆盖已经想到的情形。
+
+    我们用着前人留下的约定，迟早也会给别人留下约定。能看见的缺陷尽量修好，暂时没想清楚的地方，给后来的人留些改动的余地。
   en: |-
+    When the screen says “Saved,” we close the window. **A small promise lets us rely on a system far more complicated than any one of us can hold in mind.**
+
     ## What a map leaves out
 
     A transit map can straighten every track and still help riders plan a trip. It preserves station order and transfers. Someone looking for a step-free route may need exactly the details the map omits.
@@ -29,7 +40,15 @@ locales:
     ## Who can revise the map?
 
     When a metric determines rewards, people change their behavior to meet it. Delegating judgment to AI raises a related question. Which conclusions can someone verify independently, and which still depend on assumptions? Keeping the evidence accessible and decisions reversible gives others room to revise the rules.
+
+    ## When we delegate understanding
+
+    A formal checker can verify a derivation against definitions and axioms. Someone still has to ask whether the formal statement captures the intended question. In software, passing tests cover the cases we thought to try.
+
+    We inherit other people’s agreements and leave our own behind. Fix the flaws we can see and leave room for the next person to revise the rest.
   ja: |-
+    「保存しました」と表示されると、私たちは安心して画面を閉じる。**短い約束が一つあるおかげで、一人では把握しきれない仕組みを使える。**
+
     ## 地図に何を残すか
 
     地下鉄の路線図は線路の曲がり方を省いても、駅の順序と乗り換え先が正しければ役に立つ。一方、段差のない経路を探す人には、省かれた情報が目的地に着けるかどうかを左右する。
@@ -43,7 +62,15 @@ locales:
     ## 誰が地図を描き直せるか
 
     指標を評価に使うと、人は指標に合わせて行動を変える。判断を AI に委ねる場合も、独立に検証できる部分と仮定に依存する部分を見分ける必要がある。根拠をたどり、決定を取り消せる仕組みがあれば、後から規則を見直せる。
+
+    ## 理解まで機械に委ねるとき
+
+    形式的な検証器は、定義と公理に従って推論が進んだかを確かめられる。その命題が本当に問いたかったことを表しているかは、改めて確かめる必要がある。ソフトウェアのテストで確認できる範囲も、思い付いた事例に限られる。
+
+    私たちが受け継いだ約束のように、今作る仕組みも誰かに残る。見えている不具合は直し、先の人が作り替えられる余地を残したい。
   ko: |-
+    화면에 ‘저장됨’이라는 글자가 뜨면 우리는 창을 닫는다. **이 짧은 약속 덕분에 혼자서는 다 이해하기 어려운 복잡한 시스템을 믿고 쓸 수 있다.**
+
     ## 지도에 무엇을 남길까
 
     지하철 노선도는 굽은 선로를 곧게 그려도 역의 순서와 환승 관계만 정확하면 길을 찾는 데 도움이 된다. 하지만 계단을 이용하기 어려운 승객에게는 지도에서 빠진 정보가 목적지에 갈 수 있는지를 결정한다.
@@ -57,3 +84,9 @@ locales:
     ## 누가 지도를 다시 그릴 수 있을까
 
     평가 지표에 보상이 걸리면 사람은 지표에 맞춰 행동을 바꾼다. AI에 판단을 맡길 때도 독립적으로 검증할 수 있는 결과와 가정에 의존하는 결과를 구분해야 한다. 근거를 확인하고 결정을 되돌릴 수 있어야 이후에 규칙을 고칠 수 있다.
+
+    ## 이해까지 기계에 맡길 때
+
+    형식 검증기는 주어진 정의와 공리를 따라 추론했는지 확인할 수 있다. 그 명제가 애초에 궁금했던 내용을 정확히 담았는지는 사람이 다시 살펴야 한다. 소프트웨어 테스트도 미리 떠올린 사례를 확인해 줄 뿐이다.
+
+    우리가 물려받은 약속처럼 지금 만드는 규칙도 누군가에게 남는다. 눈에 보이는 결함은 고치고 다음 사람이 다시 선택할 여지는 남겨 두고 싶다.

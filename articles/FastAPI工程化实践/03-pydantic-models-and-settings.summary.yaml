@@ -1,19 +1,44 @@
-author: ChatGPT
+author: GPT6.3 Astra
+model: Codex (GPT-6)
 sourceSha256: 0a77d6e505ce623e39deaab943f8cb6b7604c006441292360179ed6e94460e80
 locales:
   zh: |-
     注册时要接收密码，展示资料时却不该返回密码。若创建、更新、响应都共用一个模型，字段很快会充满“有时必填、有时禁止”的例外。
 
+    ### 沿数据流向拆分模型
+
     按数据流向定义 Pydantic 模型，让必填项和允许公开的字段一目了然。用内置约束处理常规校验，用 `from_attributes=True` 从 ORM 对象读取属性。运行配置也按模块拆分，让每个模块只接触需要的设置。
+
+    ### 哪些规则值得放进基类
+
+    可以把项目通用的序列化约定放进公共基类。注册时的密码长度、更新资料时允许省略哪些字段，都留在各自的请求模型里。这样即使数据库多了一列，公开接口会多返回什么，仍然由响应模型决定。
   en: |-
     Registration accepts a password that a profile response must omit. One model for creation, updates and output soon accumulates exceptions.
 
+    ### Separate models by direction
+
     Separate Pydantic models make required and public fields explicit. Use built-in constraints for common checks and `from_attributes=True` to read ORM objects. Group runtime settings by the module that needs them.
+
+    ### What belongs in the base class?
+
+    A shared base can hold project-wide serialization conventions. Keep password length on the registration model and optional edits on the update model. Adding a database column then leaves the response schema in charge of what clients actually see.
   ja: |-
     登録時に受け取るパスワードをプロフィールの応答に含めてはいけない。作成、更新、出力に一つのモデルを使うと、必須項目にも例外が増えていく。
 
+    ### データの向きに合わせて分ける
+
     用途ごとに Pydantic モデルを分け、標準の制約で値を検証する。ORM の属性は `from_attributes=True` で読み取れる。実行時の設定も利用するモジュールごとにまとめる。
+
+    ### 基底クラスで共有するもの
+
+    共通のシリアライズ規則は基底クラスに置ける。登録時のパスワードの長さや更新時に省略できる項目は、それぞれの入力モデルで決める。データベースに列が増えても、外部に返す項目は応答モデルで選べる。
   ko: |-
     가입할 때 받는 비밀번호는 프로필 응답에서 빠져야 한다. 생성과 수정, 응답에 같은 모델을 쓰면 필수 항목마다 예외가 생긴다.
 
+    ### 데이터 흐름에 맞춰 나누기
+
     용도별로 Pydantic 모델을 나누고 기본 제약으로 값을 검증한다. ORM 속성은 `from_attributes=True`로 읽는다. 실행 설정도 사용하는 모듈별로 묶는다.
+
+    ### 기본 클래스에서 공유할 규칙
+
+    프로젝트 공통 직렬화 규칙은 기본 클래스에 둘 수 있다. 비밀번호 길이는 가입 모델에, 수정할 때 생략할 수 있는 필드는 수정 모델에 둔다. 데이터베이스에 열이 추가돼도 외부에 공개하는 필드는 응답 모델이 결정한다.

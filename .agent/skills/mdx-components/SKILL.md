@@ -5,7 +5,7 @@ description: 在博客文章（.mdx / enable_jsx: true）中使用全部已注�
 
 # MDX Components (MDX 组件与原子化组合完全指南)
 
-此技能汇总前端注册中心 `frontend/src/components/public/mdx/registry/mdx-components.tsx` 中**全部已注入的白名单组件**与 `.mdx` 中可用的 Tailwind CSS 安全工具类。
+此技能汇总 [Stillwater](https://github.com/yitom486/stillwater) 前端注册中心 `src/components/public/mdx/registry/mdx-components.tsx` 中**全部已注入的白名单组件**与 `.mdx` 中可用的 Tailwind CSS 安全工具类。
 
 ## When to use this skill (何时使用)
 
@@ -19,10 +19,10 @@ description: 在博客文章（.mdx / enable_jsx: true）中使用全部已注�
 
 ## 硬性约束与渲染边界（写前必读）
 
-默认情况下，文章由前端 `MdxServerRenderer` 通过 `next-mdx-remote/rsc` 在服务端编译渲染，务必遵守以下红线：
+文章在 Stillwater 构建期经 `@mdx-js/mdx` 预编译为 ESM 模块，并通过组件注册表注入白名单组件（在 React 19 / SSR 环境下渲染），务必遵守以下红线：
 
 1. **禁止写 `import ...`**：白名单内全部组件已全局注入，直接在正文中写 `<Component />` 标签即可；写 `import` 语句会导致 MDX 编译报错或异常输出。
-2. **禁止传递函数 / 事件回调 Props**：不要写 `onClick={() => ...}`、`onValueChange={...}` 或编写 `useState` 等客户端 Hook——函数无法跨越 React Server Components (RSC) 序列化边界。交互组件全部已在前端封装了 `"use client"` 内部状态，只需传入纯数据（字符串、数字、布尔值、纯 JSON 数组/对象）与 `children`。
+2. **禁止传递函数 / 事件回调 Props**：不要写 `onClick={() => ...}`、`onValueChange={...}` 或编写 `useState` 等客户端 Hook——以保持文章内容纯数据化并兼容 SSR 与静态导出。交互组件全部已在前端封装了内部状态，只需传入纯数据（字符串、数字、布尔值、纯 JSON 数组/对象）与 `children`。
 3. **块级 JSX 与 Markdown 混排时必须留空行且容器标签顶格（0 缩进）**：
    - 标签与上下文 Markdown 段落/列表之间各留一行空行。
    - **闭合容器内部**如果写 Markdown（如 `**粗体**`、`- ` / `1. ` 列表、`$` 公式、代码块），标签开启后与闭合前也需留空行；同时**不要把内部 Markdown 缩进 4 个及以上空格**，否则 Markdown 解析器会将其识别为缩进代码块！

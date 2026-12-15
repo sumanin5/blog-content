@@ -1,26 +1,26 @@
 ---
 name: blog-post-frontmatter
-description: 生成、校验和更新博客文章的 YAML Frontmatter 元数据（以同步代码的实际解析规则为准）。当创建新文章或优化 SEO 信息时使用。
+description: 生成、校验和更新博客文章的 YAML Frontmatter 元数据（以 Stillwater 构建脚本与内容合约的实际解析规则为准）。当创建新文章或优化 SEO 信息时使用。
 ---
 
 # Blog Post Frontmatter 规范
 
-此技能定义了本工作区内博客文章（Markdown）必须遵守的 Frontmatter 元数据标准。
+此技能定义了本工作区内博客文章（`.md` / `.mdx` / 独立 `.html`）必须遵守的 Frontmatter 元数据标准。
 
 ## 适用场景
 
-- 创建新的博客文章 (`.md`) 时。
-- 需要补充或优化文章的 SEO 信息（meta_title, description）时。
+- 创建新的博客文章（`.md` / `.mdx`）时。
+- 需要补充或优化文章的 SEO 信息（`meta_title`、`meta_description`、`meta_keywords`）时。
 - 检查文章格式是否合规时。
 
-## 核心规则（以同步代码的实际行为为准）
+## 核心规则（以构建脚本的实际行为为准）
 
-解析逻辑见主仓库 `backend/app/git_ops/components/metadata.py` 与 `processors/`。与仓库根目录 `AGENTS.md` 保持一致。
+解析与校验逻辑见本仓库 `tools/content_contract.py` 与 [Stillwater](https://github.com/yitom486/stillwater) 仓库 `scripts/build-content.ts`，与仓库根目录 `AGENTS.md` 保持一致。
 
-1. **author 和 slug 必需**：作者为已有用户名；slug 显式稳定、全仓库文章唯一，移动目录时保留。
-2. **`status` 不写默认是草稿**：只接受 `draft` / `published`（不区分大小写），其他值同步报错。要上线必须写 `status: published`。
-3. **其余字段都可选**，不写时的行为见下表。
-4. **单向导入**：后端不回填、不写文件、不推送。新文章不要添加数据库 ID；分类身份取自同目录 index.md 的显式 slug。
+1. **`slug` 必需**：显式稳定、全仓库文章唯一（小写字母、数字和连字符，最多 200 字符），移动目录时保留。
+2. **`status` 强烈建议显式填写**：支持 `published` / `draft` / `archived`。Stillwater 未写 `status` 时默认按 `draft` 处理，公开发布**务必显式写 `status: published`**。
+3. **`author` 可选（约定保留 `tomyi`）**：Stillwater 无后台用户系统，不校验用户表。
+4. **单向构建**：网站只在构建期读取本仓库，不回填、不写文件、不推送。新文章不要添加原 `blog_fr` 数据库 ID；分类身份取自同目录 `index.md` 的显式 `slug`。
 5. **内容类型和专栏由目录决定**：`articles/<专栏>/` 或 `ideas/<专栏>/`，frontmatter 里的 `type` 不起作用，不用写。
 
 ## 最小模板（想法流常用）
@@ -33,7 +33,7 @@ status: published
 ---
 ```
 
-标题取文件名，发布时间取同步时间，摘要从正文自动截取。
+标题取文件名，发布时间从 Git 提交历史推断，摘要从正文自动截取。
 
 ## 推荐模板（专栏系列文章）
 
@@ -59,20 +59,19 @@ is_featured: false
 
 | 字段 | 必需 | 不写时 / 说明 |
 | :--- | :--- | :--- |
-| `author` | **是** | 同步报错。用户名或用户 UUID |
-| `status` | 建议 | 默认 `draft`（仅后台可见）。只接受 `draft` / `published` |
-| `title` | 否 | 使用文件名（不含扩展名）。专栏系列建议带 `NN-` 编号前缀 |
-| `date` | 否 | 按同步时间发布；未来时间即定时发布。支持 `2026-12-01`、`2026-12-01 09:00:00`、`2026-12-01T09:00:00+08:00`，**不支持** `2026/12/01` |
-| `summary` / `excerpt` | 否 | 二者等价，写一个即可；不写则从正文自动截取。也可用 `description` |
-| `tags` | 否 | YAML 列表或逗号分隔字符串。尽量复用已有标签 |
-| `cover` | 否 | 相对于当前文件的图片路径（如 `assets/x.png`），会自动上传；也可写媒体库 UUID。**不要写不存在的裸文件名**，不存在的源图片不会通过同名模糊匹配代替 |
-| `meta_title` / `meta_description` / `meta_keywords` | 否 | 可选的 SEO 字段 |
-| `is_featured` | 否 | 默认 `false`，是否首页推荐 |
-| `allow_comments` | 否 | 默认 `true` |
-| `use_server_rendering` | 否 | 默认 `true` |
-| `enable_jsx` | 否 | 默认 `false`；只有使用 JSX 组件时才设为 `true`，数学公式与 Mermaid 不需要 |
-| `slug` | **是** | 显式稳定 URL 标识，全仓库文章唯一，不回填 |
-| `author_id` / `category` / `category_id` / `cover_media_id` | 历史兼容 | 新文章使用作者名、分类索引 slug 与相对媒体路径；后端不回填 |
+| `slug` | **是** | 显式稳定 URL 标识（小写字母、数字和连字符，最多 200 字符），全仓库文章唯一，移动时保留 |
+| `status` | 建议 | 支持 `published` / `draft` / `archived`。Stillwater 未写时默认按 `draft` 处理；公开发布请显式写 `status: published` |
+| `author` | 否（约定） | 约定保留 `tomyi`；Stillwater 无用户表校验 |
+| `title` | 否 | 使用文件名（不含扩展名；独立 `.html` 会先尝试提取 `<title>`）。专栏系列建议带 `NN-` 编号前缀 |
+| `date` / `published_at` | 否 | `published_at` 优先于 `date`；无时区按北京时间解析，未来日期会定时发布；不写时从 Git 提交历史推断创建时间。支持 `2026-12-01`、`2026-12-01 09:00:00`、`2026-12-01T09:00:00+08:00`，避免 `2026/12/01` |
+| `summary` / `excerpt` | 否 | 也可写 `description`；不写则从正文自动截取 |
+| `tags` | 否 | **必须写成 YAML 列表**（Stillwater 不解析逗号分隔字符串）。尽量复用已有标签 |
+| `cover` / `image` | 否 | 相对于当前文件的本地图片路径（如 `assets/x.png`），构建时按内容哈希复制到 `/content-media/`。**不要写不存在的裸文件名** |
+| `meta_title` / `meta_description` / `meta_keywords` | 否 | 可选的 SEO 字段；未填时分别回退为 `title`、`summary`/`excerpt` 与 `tags` 拼接 |
+| `featured` / `is_featured` | 否 | 默认 `false`，是否首页推荐 |
+| `enable_jsx` | 否 | 默认 `false`（`.mdx` 文件自动启用）；只有使用 JSX 组件时才设为 `true`，普通 Markdown、数学公式与 Mermaid 不需要 |
+| `render_mode` | 否 | 仅独立 `.html` 交互文章有效，可选 `immersive`（默认）或 `fullpage` |
+| `author_id` / `category` / `category_id` / `cover_media_id` | 历史遗留 | 原 `blog_fr` 数据库字段，Stillwater 不再将其作为权威来源；新文章不要填写 |
 
 `hidden`、`post_sort`、`sort`、`icon` 是专栏 `index.md` 的字段，写在文章里不起作用，见 `category-metadata` 技能。
 
@@ -119,11 +118,11 @@ is_featured: false
 
 #### 工作原理
 
-当 git 内容同步时：
-1. 系统扫描 `index.md` 并识别为分类索引
-2. `handle_category_sync()` 处理该文件
-3. **ContentProcessor** 自动转换其中的相对链接为绝对 URL
-4. 转换后的内容保存到数据库的分类描述字段
+当 Stillwater 构建内容（`scripts/build-content.ts`）时：
+1. 扫描所有内容文件并先建立「源文件相对路径 → 线上 URL」映射表 `sourceToUrl`
+2. 识别各专栏目录下的 `index.md` 为分类索引
+3. 正文（含文章正文）中的相对文章链接由 `rewriteMarkdownLinksAndImages()` 自动重写为对应的 `/posts/<type>/<slug>` 绝对 URL
+4. 产出编译后的静态分类数据与文章数据，打包进 Cloudflare Workers 部署产物
 
 ### 最佳实践
 
@@ -156,14 +155,14 @@ is_featured: false
 
 ### 故障排查
 
-**问题**：分类索引中的链接显示为相对路径而不是绝对 URL
+**问题**：正文或分类索引中的链接显示为相对路径而不是线上 URL
 
 **可能原因**：
-1. 同步脚本还未运行
+1. 目标文件路径拼写有误（或大小写、中文目录名不匹配）
 2. 链接格式不符合 Markdown 标准（如缺少 `]`）
-3. 目标文件不在数据库中
+3. 目标文件缺少合法的显式 `slug` 或不在本仓库对应路径下
 
 **解决方案**：
-1. 确保所有文章都已同步到数据库
-2. 检查链接格式是否为 `[text](./file.md)`
-3. 在主仓库 `blog_fr` 中运行 `scripts/sync-posts.sh` 或在后台触发全量同步
+1. 运行 `python tools/content_contract.py` 确认全部文章与分类索引通过校验
+2. 检查链接格式是否为 `[text](./file.md)` 且目标文件存在
+3. 在本地 `stillwater` 仓库中运行 `bun run content:build` 或 `bun run dev` 验证链接重写结果

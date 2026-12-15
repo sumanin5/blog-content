@@ -5,7 +5,7 @@ description: 专门用于创建、校验和维护博客分类目录下的 index.
 
 # Category Metadata (分类元数据管理)
 
-此技能用于指导如何正确编写分类目录下的 `index.md` 文件。这些文件会被系统自动扫描并同步到数据库。
+此技能用于指导如何正确编写分类目录下的 `index.md` 文件。这些文件会在 [Stillwater](https://github.com/yitom486/stillwater) 构建期（`scripts/build-content.ts`）被自动扫描并编译为专栏元数据与介绍页。
 
 ## When to use this skill (何时使用)
 
@@ -31,17 +31,17 @@ description: 专门用于创建、校验和维护博客分类目录下的 index.
 ---
 # slug 必需；建议填写中文 title
 slug: stable-category-slug
-title: "显示名称" # 不写则由目录 slug 生成（如 tech-share → Tech-Share）
-excerpt: "一句话简介" # 显示在专栏列表与专栏页标题下方
-hidden: false # 是否隐藏（默认 false）。映射至 is_active (hidden: true => is_active: false)
-cover_media_id: "UUID" # 优先使用的封面 UUID
-cover: "assets/cover.png" # 相对于 index.md 的图片路径，自动上传；不要写不存在的裸文件名
-icon: "🚀" # 图标：少于 10 个字符按 emoji 处理；图片写相对路径（≥ 10 个字符），如 assets/icon.svg
-sort: 1 # 排序顺序（默认 0，越小越靠前）
+title: "显示名称" # 不写则回退为目录名
+excerpt: "一句话简介" # 显示在专栏列表与专栏页标题下方（也可写 summary）
+hidden: false # 是否隐藏（默认 false）。映射至 isActive (hidden: true => isActive: false)
+featured: true # 是否推荐（可选，也可写 is_featured；不写时默认跟随 !hidden）
+cover: "assets/cover.png" # 相对于 index.md 的图片路径，构建期复制到 /content-media/；不要写不存在的裸文件名
+icon: "🚀" # 图标：包含 "/" 或图片扩展名时按相对路径图片处理（如 assets/icon.svg），否则按 emoji / 预设图标处理
+sort: 1 # 排序顺序（默认 99，越小越靠前；也可写 order）
 post_sort: "published_at_desc" # 文章列表默认排序（可选）
 ---
 # 正文标题 (可选)
-正文内容将作为该分类的详细描述存储到数据库中，支持 Markdown。
+正文内容将作为该分类的详细描述在专栏页渲染（构建期会自动剥离首行一级标题 `#`），支持 Markdown。
 ```
 
 ### `post_sort` / `post_sort_order` - 文章列表排序
@@ -60,9 +60,10 @@ post_sort: "published_at_desc" # 文章列表默认排序（可选）
 ### 3. 字段特殊逻辑校验
 
 - **图标 (icon)**:
-  - 如果字符串长度 **< 10**：视为 **Emoji**，映射至 `icon_preset`。
-  - 如果字符串长度 **≥ 10**：视为 **路径或 UUID**，映射至 `icon_id`。
-- **排序 (sort/order)**: 系统同时兼容 `sort` 和 `order` 字段，最终映射为 `sort_order`。
+  - 如果包含 `/` 或以图片扩展名（`.svg` / `.png` / `.jpg` / `.jpeg` / `.webp` / `.gif`）结尾：按**相对路径图片**处理并复制到 `/content-media/`。
+  - 其他情况：视为 **Emoji / 预设图标**，映射至 `iconPreset`。
+- **排序 (`sort` / `order`)**: 构建器同时兼容 `order` 和 `sort`（`order` 优先），默认 `99`，数字越小越靠前。
+- **隐藏 (`hidden`)**: 设为 `true` 时分类本身及其下所有文章都不会出现在公开列表与搜索索引中。
 
 ## Reference Templates (参考模板)
 
@@ -70,6 +71,7 @@ post_sort: "published_at_desc" # 文章列表默认排序（可选）
 
 ```yaml
 ---
+slug: tech-share
 title: "技术分享"
 icon: "💻"
 sort: 1
@@ -81,6 +83,7 @@ sort: 1
 
 ```yaml
 ---
+slug: photography
 title: "摄影集"
 cover: "assets/photography-cover.jpg"
 icon: "📷"
@@ -92,6 +95,7 @@ icon: "📷"
 
 ```yaml
 ---
+slug: design-resources
 title: "设计资源"
 icon: "assets/icons/design.svg"
 ---

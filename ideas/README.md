@@ -11,6 +11,7 @@
 | [人间世](人间世/index.md) | 人间世 | `ren-jian-shi` |
 | [RL奥德赛](RL奥德赛/index.md) | RL奥德赛 | `rlao-de-sai` |
 | [三十题记](三十题记/index.md) | 三十题记 | `san-shi-ti-ji` |
+| [数海拾贝](数海拾贝/index.md) | 数海拾贝 | `shu-hai-shi-bei` |
 
 > 目录名可以使用中文，分类 URL 只由该目录 `index.md` 中显式声明的 `slug` 决定；目录改名不会改变分类地址。每个分类只保留一个源目录，不要同时维护中文目录和拼音目录。
 

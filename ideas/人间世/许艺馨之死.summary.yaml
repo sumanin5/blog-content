@@ -1,108 +1,76 @@
-author: Antigravity (Gemini)
-model: Antigravity (Gemini)
-sourceSha256: 9871356412cac28a086c003d5af0b71ee43a8d28f415abf5a5e7caa8b7984a4e
+author: Gemini Neon
+model: Gemini Neon
+sourceSha256: 710cf74f9dad3de2c940c1aa65d7b3016069bbc29109bc2271f2741bd1ef00c4
 locales:
   zh: |-
-    2026 年 12 月 21 日，入职华为财经三个多月的 22 岁应届毕业生许艺馨在深圳坠楼身亡。围绕她的带教指控、删帖传闻、母校处理方式和心理状态，网上众说纷纭，许多细节至今仍有待核实。看到“现在的年轻人心理承受能力太差，换一家不就得了”时，我起初也是这么想的——直到意识到，一个已经开始怀疑自己连学习能力都没有的人，凭什么还能对下一份工作抱有我这样的信心。
+    围绕 22 岁应届毕业生许艺馨离世后的种种争吵，真正需要直面的并不是个体“够不够抗压”，而是**从学校、家庭延伸到职场的那套单一评价与归因秩序，如何把环境失灵转嫁成无止境的自我否定**——以及更根本的一问：**如果把名校与优秀履历全部拿掉，一个普通人凭什么被公正对待，又该如何过好这一生？**（涉及企业带教与网传材料的争议均明确标注有待核实，不代替调查认定死因。）
 
-    ### 当成绩单成了唯一的镜子
+    ### 评价体系的惯性与接不住的“懂事”
 
-    从高中同桌回忆里课间啃苹果、爱打羽毛球的短发女孩，到茂名义教的“星星老师”，再到父亲口中连着几个“第一批”的优秀毕业生，许艺馨一路都走在那套对她有利的标尺里。**一套长期对自己有利的评价体系，往往也是一个人最缺乏动力去质疑的评价体系。**
+    - **顺风顺水的成绩单最难被质疑**：从连着几个“第一批”到优秀毕业生，一套长期对自己有利的评价体系，往往也最让人缺乏动力去追问它漏掉了什么。一旦步入缺乏正反馈的职场，过去的成功很快失去证明自身能力的资格，眼前的挫败却接管了对整个人生的解释权。
+    - **“懂事”背后的隐形债务**：报喜不报忧的懂事只帮亲人省了心，麻烦仍原封不动留在当事人手里。**给予者没有要求偿还，并不意味着接收者没有产生偿还的义务感**；没弄清处境就先劝人学“挺经”，只会让所有对话收缩为单方面比拼忍耐力。
+    - **拿应试解法应对结构难题**：早上五点四十五分背诵公司文档，是把“考砸了就早起背单词”的经验照搬进了需要权责配合的职场。派活时只顾眼前谁最快，考核时只数成品却忘了自己给每人发过几张卷子——十几年教育反复训练人反省自身不足，却极少教人面对“打分办法本身出错”时该怎么办。
 
-    她临走前叮嘱别吵醒父亲、怕把坏情绪转给爸爸，换作平常我们大概会夸她懂事。可**给予者没有要求偿还，并不意味着接收者没有产生偿还的义务感**；没弄清处境就先劝人学曾国藩“挺经”，只会让谈话只剩下“还能怎么挺”。
+    ### 拆穿归因双标，也正视摆脱规则的难度
 
-    在朋友回忆的周报推进和项目分配里，具体的邮件与考核记录外人无从核实，但其中的管理盲区并不陌生：派活时只考虑谁做得最快，考核时只看得见各自交了几份答卷，却忘了自己给每个人发过几张卷子。她把闹钟定在早上五点四十五分背诵公司文档，像学生时代考砸了就早起背单词一样，在备忘录里把失败扩大成对自己整个人生的否定，又给自己开出自律、补齐社交与思考能力的“自救”清单。我们花了十几年教孩子反省自己，却很少教过她：要是打分的人和打分的办法本身出了问题，该怎么办？
+    - **“心理承受能力差”是循环论证与归因双标**：用一个人没扛住推出她承受力差，再用承受力差解释她为什么没扛住，前后只用了一条信息。工厂发生有害物质泄漏，整改方案绝不该是让工人加强体育锻炼；**企业若把成功归功于管理制度，带教与考核失灵时这套制度就理应接受同等审视**。
+    - **看穿规则不等于摆脱规则**：即便理智上早已认定领导愚蠢、考核荒谬，多年养成的自省习惯依然会在周末逼着人替一句模糊差评找齐论据。**理智否定与情感脱钩之间隔着很长的路**，因此绝不能在批完环境后，反手又给痛苦中的人贴上“缺乏反思规则能力”的新标签。
 
-    ### 假如她确实不优秀呢？
+    ### 最关键的一跃：把人的尊严与“优秀”解绑
 
-    用一个人最终没承受住压力来证明她心理承受能力差，再用心理承受能力差来解释她为什么没承受住，不过是把同一条信息用了两次。就像工厂发生有害物质泄漏，整改方案不该是让工人加强体育锻炼。企业有理由把员工的优秀归功于管理制度，制度就理应接受同等程度的审视。
-
-    我以前习惯按规则反省自己，后来开始反思规则本身。可就算在茶水间把蠢领导驳倒一百次，星期五收到一条没头没尾的差评，星期六我依然可能替他找齐批评自己的论据——**在理智上否定一套规则，和在感情上摆脱它的影响，中间隔着很长的路。**
-
-    更重要的是，凭现有材料我答不上来各种因素在她的死亡中各自占了多大比重，但有些判断不必等死因落定：哪怕拿掉名校光环和优秀履历，哪怕她真的学得慢、胜任不了这份工作，如果受到了不公正的对待，她依然有资格表达不满。**假如一个人尽了力，最后发现自己只是个普通人，接下来的人生该怎么过？**
-
-    ### 普通人不需要把一生当成改进工程
-
-    网上教普通人怎么变优秀的内容很多，却很少有人讲，在变得优秀以前——或者根本成不了“不普通的人”时——这几十年该怎么过。我觉得人得有些毫无用处、可以随意浪费的时间，不必连看个奶龙大笑都要给自己找上进的理由；也得允许自己脸皮厚一点，开会听不懂就问，走错了路就早点认，留着几处不合别人心意的小毛病。
-
-    在家里也是如此。孩子该有机会说一句“我知道你是为我好，可我真不想这样”；父母偶尔承认自己带错了路、有来有往地让孩子帮点忙，也给自己找点乐子。孩子可以帮父亲修好手机网络，却没有义务用自己二三十年的人生去证明父母过去的付出是值得的。
-
-    所有回忆里，我最喜欢的还是高中同桌写的那一幕：课间聊天，许艺馨笑得直不起腰，倒在同桌肩膀上。很多年以后，我们想起某位老同学，大概也会想起类似的事——至于当年排第几、第几批加入少先队，谁还记得呢？
+    - **“假如她确实不优秀呢？”** 这是整场讨论最重的一次抽离。即便搁下名校光环与优秀履历，即便一个人学得慢、工作效率一般甚至胜任不了岗位，遭遇不公时依然有资格表达不满，也依然值得拥有朋友和坦然接受父母的爱——**体面与善待不该以“先证明自己很厉害”为前提**。
+    - **普通人不必把一生当成持续改进的工程**：绝大多数人拼尽全力，最终仍可能只是普通人，而普通人同样有几十年要好好度过。人需要毫无功利心、可以随意浪费的时间（看搞笑视频不必编造上进理由），需要听不懂就问、走错路早认的厚脸皮，也需要在家里敢对“为你好”说不、孩子不必用自己二三十年人生替父母的付出做证明的平等边界。多年后人们记住一位老同学，记住的从来不是排名或第几批入队，而是课间笑到直不起腰的那个瞬间。
   en: |-
-    On December 21, 2026, 22-year-old recent graduate Xu Yixin died after falling from a building in Shenzhen, just over three months after joining Huawei’s finance division. Public arguments quickly formed around alleged mentoring failures, missing posts, her university’s response, and her mental resilience, with many factual claims still unverified. At first, I caught myself thinking what many commenters said: why not just quit and find another job? Then I wondered why someone who had already begun to doubt her own ability to learn would share my confidence about landing the next one.
+    Beneath the noise surrounding the death of 22-year-old recent graduate Xu Yixin lies a broader structural question: **how a single grading and blame order stretching from school and family into the workplace turns environmental failure into endless self-indictment**—and, even more fundamentally, **once elite credentials are set aside, what grounds an ordinary person’s right to fairness, love, and a livable life?** (Unverified claims regarding workplace mentoring and online screenshots are explicitly kept distinct from established facts, with no verdict rendered on the cause of death.)
 
-    ### When the report card is your only mirror
+    ### The trap of favorable scorecards and heavy “thoughtfulness”
 
-    In a high-school deskmate’s recollection, she was a short-haired girl who munched apples between classes and hurried to claim a badminton court; in a university record, she was “Teacher Xingxing” at a nine-day rural teaching camp; in her father’s account, she was repeatedly in the “first batch” of school honors. **An evaluation system that works in your favor for years is also the one you have the least reason to question.**
+    - **Systems that reward you are the hardest to question**: Years of consistently landing in the “first batch” leave little reason to ask what a report card leaves out. When positive feedback vanishes at work, past achievements lose their power to validate ability while a single rough start claims authority to define an entire life.
+    - **Unspoken debt inside family love**: Hiding distress to spare parents worry earns praise for being “considerate,” yet leaves the problem untouched for the child to carry alone. **The absence of a demand for repayment does not stop the receiver from feeling deeply indebted.** Urging sheer endurance before examining what went wrong reduces every conversation to how much more pain someone can absorb.
+    - **Exam habits colliding with broken management**: Waking at 5:45 a.m. to memorize company manuals repeats the student habit of memorizing vocabulary after a bad test, yet cannot fix missing managerial backing or skewed task allocation—where leaders hand urgent work to whoever is fastest and then grade trainees on output while forgetting who was actually handed the exam papers.
 
-    People tend to praise a child for being “considerate” when she hides distress to spare her parents worry. Yet **just because a giver asks for nothing in return does not mean the receiver feels no debt.** Telling a struggling newcomer to endure like Zeng Guofan before understanding what is wrong narrows the conversation to how much more she can take.
+    ### Exposing double standards and the limits of seeing through the rules
 
-    Without internal emails or review records, I cannot verify the claims about collecting team updates or how projects were reassigned. Still, the management trap is familiar: managers hand urgent tasks to whoever is fastest today, then judge trainees by completed outputs while forgetting how many chances each person was given. Setting a 5:45 a.m. alarm to memorize company documents looks just like waking up early to memorize English vocabulary after a bad exam—except it cannot make uncooperative colleagues send in their reports. We spend years teaching students to inspect their own flaws, rarely asking what to do when the grading rubric itself is broken.
+    - **Circular blame and institutional evasion**: Calling someone fragile because she broke down, and blaming the breakdown on fragility, uses a single fact twice. When toxic chemicals leak in a workshop, the fix is not telling workers to exercise harder. **If an organization credits its management system for success, that same system must face equal scrutiny when newcomers falter.**
+    - **Knowing a rule is broken does not break its grip**: Even after mocking an incompetent boss intellectually, years of conditioned self-blame can still send someone hunting on a Saturday for proof that a vague criticism was deserved. **Intellectually rejecting a standard and emotionally escaping it sit far apart**, which is why blaming someone for “failing to question the rules” merely repeats the old accusation in softer clothes.
 
-    ### What if she really wasn’t outstanding?
+    ### The decisive turn: uncoupling human worth from excellence
 
-    Concluding that someone lacks resilience because she broke down, and then blaming the breakdown on a lack of resilience, uses a single fact twice. If toxic gas leaks in a factory workshop, the remedy is not telling workers to exercise more. If a company credits its management system for employees’ achievements, that system deserves equal scrutiny when newcomers struggle.
-
-    I used to examine myself by the rules before learning to question the rules themselves. Even so, I can mock a foolish boss in the break room and still spend Saturday hunting for evidence to justify his vague criticism. **Rejecting a rule intellectually and freeing yourself from it emotionally are far apart.**
-
-    Available public material cannot establish what weight each factor carried in her death, and I do not claim to know. Some judgments do not have to wait for that answer: mistreatment is wrong whether or not a newcomer survives probation, and you do not need an elite résumé to deserve fairness. **If you try hard and discover you are simply ordinary, how are you supposed to live the rest of your life?**
-
-    ### An ordinary life is not an endless upgrade project
-
-    Internet advice for “ordinary people” mostly urges them to stop being ordinary. I think a life needs time that can be freely wasted—watching silly videos without inventing a self-improvement excuse—along with enough thick skin to ask what an acronym means in a meeting, admit a wrong turn early, and keep a few harmless quirks.
-
-    At home, a child should be able to say, “I know you mean well, but I really don’t want this.” Parents can admit taking a wrong turn on a walk, let a child help with small things, and keep joys of their own so the child does not feel obligated to spend decades proving their parents’ sacrifices were worth it.
-
-    Of all the memories shared about her, my favorite remains that classroom break: laughing so hard she bent over onto her deskmate’s shoulder. Years from now, when we remember an old classmate, we remember moments like that—not their class rank or which batch they joined the Young Pioneers in.
+    - **“What if she truly wasn’t outstanding?”** Setting aside the prestigious university and honors exposes the core principle: even someone who learns slowly or cannot master a job still deserves fair treatment, real friends, and guilt-free affection. **Dignity should never require presenting an impressive résumé first.**
+    - **Life is not a permanent self-optimization project**: After long effort, most people still end up ordinary—and an ordinary life still has decades worth living. People need guilt-free wasted time with no self-improvement excuse, enough thick skin to ask naive questions or abandon a wrong path early, and family boundaries where a child can push back on “it’s for your own good” without feeling obligated to spend decades justifying their parents’ sacrifices. Years later, we remember a classmate collapsing onto a deskmate’s shoulder in laughter—never their class rank.
   ja: |-
-    2026 年 12 月 21 日、ファーウェイ財務部門に入社して三か月余りの新卒社員・許芸馨さん（22 歳）が深センで転落死した。指導体制や職場いじめの訴え、投稿の削除、母校の対応、本人の心理状態などを巡り議論が噴出しているが、事実関係には未確認の部分が多い。「今の若者は打たれ弱い、転職すればよかったのに」という声を見て、私自身も最初は同じことを思った。だが、自分の学習能力そのものを疑い始めた人が、なぜ私のように次の職場へ楽観を持てるだろうか、と後になって気づいた。
+    22 歳の新卒社員・許芸馨さんの死を巡る喧騒の奥にあるのは、個人の「打たれ強さ」ではなく、**学校・家庭・職場へと連なる単一の評価と帰責の秩序が、環境の不全をいかに際限ない自己否定へとすり替えるか**という構造の問題である。そしてその先に、**名門校や優秀な経歴をすべて脇に置いたとき、ごく普通の人は何を根拠に公正な扱いとこれからの人生を生きられるのか**という問いが立つ（職場の指導実態やネット上の投稿には未確認の点があることを明記し、死因の断定は行っていない）。
 
-    ### 成績表だけが鏡になるとき
+    ### 有利な成績表の盲点と、受け止めきれない「聞き分けのよさ」
 
-    高校の同級生が語る彼女は、休み時間にりんごをかじり、バドミントンコートへ真っ先に走る明るい短髪の少女だった。大学の記録には農村の短期学習支援で「星星先生」と呼ばれた姿が残り、父の文章には数々の「第一陣」に選ばれた歩みが綴られている。**長いあいだ自分に有利に働いてきた評価の物差しほど、人は疑う動機を持ちにくい。**
+    - **自分に有利な評価基準ほど疑いにくい**：幼少期からの「第一陣」や優秀卒業生という実績が十数年連続で自分を肯定してきた人ほど、成績表からこぼれ落ちた価値を問い直す動機を持ちにくい。ひとたび職場で正のフィードバックが途絶えると、過去の成果は根拠を失い、目の前のつまずきが人生全体への宣告に膨れ上がる。
+    - **善意のなかに生まれる返済義務**：親に心配をかけまいと苦しさを呑み込む姿は「聞き分けがいい」と称えられるが、問題自体は本人の手元に残る。**与える側が見返りを求めなくても、受け取る側には報わねばならない負債感が生まれる。** 職場の実情を確かめる前に「耐え抜けばいい」と説く言葉は、議論を忍耐力比べへと閉じ込めてしまう。
+    - **受験の解法で職場の構造問題に挑む危うさ**：朝 5 時 45 分に起きて社内資料を暗記する行動は、テストで失敗したら早起きして単語を覚える学生時代の延長だが、権限の裏付けや偏った案件配分（慣れた人に急ぎの仕事を回し、評価時だけ成果物の数を比べる盲点）までは変えられない。
 
-    親に心配をかけまいと苦しさを呑み込む子は「聞き分けがいい」と褒められる。けれど**与える側が見返りを求めていなくても、受け取る側には報わねばならない義務感が生まれる。** 職場の実情を確かめる前に「耐え抜けばいい」と励ませば、話はどれだけ我慢できるかだけになってしまう。
+    ### 帰責のダブルスタンダードと、「理屈でわかる」ことの限界
 
-    友人が記した進捗取りまとめや案件配分の経緯について、社内記録がない以上、事実認定はできない。それでも、急ぎの仕事を慣れた新人にばかり回し、評価の段になって成果物の数だけを見比べる危うさは想像がつく。彼女は朝 5 時 45 分に目覚ましを合わせ、社内文書を暗記していたという。テストで点が悪ければ早起きして単語を覚える学生時代のやり方と同じだが、それで周囲の協力が得られるとは限らない。私たちは十数年かけて自分の欠点を反省する術は教えても、採点する側や採点方法がおかしいときにどうするかはほとんど教えてこなかった。
+    - **「打たれ弱い」という循環論法**：耐えられなかった結果から耐性の低さを導き、その耐性の低さで結果を説明するのは一つの事実を二度使っているにすぎない。工場で有害物質が漏れたときに従業員の体力づくりを対策に据えないのと同じく、**成果を管理制度の功績とする企業は、問題が起きた際にも制度へ同等の検証を受けるべきだ。**
+    - **規則を見抜いても呪縛からはすぐ離れられない**：理不尽な上司を頭では見下していても、週末になれば曖昧な酷評の裏付けを自分で探してしまう。**理性で規則を否定することと、感情面でその影響から自由になることのあいだには長い距離がある**ため、苦しむ人に「規則を疑う力が足りなかった」という新たな非難を重ねるわけにはいかない。
 
-    ### もし本当に「優秀」でなかったとしても
+    ### 核心の転換：「優秀さ」から人の尊厳を切り離す
 
-    耐えられなかった結果だけから「打たれ弱い」と結論づけ、その打たれ弱さで結果を説明するのは、一つの情報を二度使っているにすぎない。工場で有害物質が漏れたとき、従業員の体力づくりを改善策に据える不条理に似ている。企業の管理制度が社員の成果を語る根拠になるなら、つまずきが起きたときにも同じだけ検証されるべきだ。
-
-    私もかつては規則に沿って自分を責め、のちに規則自体を疑うようになった。それでも、理不尽な上司を頭では見下していながら、週末になると曖昧な酷評の根拠を自分で探し出してしまうことがある。**規則を理性で否定することと、感情面でその呪縛から離れることのあいだには長い距離がある。**
-
-    公開資料だけでは、死に何がどの程度影響したかは断定できない。ただ、それとは別に言えることがある。名門校の経歴も表彰も脇に置き、仮に本当に仕事が遅く不器用な普通の人だったとしても、不当な扱いを受ければ異議を唱える資格があり、愛される資格がある。**精一杯やってみて、自分はただの普通の人だとわかったあと、残りの人生をどう生きればいいのか。**
-
-    ### 人生を終わらない改善工事にしなくていい
-
-    ネットに並ぶ「普通の人」向けの記事は、結局どれも「普通でなくなる方法」ばかりを説く。けれど人には、何の役にも立たない時間を気ままに浪費する余白が必要だ。くだらない動画を見て笑うのにまで成長の言い訳を探す必要はないし、会議でわからない言葉を聞き返す図々しさや、人に合わせきらない小さな癖も残していていい。
-
-    家庭でも、「私のためなのはわかるけれど、そうしてほしくない」と言える関係であってほしい。大人が道に迷った非を認め、子どもにも小さな頼み事をし、親自身が自分の楽しみを持つこと。子どもは親のスマホの設定は手伝えしても、親の二十年余りの苦労が報われたと証明するために、自分の数十年を差し出す義務はない。
-
-    数々の回想のなかで、私がいちばん好きなのは、休み時間に笑い転げて隣の席の友人の肩に倒れ込む場面だ。何年も経って同級生を思い出すとき、浮かぶのはきっとそういう光景であり、当時の順位や何番目に少先隊に入ったかなど、誰が覚えているだろう。
+    - **「もし本当に優秀でなかったとしたら？」** ここが議論の最も重い分岐点になる。仮に名門校の経歴も受賞歴もなく、仕事が遅く不器用な普通の人だったとしても、不当な扱いに異議を唱え、気兼ねなく愛され、友人と時間を過ごす資格は揺らがない。**尊重されるための前提に立派な履歴書を要求してはならない。**
+    - **人生を終わらない改善工事にしない**：どれほど努力しても、多くの人がたどり着くのは「普通の人」という地点であり、その何十年かをどう生きるかこそが問われる。成長の言い訳を付けずに気ままに浪費できる時間、会議でわからないことを聞き返す図々しさ、親の「あなたのため」に首を振れる余地、そして親の苦労を証明するために自分の数十年を差し出さずに済む距離感。後年になって同級生を思い出すとき、残るのは順位ではなく、休み時間に笑い転げた一場面である。
   ko: |-
-    2026년 12월 21일, 화웨이 재무 부서에 입사한 지 석 달 남짓 된 22세 신입사원 쉬이신이 선전에서 추락해 숨졌다. 사수 지도 부실과 직장 내 괴롭힘 의혹, 게시글 삭제 논란, 모교의 대응, 개인의 심리 상태를 둘러싼 논쟁이 이어졌지만 확인되지 않은 대목도 적지 않다. “요즘 젊은 사람들은 멘탈이 약하다, 회사를 옮기면 될 일 아니냐”는 말을 보며 나 역시 처음에는 비슷하게 생각했다. 이미 자신의 학습 능력마저 의심하기 시작한 사람이 왜 나처럼 다음 직장에 대한 자신감을 가질 수 있겠느냐는 생각은 그때 미처 하지 못했다.
+    22세 신입사원 쉬이신의 죽음을 둘러싼 논쟁 너머에 놓인 핵심은 개인의 ‘멘탈 강도’가 아니라, **학교와 가정, 직장으로 이어지는 단일한 평가·귀책 질서가 어떻게 환경과 관리의 결함을 끝없는 자기 부정으로 전가하는가**라는 구조적 문제다. 더 나아가 **명문대 간판과 우수한 이력을 모두 치워 두었을 때, 그저 평범한 한 사람은 무엇에 기대어 공정한 대우와 남은 생을 살아갈 수 있는가**를 묻는다(직장 내 지도 의혹과 온라인 제보는 확인이 필요함을 분명히 하며 사인을 단정하지 않는다).
 
-    ### 성적표가 유일한 거울이 될 때
+    ### 유리한 성적표의 사각지대와 감당하기 버거운 ‘철듦’
 
-    고등학교 짝꿍의 기억 속 그녀는 쉬는 시간마다 사과를 베어 물고 배드민턴 코트로 달려가던 단발머리 소녀였다. 대학 기록에는 농촌 봉사 활동의 ‘싱싱 선생님’으로 남아 있고, 아버지의 글에는 여러 차례 ‘첫 번째 기수’로 뽑힌 이력이 이어진다. **오랫동안 자신에게 유리하게 작동한 평가 체계일수록 사람은 의심할 동기를 갖기 어렵다.**
+    - **오래 유리했던 기준일수록 의심하기 어렵다**: 어린 시절의 여러 ‘첫 번째 기수’부터 우수 졸업생까지, 십수 년간 나를 증명해 온 성적표는 오히려 그 바깥의 가치를 물을 이유를 지워 버린다. 직장에서 긍정적 피드백이 끊기는 순간 과거의 성취는 힘을 잃고 눈앞의 좌절이 인생 전체를 재단하는 권력을 쥔다.
+    - **선의 속에 쌓이는 보이지 않는 부채감**: 부모 걱정을 덜려고 아픔을 삼키는 태도는 ‘철이 들었다’는 칭찬을 받지만, 문제는 당사자 몫으로 고스란히 남는다. **주는 쪽이 보답을 요구하지 않아도 받는 쪽에는 갚아야 한다는 의무감이 생긴다.** 처한 상황을 살피기 전에 “버티면 된다”고 말하는 순간 대화는 오직 인내심 경쟁으로 좁혀진다.
+    - **입시 해법과 직장 관리 공백의 충돌**: 새벽 5시 45분에 회사 문서를 외우는 노력은 시험을 망치면 영단어를 외우던 방식과 같지만, 권한 위임 부재나 프로젝트 편중 배정(익숙한 사람에게만 급한 일을 맡겨 놓고 평가 때는 제출한 결과물 수만 비교하는 맹점)을 해결해 주지 못한다.
 
-    부모 걱정을 덜려고 힘듦을 숨기는 아이를 우리는 대개 ‘철이 들었다’고 칭찬한다. 하지만 **주는 쪽이 보답을 요구하지 않았다고 해서 받는 쪽에 갚아야 할 의무감이 생기지 않는 것은 아니다.** 처한 상황을 살피기 전에 먼저 “버티면 된다”고 다독이면 대화에는 얼마나 더 참을 수 있는지만 남는다.
+    ### 귀책의 이중잣대와 ‘이성적 자각’의 한계
 
-    지인이 전한 주간 보고 취합이나 프로젝트 배정 문제는 사내 기록 없이는 사실관계를 단정할 수 없다. 다만 당장 빠른 사람에게만 일을 몰아주고, 수습 평가 때는 각자 제출한 답안지만 비교하며 애초에 시험지를 몇 장이나 나눠 주었는지 잊어버리는 관리의 맹점은 낯설지 않다. 그녀는 새벽 5시 45분에 알람을 맞추고 회사 문서를 외웠다. 시험을 망치면 일찍 일어나 영단어를 외우던 방식 그대로였지만, 문서를 외운다고 협조하지 않는 동료가 움직이지는 않는다. 우리는 십수 년 동안 자기 잘못을 반성하는 법을 가르쳤지만, 채점자나 채점 기준에 문제가 있을 때 어떻게 해야 하는지는 거의 가르치지 않았다.
+    - **‘멘탈이 약하다’는 순환 논증**: 버티지 못한 결과로 약함을 단정하고 다시 약함으로 결과를 설명하는 말은 정보 하나를 두 번 쓴 궤변이다. 공장에서 유해 물질이 누출됐을 때 직원 체력 단련을 대책으로 내놓지 않듯, **성과를 관리 제도 덕분으로 돌리는 조직이라면 실패와 갈등 앞에서도 제도가 같은 무게로 검증받아야 한다.**
+    - **규칙을 꿰뚫어 보는 일과 벗어나는 일의 간극**: 머릿속으로 상사의 어리석음을 수백 번 반박해도, 주말이 되면 모호한 혹평의 근거를 스스로 찾아내며 자책하는 습관은 쉽게 사라지지 않는다. **이성으로 규칙을 부정하는 일과 감정적으로 영향권에서 벗어나는 일 사이에는 긴 거리가 있기에**, 고통받는 이에게 ‘규칙을 성찰하지 못했다’는 새 꼬리표를 덧붙여서는 안 된다.
 
-    ### 설령 정말 평범한 사람이었다면
+    ### 결정적 전환: 인간의 존엄을 ‘우수함’과 분리하기
 
-    압박을 견디지 못했다는 결과로 멘탈이 약하다고 결론 내리고, 다시 그 약함으로 결과를 설명하는 논리는 정보 하나를 두 번 쓴 순환 논증일 뿐이다. 공장에서 유해 물질이 누출됐을 때 대책이 직원 체력 단련일 수는 없다. 기업이 직원의 성과를 관리 제도 덕분으로 돌릴 수 있다면, 문제가 생겼을 때도 제도는 같은 무게로 점검받아야 한다.
-
-    나 역시 예전에는 규칙에 맞춰 나를 탓하다가 나중에서야 규칙 자체를 돌아보게 됐다. 하지만 탕비실에서 상사를 실컷 비판하고도 주말이 되면 애매한 혹평의 근거를 스스로 찾아 헤매곤 한다. **규칙을 이성으로 부정하는 일과 감정적으로 그 영향에서 벗어나는 일 사이에는 긴 거리가 있다.**
-
-    공개된 자료만으로는 여러 요인이 그녀의 죽음에 각각 얼마나 작용했는지 말할 수 없다. 그러나 어떤 판단은 그 답을 기다릴 필요가 없다. 명문대 이력과 수상 경력을 치워 두고, 설령 정말 일머리가 느리고 그 직무에 맞지 않았다 해도 부당한 대우에 항의할 자격은 사라지지 않는다. **오래 애쓴 끝에 자신이 그저 평범한 사람이라는 걸 알게 되었을 때, 남은 인생은 어떻게 살아야 할까?**
-
-    ### 평범한 삶을 끝없는 개선 공정으로 만들지 않기
-
-    인터넷의 ‘평범한 사람’ 이야기는 하나같이 평범함을 벗어나는 법만 가르친다. 하지만 사람에게는 아무 쓸모없이 마음껏 낭비할 시간이 필요하다. 엉뚱한 영상을 보며 웃는 데까지 자기계발의 명분을 붙일 필요는 없고, 회의에서 모르는 약어를 되묻는 뻔뻔함과 남의 마음에 다 맞출 수 없는 작은 버릇도 남겨 둘 수 있어야 한다.
-
-    집에서도 “나를 위한 마음인 건 알지만 정말 그러지 않았으면 좋겠다”고 말할 수 있으면 좋겠다. 어른이 길을 잘못 들었을 때 실수를 인정하고, 아이에게도 작은 도움을 청하며, 부모 스스로 즐길 거리를 갖는 편이 낫다. 자식이 아버지의 휴대폰 와이파이를 고쳐 줄 수는 있어도, 부모의 지난 이십여 년이 헛되지 않았음을 증명하기 위해 자기 앞날 이삼십 년을 바칠 의무는 없다.
-
-    그녀에 대한 모든 기억 가운데 내가 가장 좋아하는 장면은 여전히 짝꿍이 적어 둔 쉬는 시간이다. 무슨 이야기인지 모를 농담에 허리를 못 펼 만큼 웃다가 짝꿍 어깨에 기댔다는 대목. 오랜 세월이 흐른 뒤 우리가 옛 동창을 떠올릴 때 기억나는 것도 대개 그런 순간이지, 그때 반에서 몇 등이었는지 몇 번째 기수로 소선대에 들어갔는지를 누가 기억하겠는가.
+    - **“설령 정말 평범한 사람이었다면?”** 이 질문이 논의를 완전히 다른 층위로 끌어올린다. 명문대 이력과 수상 경력을 내려놓고 실제로 일머리가 느리거나 직무에 맞지 않는 평범한 사람이라 하더라도, 부당한 대우에 항의하고 친구와 시간을 보내며 죄책감 없이 사랑받을 자격은 변하지 않는다. **존중받기 위해 먼저 뛰어난 이력서를 내밀어야 할 이유는 없다.**
+    - **삶을 끝없는 개선 공정으로 만들지 않기**: 길고 성실한 노력 끝에 대다수가 마주하는 결과는 결국 평범한 삶이며, 그 수십 년을 제대로 살아낼 방법이 필요하다. 자기계발 명분 없이 마음껏 낭비하는 시간, 모르는 걸 되묻고 잘못된 길에서 일찍 돌아서는 뻔뻔함, 집에서도 “날 위한 건 알지만 싫다”고 말하고 부모의 지난 세월을 증명하려 자신의 수십 년을 바치지 않아도 되는 건강한 경계. 먼 훗날 동창을 떠올릴 때 남는 것은 석차가 아니라 쉬는 시간에 허리를 못 펼 만큼 웃던 순간이다.

@@ -1,6 +1,6 @@
 author: GPT-6
 model: GPT-6
-sourceSha256: 3095803e5343ac9c5282ae372fb000b319bb1c7f207338d7b8fb0141fbba8109
+sourceSha256: 6087b36d504159987c0cbdd54469351a15903af28bd1dd51997fca1b11f38931
 locales:
   zh: |-
     **她越优秀，自己越难相信不再优秀时还会有人喜欢她，旁人也越难相信她过得不好。** 过去十几年，许艺馨靠一次次肯定认识自己。好不容易进了华为，连交过留位费的香港硕士项目都放弃了。给过她这份肯定的公司，几个月后也要决定她能不能留下。工作上的挫败很可能直接加深了她的绝望。至于为什么她会担心失去朋友、觉得对不起父母，得往那十几年里找。
@@ -13,9 +13,11 @@ locales:
 
     ### 谁有机会把事情学会
 
-    仅凭一个人没能承受住压力，就推断她承受能力差，再拿这个结论解释她为什么没撑住，是循环论证。家属和朋友反映的带教与考核问题还有待核实。假如上级总把急活交给熟手，三个月后再来比较新人的工作成果，**考核能力差距的人，也亲手造成了其中一部分差距。** 一个把闹钟定在早上五点四十五分背公司文档的人，想到自救，居然还嫌自己不够自律。
+    仅凭一个人没撑住就说她承受能力差，再用承受能力差来解释她为什么没撑住，是循环论证。家属和朋友反映的带教与考核问题仍待核实。可上级若把急活都交给熟手，三个月后再考核两名新人，**他衡量的差距，有一部分是他亲手造成的。** 许艺馨把闹钟定在早上五点四十五分，起来背公司资料。要同事按时交进度，却可能更需要主管在群里说句话。
 
-    九月决定入职，十二月决定辞职，两次都可能选得对。毕竟到十二月，自己已经在那儿上过班了。哪怕一个人确实干不好这份工作，也有资格要求公正的对待，有朋友一起虚度光阴，能坦然接受父母的爱。
+    九月决定入职，十二月决定辞职，两次都可能选得对。到十二月，自己已经在那儿上过班了。
+
+    一个人可以有一段日子毫无长进，也可以看个视频，笑得前仰后合，连个上进的理由都懒得找。至于他敢不敢承认没听懂，敢不敢说自己不想这样，得看听的人怎么回答。**下次他还愿不愿意给爸爸打电话，也取决于这次挂了电话以后，他要不要再替爸爸的心情操一份心。**
   en: |-
     **The more Xu Yixin achieved, the harder it may have been for her to trust that her friends would still like her if she stopped excelling. Her success also made it harder for others to believe she was unhappy.** For years, praise had told her what she was worth. She worked hard to get into Huawei, giving up a place in a Hong Kong master’s program after paying a deposit. Within months, the company whose offer had affirmed her ability would decide whether to keep her. Her difficulties at work may have contributed directly to her despair. To understand why a job could call her friendships and her sense of what she owed her parents into question, I would look back over those years of praise.
 
@@ -27,9 +29,11 @@ locales:
 
     ### Who gets the chance to learn?
 
-    To infer from someone’s distress that she had little tolerance for pressure, then use that judgment to explain her distress, is circular reasoning. The accounts of Xu’s mentoring and assessment still need verification. But consider a manager who gives every rush job to the more experienced recruit. Three months later, **the manager assessing the gap in performance has helped create it.** Xu set an alarm for 5:45 a.m. to memorize company documents. It astonishes me that one of her ideas for helping herself was to be more disciplined.
+    To infer from someone’s distress that she had little tolerance for pressure, then use that judgment to explain her distress, is circular reasoning. The accounts of Xu’s mentoring and assessment still need verification. But if every rush job goes to the more experienced recruit, **the manager assessing the gap three months later helped create it.** Xu set an alarm for 5:45 a.m. to study company documents. Getting colleagues to send their updates on time might have taken a word from her manager.
 
-    Taking a job in September and quitting in December can both be sound decisions. By December you’ve actually worked there. Even someone who struggles with the job deserves fair treatment, friends to waste an afternoon with and the freedom to accept a parent’s love without feeling indebted.
+    Taking a job in September and quitting in December can both be sound decisions. By December you’ve actually worked there.
+
+    An ordinary life has room for a year without progress and an afternoon laughing at silly videos for no particular reason. Whether someone will risk saying “I didn’t understand” or “I don’t want this” depends on how the listener responds. **A child who calls home for comfort may hesitate to call again if, after hanging up, they have to worry about how Dad is feeling.**
   ja: |-
     **優秀であればあるほど、結果を出せなくなっても友人は変わらず自分を好きでいてくれるのか、許芸馨さんには確信が持てなかったのかもしれない。周囲の人にも、あれほど順調に見える彼女の苦しさは伝わりにくい。** 香港の修士課程の入学枠を確保するためにお金まで払っていたが、彼女は進学を辞退し、苦労して華為に入った。自分の力を認めてくれた会社が、数か月後には本採用の可否を決める。職場でのつまずきが彼女の絶望の直接のきっかけになったのではないかと私は思う。なぜ友達との関係や親への申し訳なさにまで話が及ぶのか。そこには、周囲に褒められることで自分の価値を確かめてきた十数年がある。
 
@@ -41,9 +45,11 @@ locales:
 
     ### 仕事を覚える機会は誰に回るのか
 
-    重圧に耐えられなかったから打たれ弱いと決め、その弱さで耐えられなかった理由を説明すれば、循環論法になる。家族や友人が伝えた指導や評価の実態は、まだ確認が必要だ。たとえば急ぎの案件を経験のある新人にばかり任せれば、三か月後に二人の実力を比べる上司も、**自分が広げた差を測っていることになる。** 朝五時四十五分に目覚ましをかけ、社内資料を暗記していた彼女が、苦境を脱するためにもっと自分を律しようと考えたことに驚く。
+    重圧に耐えられなかったから打たれ弱いと決め、その弱さで耐えられなかった理由を説明すれば、循環論法になる。家族や友人が伝えた指導や評価の実態は、まだ確認が必要だ。ただ、急ぎの仕事を経験のある新人にばかり任せれば、三か月後に二人の力を比べる上司は、**自分で広げた差を測っていることにもなる。** 彼女は朝五時四十五分に目覚ましをかけ、社内資料を暗記した。けれど同僚に期限までに進捗を知らせてもらうには、上司の一言のほうがよほど効くこともある。
 
-    九月に入社を決め、十二月に退職を決めても、どちらの判断も正しいことはある。十二月にはもう、そこで働いた経験がある。たとえ仕事が向いていなくても、公正な扱いを求めていい。友人と何をするでもなく午後を過ごし、親の愛情を気兼ねなく受け取っていい。
+    九月に入社を決め、十二月に退職を決めても、どちらの判断も正しいことはある。十二月にはもう、そこで働いた経験がある。
+
+    何の進歩もない一年があっていい。くだらない動画を見て大笑いするのに、成長の役に立つ理由を探す必要もない。「わかりません」「そうしたくない」と口にできるかどうかは、聞く側の応じ方にもよる。**父親に話を聞いてもらっても、電話を切ったあとで今度は父の気持ちを心配しなければならないとしたら、次も気軽に電話をかけられるだろうか。**
   ko: |-
     **쉬이신은 뛰어난 성과를 거둘수록 더는 뛰어나지 않아도 친구들이 여전히 자신을 좋아해 줄지 확신하기 어려웠던 듯하다. 주변 사람들은 그만큼 잘나가는 그가 힘들어한다는 사실을 좀처럼 믿지 못한다.** 쉬이신은 등록 예치금까지 낸 홍콩의 석사 과정을 포기하고 어렵게 화웨이에 들어갔다. 합격 소식으로 자신의 실력을 인정해 준 회사가 몇 달 뒤에는 정식 채용 여부를 결정하게 됐다. 나는 직장에서 겪은 좌절이 그를 절망에 빠뜨린 직접적인 계기였을 가능성이 크다고 본다. 직장 일로 친구와의 관계까지 걱정하고 부모에게 미안해했던 까닭은 주위의 칭찬으로 자기 가치를 확인해 온 지난 십수 년에서 찾을 수 있을 것이다.
 
@@ -55,6 +61,8 @@ locales:
 
     ### 일을 배울 기회는 누구에게 돌아가나
 
-    압박을 견디지 못했으니 견디는 힘이 약하다고 결론짓고, 그 힘이 약해서 견디지 못했다고 설명하면 순환 논증이 된다. 가족과 친구가 전한 업무 지도와 평가의 구체적인 사정은 아직 확인이 필요하다. 가령 급한 일마다 경험이 있는 신입에게 맡긴다면 석 달 뒤 두 사람의 실력을 비교하는 상사는 **자신이 벌려 놓은 격차를 직접 평가하는 셈이다.** 새벽 5시 45분에 알람을 맞춰 회사 자료를 외우던 쉬이신이 스스로를 구할 방법으로 자기 관리를 더 철저히 해야겠다고 생각했다는 게 놀랍다.
+    압박을 견디지 못했으니 견디는 힘이 약하다고 결론짓고, 그 힘이 약해서 견디지 못했다고 설명하면 순환 논증이 된다. 가족과 친구가 전한 업무 지도와 평가의 구체적인 사정은 아직 확인이 필요하다. 다만 급한 일마다 경험이 있는 신입에게 맡긴다면 석 달 뒤 두 사람의 실력을 비교하는 상사는 **자신이 벌려 놓은 격차를 직접 평가하는 셈이다.** 쉬이신은 새벽 5시 45분에 알람을 맞춰 회사 자료를 외웠다. 하지만 동료들에게 업무 진행 상황을 제때 받으려면 상사가 한마디 해 주는 편이 훨씬 효과적일 수 있다.
 
-    9월에 입사를 택하고 12월에 퇴사를 결심해도 두 결정 모두 옳을 수 있다. 12월에는 그 회사에서 직접 일해 본 경험이 생겼다. 설령 그 일을 잘 해내지 못해도 공정한 대우를 요구할 수 있다. 친구들과 오후 한나절을 허비해도 좋고 부모의 사랑을 미안한 마음 없이 받아들여도 좋다.
+    9월에 입사를 택하고 12월에 퇴사를 결심해도 두 결정 모두 옳을 수 있다. 12월에는 그 회사에서 직접 일해 본 경험이 생겼다.
+
+    한 해쯤 아무런 발전이 없어도 괜찮다. 시시한 동영상을 보며 실컷 웃는 데까지 자기 계발에 도움이 될 이유를 찾을 필요는 없다. 못 알아들었다거나 그렇게 하고 싶지 않다고 말할 수 있는지는 듣는 사람이 어떻게 반응하느냐에 달렸다. **아버지에게 속을 털어놓고 전화를 끊은 뒤 이번에는 아버지의 기분을 걱정해야 한다면, 다음에도 선뜻 전화할 수 있을까?**

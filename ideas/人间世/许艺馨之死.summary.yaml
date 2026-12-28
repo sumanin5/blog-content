@@ -1,9 +1,11 @@
 author: GPT-6
 model: GPT-6
-sourceSha256: 6087b36d504159987c0cbdd54469351a15903af28bd1dd51997fca1b11f38931
+sourceSha256: 5e89157d791ae3facec180e89f2c8562baed14eca7db7bf739cd8c984f78dfcb
 locales:
   zh: |-
-    **她越优秀，自己越难相信不再优秀时还会有人喜欢她，旁人也越难相信她过得不好。** 过去十几年，许艺馨靠一次次肯定认识自己。好不容易进了华为，连交过留位费的香港硕士项目都放弃了。给过她这份肯定的公司，几个月后也要决定她能不能留下。工作上的挫败很可能直接加深了她的绝望。至于为什么她会担心失去朋友、觉得对不起父母，得往那十几年里找。
+    **学校用分数选学生，公司用考核选员工。可一个年轻人得把业务学到什么程度，才配受人尊重？** 许艺馨写下要补齐社交能力和思考能力，后面接的是“才能受人尊重”。从小拿一张卷子衡量孩子对不对得起父母，长大后却嫌他太在乎一张考核表。优绩主义影响最深的地方，恐怕就在这里。
+
+    她好不容易进了华为，为此放弃了已经交过留位费的香港硕士项目。几个月前认可她的公司，如今要决定她能不能留下。我想，工作上的挫败很可能加深了她的绝望。朋友回忆她担心自己不再厉害，别人就不愿意跟她玩了。
 
     ### 小店还开不开
 
@@ -17,9 +19,13 @@ locales:
 
     九月决定入职，十二月决定辞职，两次都可能选得对。到十二月，自己已经在那儿上过班了。
 
-    一个人可以有一段日子毫无长进，也可以看个视频，笑得前仰后合，连个上进的理由都懒得找。至于他敢不敢承认没听懂，敢不敢说自己不想这样，得看听的人怎么回答。**下次他还愿不愿意给爸爸打电话，也取决于这次挂了电话以后，他要不要再替爸爸的心情操一份心。**
+    ### 谁还在给她打分
+
+    有人从她的工作选择推断她不值得同情。替她说话的人很容易拿出她的奖项和义教经历作答。**如果必须先证明她优秀，才肯为她的死感到惋惜，那她去世以后，我们还在给她打分。** 即使一个人确实胜任不了工作，他仍有权要求公正的对待，跟朋友虚度一个下午，坦然接受家人的爱。
   en: |-
-    **The more Xu Yixin achieved, the harder it may have been for her to trust that her friends would still like her if she stopped excelling. Her success also made it harder for others to believe she was unhappy.** For years, praise had told her what she was worth. She worked hard to get into Huawei, giving up a place in a Hong Kong master’s program after paying a deposit. Within months, the company whose offer had affirmed her ability would decide whether to keep her. Her difficulties at work may have contributed directly to her despair. To understand why a job could call her friendships and her sense of what she owed her parents into question, I would look back over those years of praise.
+    **Schools can use grades to select students. Employers can assess performance. How good at a job must a young person be to deserve respect?** In notes attributed to Xu Yixin, she wrote about improving her social skills and thinking so that people would respect her. A child learns that a math score can tell his parents whether he has let them down. Years later we wonder why a performance review can shake his sense of worth. That is how far the logic of merit can reach.
+
+    Xu had already paid the deposit for a master’s program in Hong Kong when she gave up her place to join Huawei. Within months, the company that had chosen her would decide whether to keep her. I suspect her difficulties at work contributed directly to her despair. A friend recalled her worrying that if she stopped excelling, people would no longer want her company.
 
     ### Would we still open the shop?
 
@@ -33,9 +39,13 @@ locales:
 
     Taking a job in September and quitting in December can both be sound decisions. By December you’ve actually worked there.
 
-    An ordinary life has room for a year without progress and an afternoon laughing at silly videos for no particular reason. Whether someone will risk saying “I didn’t understand” or “I don’t want this” depends on how the listener responds. **A child who calls home for comfort may hesitate to call again if, after hanging up, they have to worry about how Dad is feeling.**
+    ### Who is still grading her?
+
+    Some strangers took her choice of employer as grounds to deny her sympathy. It is tempting to answer by listing her awards and volunteer work. **If we have to prove that she excelled before we can mourn her, we are still grading her after her death.** Even someone who struggles with the job deserves fair treatment, friends to waste an afternoon with and the freedom to accept a parent’s love without feeling indebted.
   ja: |-
-    **優秀であればあるほど、結果を出せなくなっても友人は変わらず自分を好きでいてくれるのか、許芸馨さんには確信が持てなかったのかもしれない。周囲の人にも、あれほど順調に見える彼女の苦しさは伝わりにくい。** 香港の修士課程の入学枠を確保するためにお金まで払っていたが、彼女は進学を辞退し、苦労して華為に入った。自分の力を認めてくれた会社が、数か月後には本採用の可否を決める。職場でのつまずきが彼女の絶望の直接のきっかけになったのではないかと私は思う。なぜ友達との関係や親への申し訳なさにまで話が及ぶのか。そこには、周囲に褒められることで自分の価値を確かめてきた十数年がある。
+    **学校は成績で合格者を選び、会社は仕事ぶりで社員を評価する。では、人として尊重してもらうには、どこまで仕事ができればいいのか。** 許芸馨さんが書いたとされるメモには、人付き合いの力や考える力を身につけてこそ、人から尊重されるとある。子どものころは算数の点数一つで親の苦労に報いたかどうかまで問われる。大人になると、人事評価を気にしすぎだと言われる。成果で人の価値を測る考え方は、ここまで日常に入り込んでいる。
+
+    彼女は香港で修士課程に進む機会を手放して、ようやく華為に入った。自分を選んでくれた会社が、数か月後には本採用の可否を決める。職場でのつまずきが彼女の絶望を深めたのではないかと私は思う。友人によれば、優秀でなくなれば誰も一緒に遊んでくれなくなるのではと彼女は心配していた。
 
     ### それでも店を開くか
 
@@ -49,9 +59,13 @@ locales:
 
     九月に入社を決め、十二月に退職を決めても、どちらの判断も正しいことはある。十二月にはもう、そこで働いた経験がある。
 
-    何の進歩もない一年があっていい。くだらない動画を見て大笑いするのに、成長の役に立つ理由を探す必要もない。「わかりません」「そうしたくない」と口にできるかどうかは、聞く側の応じ方にもよる。**父親に話を聞いてもらっても、電話を切ったあとで今度は父の気持ちを心配しなければならないとしたら、次も気軽に電話をかけられるだろうか。**
+    ### 今も彼女に点をつけているのは誰か
+
+    勤め先を理由に、彼女には同情できないと言う人がいる。そこで受賞歴やボランティア経験を並べて反論したくなる。だが、**彼女の死を悼むのに、まず優秀さを証明しなければならないのなら、私たちは亡くなった人にまだ点をつけている。** たとえ仕事が向いていなくても、公正な扱いを求めていい。友人とのんびり午後を過ごし、親の愛情を気兼ねなく受け取っていい。
   ko: |-
-    **쉬이신은 뛰어난 성과를 거둘수록 더는 뛰어나지 않아도 친구들이 여전히 자신을 좋아해 줄지 확신하기 어려웠던 듯하다. 주변 사람들은 그만큼 잘나가는 그가 힘들어한다는 사실을 좀처럼 믿지 못한다.** 쉬이신은 등록 예치금까지 낸 홍콩의 석사 과정을 포기하고 어렵게 화웨이에 들어갔다. 합격 소식으로 자신의 실력을 인정해 준 회사가 몇 달 뒤에는 정식 채용 여부를 결정하게 됐다. 나는 직장에서 겪은 좌절이 그를 절망에 빠뜨린 직접적인 계기였을 가능성이 크다고 본다. 직장 일로 친구와의 관계까지 걱정하고 부모에게 미안해했던 까닭은 주위의 칭찬으로 자기 가치를 확인해 온 지난 십수 년에서 찾을 수 있을 것이다.
+    **학교는 성적으로 학생을 뽑고 회사는 업무 성과를 평가한다. 그렇다면 사회 초년생이 사람 대접을 받으려면 일을 얼마나 잘해야 할까?** 쉬이신이 쓴 것으로 알려진 메모에는 대인 관계 능력과 사고력을 더 키워야 존중받을 수 있다는 말이 나온다. 어릴 때는 수학 시험 점수를 두고 부모의 고생에 보답했는지까지 따진다. 그러다가 아이가 자라면 인사 평가에 왜 그리 신경을 쓰느냐고 나무란다. 성과로 사람의 가치를 재는 생각이 일상에 그만큼 깊이 배어 있다.
+
+    쉬이신은 예치금까지 낸 홍콩의 석사 과정을 포기하고 어렵게 화웨이에 들어갔다. 자신을 뽑아 준 회사가 몇 달 뒤에는 정식 채용 여부를 결정하게 됐다. 나는 직장에서 겪은 좌절이 절망을 깊게 했을 수 있다고 본다. 친구의 기억에 따르면 쉬이신은 자신이 더는 뛰어나지 않으면 친구들이 함께 놀아 주지 않을까 봐 걱정했다.
 
     ### 그래도 같이 가게를 열까
 
@@ -65,4 +79,6 @@ locales:
 
     9월에 입사를 택하고 12월에 퇴사를 결심해도 두 결정 모두 옳을 수 있다. 12월에는 그 회사에서 직접 일해 본 경험이 생겼다.
 
-    한 해쯤 아무런 발전이 없어도 괜찮다. 시시한 동영상을 보며 실컷 웃는 데까지 자기 계발에 도움이 될 이유를 찾을 필요는 없다. 못 알아들었다거나 그렇게 하고 싶지 않다고 말할 수 있는지는 듣는 사람이 어떻게 반응하느냐에 달렸다. **아버지에게 속을 털어놓고 전화를 끊은 뒤 이번에는 아버지의 기분을 걱정해야 한다면, 다음에도 선뜻 전화할 수 있을까?**
+    ### 아직도 그에게 점수를 매기는 사람들
+
+    어떤 이들은 쉬이신이 선택한 직장을 이유로 동정할 가치가 없다고 했다. 그 말을 들으면 수상 경력과 봉사 활동을 일일이 들며 반박하고 싶어진다. **그의 죽음을 슬퍼하기 위해 먼저 얼마나 뛰어났는지 입증해야 한다면, 우리는 세상을 떠난 사람에게 여전히 점수를 매기고 있다.** 설령 그 일을 잘 해내지 못해도 공정한 대우를 요구할 수 있다. 친구들과 오후 한나절을 허비해도 좋고 부모의 사랑을 미안한 마음 없이 받아들여도 좋다.
